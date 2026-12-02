@@ -1,27 +1,12 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
-
 이 파일은 이 저장소에서 작업하는 Claude Code(와 AGENTS.md를 거쳐 읽는 다른 코딩 에이전트)가 지킬 프로젝트 규칙이다.
-
-## 자주 쓰는 명령
-
-프로젝트 루트에서 실행한다.
-
-| 하는 일 | 명령 |
-| --- | --- |
-| 코드 규칙 검사 (pre-commit 훅과 같음) | `dotnet format Tools/Lint/Lint.csproj --verify-no-changes --severity warn` |
-| 코드 규칙 자동 수정 | `dotnet format Tools/Lint/Lint.csproj --severity warn` |
-| Unity 에디터 연결 상태 | `unity status` (`ready`면 연결됨) |
-| Unity Console 읽기 | `unity command console get` (`compilationFailed`, `consoleErrors`로 컴파일 결과 확인) |
-
-- 자동 수정은 들여쓰기·중괄호·접근 제한자는 고치지만 이름 규칙 위반(IDE1006)은 고치지 않는다. 이름은 직접 바꾼다.
-- 검사 대상은 Assets/01_Script의 C# 파일뿐이다(.editorconfig와 Lint.csproj가 범위를 정한다).
-- Claude Code에서는 같은 일을 unity-editor-mcp 도구(Console 읽기, 재컴파일)로도 할 수 있다.
 
 ## 게임
 
-세로 화면(1080×2400) 2D 클리커다. 카피바라를 눌러 골드를 벌고, 골드로 업그레이드를 산다. Unity 6000.3.22f1과 URP 2D Renderer를 기준으로 하며, 씬은 Assets/00_Scene/GameScene.unity 하나다.
+세로 화면의 2D 클리커로, 카피바라를 눌러 골드를 벌고 골드로 업그레이드를 사는 게임을 만든다. HUD의 Canvas Scaler 기준 해상도는 1080×2400이다.
+
+Unity 버전은 `ProjectSettings/ProjectVersion.txt` 기준 6000.3.22f1이다. URP 패키지와 `Assets/Settings/UniversalRP.asset`, `Assets/Settings/Renderer2D.asset`이 있으며, 전자는 후자를 렌더러로 참조한다. 빌드에 등록된 씬은 `Assets/00_Scene/GameScene.unity` 하나다.
 
 ## 범위
 
@@ -31,16 +16,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 용어
 
-| 기획의 말 | 코드 이름 |
+프로젝트에 존재하는 프리팹 이름을 기준으로 한다.
+
+| 기획의 말 | 프리팹 이름 |
 | --- | --- |
 | 카피바라 | Capybara |
-| 오리의 자동 공격 | AutoClicker |
-| 골드·젬 | CurrencyType.Gold, CurrencyType.Gem |
-| 재화 | Currency |
-| 클릭 파워·자동 파워 | ClickPower, AutoPower |
-| 업그레이드 | UpgradeType, UpgradeSpec |
-| 계정 | Account, PlayerId |
-| 출석 | AttendanceManager |
+| 오리 | Duck |
 
 ## 파일 자리
 
@@ -53,38 +34,40 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## UI
 
 - 제공 UI 프리팹과 자식 이름을 그대로 사용한다. 코드로 UI를 새로 만들지 않는다.
-- uGUI와 TextMeshPro를 사용한다. 기본 TMP 글꼴 대신 Assets/06_Font의 LILITAONE-REGULAR와 ONE-Mobile-POP SDF 에셋을 쓰고 세로 화면에서 배치를 확인한다.
+- uGUI와 TextMeshPro를 사용한다. 기본 TMP 글꼴 대신 `Assets/06_Font`의 `LilitaOne SDF.asset`과 `ONE-Mobile-POP SDF.asset`을 쓰고 세로 화면에서 배치를 확인한다.
 
 ## 입력
 
-- 신형 Input System만 쓴다. 누름은 Pointer.current로 받고 Input.GetMouseButtonDown은 쓰지 않는다.
+- 프로젝트의 입력 설정은 신형 Input System이다. 누름 처리는 `Pointer.current`를 사용하고 `Input.GetMouseButtonDown`은 쓰지 않는다.
 - 액션 파일은 Assets/Settings/InputSystem_Actions.inputactions다. uGUI의 EventSystem에는 InputSystemUIInputModule을 쓴다.
 
 ## 코드 규칙
 
 Microsoft .NET 코딩 컨벤션을 따른다.
 
-| 대상 | 규칙 | 예 |
-| --- | --- | --- |
-| 클래스·메서드·프로퍼티·이벤트 | PascalCase | Capybara, Hit, ClickPower |
-| private 필드 | _camelCase | _clickPower |
-| 매개변수·지역 변수 | camelCase | damage |
-| const·static readonly | PascalCase | MaxLevel |
-| 인터페이스 | I + PascalCase | IFeedback |
-| 들여쓰기 | 공백 4칸 | |
-| 중괄호 | 새 줄에서 연다 | |
+| 대상 | 규칙 |
+| --- | --- |
+| 클래스·메서드·프로퍼티·이벤트 | PascalCase |
+| private 필드 | _camelCase |
+| 매개변수·지역 변수 | camelCase |
+| const·static readonly | PascalCase |
+| 인터페이스 | I + PascalCase |
+| 들여쓰기 | 공백 4칸 |
+| 중괄호 | 새 줄에서 연다 |
+
+`.editorconfig`와 `Tools/Lint/Lint.csproj`의 검사 대상은 `Assets/01_Script` 아래 C# 파일이다.
 
 Unity에서 더 지키는 것:
 
-- 인스펙터로 내보낼 필드는 [SerializeField] private _camelCase로 쓴다. public 필드를 쓰지 않는다.
+- 인스펙터로 내보낼 필드는 `[SerializeField] private`으로 선언하고 이름은 `_camelCase`로 쓴다. public 필드를 쓰지 않는다.
 - Awake, Update 같은 Unity 메서드에도 private을 적는다.
 - 코드에 한국어 주석을 단다. 클래스 위에 무엇을 하는 클래스인지 한 줄, 메서드 안에는 단계마다 한 줄을 적는다.
+- 함수를 나눌 때 다른 곳에서 다시 쓰지 않는 코드는 잘게 쪼개지 않는다. 호출 깊이는 Unity 메서드에서 1~2단계까지만 나눈다. 예를 들어 `Update` → `HandleClick`까지만 나눈다.
 
 ## 커밋
 
-- Git 훅(Husky.Net, core.hooksPath = .husky)이 커밋을 검사한다. pre-commit은 위의 코드 규칙 검사를, commit-msg는 `type: 설명` 형식(feat, fix, refactor, asset, docs, test, chore 등)을 검사한다.
-- 훅을 건너뛰지(--no-verify) 않는다. 검사에 걸리면 코드나 메시지를 고친다.
-- 새로 Clone한 뒤에는 프로젝트 루트에서 `dotnet tool restore`와 `dotnet husky install`을 한 번 실행한다.
+- `.husky/pre-commit`에는 코드 규칙 검사가, `.husky/commit-msg`에는 `type: 설명` 형식(feat, fix, refactor, asset, docs, test, chore 등)의 메시지 검사가 정의되어 있다.
+- 훅을 건너뛰지 않는다. 검사에 걸리면 코드나 메시지를 고친다.
 
 ## 작업 방식
 
