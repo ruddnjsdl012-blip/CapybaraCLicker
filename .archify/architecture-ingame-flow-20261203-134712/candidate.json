@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "카피바라 클리커 인게임 구조: 클릭 → Hit → 골드·연출",
+    "output": ".archify/architecture-ingame-flow-20261203-134712/ingame-flow.html",
+    "quality_profile": "showcase",
+    "locale": "ko",
+    "repository": {
+      "url": "https://github.com/ruddnjsdl012-blip/CapybaraCLicker.git",
+      "revision": "be99c00101a668cb2b981ae471e01f6f415967c6"
+    },
+    "legend": {
+      "entries": {
+        "frontend": { "label": "입력·화면 (클릭 주체, UI)" },
+        "backend": { "label": "핵심 로직 (Hit, 골드, 연출 묶음)" },
+        "cloud": { "label": "연출 컴포넌트 (IFeedback 구현)" }
+      }
+    }
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    {
+      "id": "clicker", "type": "frontend", "label": "Clicker", "sublabel": "손 클릭 · Pointer.current",
+      "explanation": "Update에서 Pointer.current의 누름을 확인하고, 누른 자리를 월드 좌표로 바꿔 Physics2D.OverlapPoint로 Collider2D를 찾는다. Capybara가 붙어 있으면 GameManager.ClickPower와 누른 자리로 ClickType.Manual인 ClickInfo를 만들어 Hit에 넘긴다.",
+      "sources": [{ "path": "Assets/01_Script/Ingame/Click/Clicker.cs", "line": 7, "end_line": 33 }]
+    },
+    {
+      "id": "autoclicker", "type": "frontend", "label": "AutoClicker", "sublabel": "오리 · _interval마다 자동 공격",
+      "explanation": "Awake에서 씬의 Capybara를 찾아 두고, Update에서 흐른 시간이 _interval에 닿을 때마다 GameManager.AutoPower와 카피바라 위치로 ClickType.Auto인 ClickInfo를 만들어 Hit에 넘긴다.",
+      "sources": [{ "path": "Assets/01_Script/Ingame/Click/AutoClicker.cs", "line": 11, "end_line": 38 }]
+    },
+    {
+      "id": "capybara", "type": "backend", "label": "Capybara.Hit()", "sublabel": "모든 대미지의 단일 입구", "tag": "Damage ≤ 0이면 무시",
+      "explanation": "대미지가 0 이하면 아무것도 하지 않는다. 그렇지 않으면 GameManager.AddGold(Damage)로 골드를 올린 뒤 FeedbackContainer.PlayAll(clickInfo)로 연출을 재생한다. 입력 클래스는 골드나 연출을 직접 건드리지 않는다.",
+      "sources": [{ "path": "Assets/01_Script/Ingame/Capybara/Capybara.cs", "line": 15, "end_line": 28 }]
+    },
+    {
+      "id": "gamemanager", "type": "backend", "label": "GameManager", "sublabel": "싱글톤 · 골드와 파워 보관",
+      "explanation": "AddGold는 0 이하를 무시하고 _gold를 더한 뒤 OnGoldChanged 이벤트를 발생시킨다. ClickPower와 AutoPower는 Clicker와 AutoClicker가 ClickInfo를 만들 때 읽는다.",
+      "sources": [{ "path": "Assets/01_Script/Ingame/Game/GameManager.cs", "line": 5, "end_line": 32 }]
+    },
+    {
+      "id": "uicurrency", "type": "frontend", "label": "UI_Currency", "sublabel": "골드 텍스트 · ToFormattedString",
+      "explanation": "Start에서 OnGoldChanged에 Refresh를 구독하고 한 번 그린다. 이후에는 이벤트가 올 때만 Gold.ToFormattedString()으로 텍스트를 다시 쓴다. OnDestroy에서 구독을 해제한다.",
+      "sources": [{ "path": "Assets/01_Script/UI/Currency/UI_Currency.cs", "line": 9, "end_line": 34 }]
+    },
+    {
+      "id": "container", "type": "backend", "label": "FeedbackContainer", "sublabel": "PlayAll · IFeedback 묶음",
+      "explanation": "Awake에서 GetComponentsInChildren<IFeedback>()으로 자기와 자식의 연출을 모아 두고, PlayAll에서 각 연출의 PlayFeedback(clickInfo)를 차례로 부른다. 어떤 연출이 붙어 있는지는 프리팹 구성이 정한다.",
+      "sources": [{ "path": "Assets/01_Script/Ingame/FeedBack/FeedbackContainer.cs", "line": 8, "end_line": 21 }, { "path": "Assets/01_Script/Ingame/FeedBack/IFeedback.cs", "line": 2, "end_line": 5 }]
+    },
+    {
+      "id": "scale", "type": "cloud", "label": "ScaleFeedback", "sublabel": "DOPunchScale 움찔",
+      "sources": [{ "path": "Assets/01_Script/Ingame/FeedBack/ScaleFeedback.cs", "line": 21, "end_line": 29 }]
+    },
+    {
+      "id": "flash", "type": "cloud", "label": "FlashFeedback", "sublabel": "DOColor 번쩍임",
+      "sources": [{ "path": "Assets/01_Script/Ingame/FeedBack/FlashFeedback.cs", "line": 22, "end_line": 30 }]
+    },
+    {
+      "id": "sound", "type": "cloud", "label": "SoundFeedback", "sublabel": "랜덤 피치 효과음",
+      "sources": [{ "path": "Assets/01_Script/Ingame/FeedBack/SoundFeedback.cs", "line": 19, "end_line": 26 }]
+    },
+    {
+      "id": "shake", "type": "cloud", "label": "CameraShakeFeedback", "sublabel": "카메라 흔들기", "tag": "Manual일 때만",
+      "explanation": "ClickType이 Manual이 아니면 바로 끝나므로 오리의 자동 공격에서는 카메라가 흔들리지 않는다.",
+      "sources": [{ "path": "Assets/01_Script/Ingame/FeedBack/CameraShakeFeedback.cs", "line": 44, "end_line": 64 }]
+    },
+    {
+      "id": "floater", "type": "cloud", "label": "DamageFloaterFeedback", "sublabel": "풀에서 대미지 숫자 Get → Show", "tag": "ObjectPool",
+      "explanation": "맞은 자리에 랜덤 오프셋을 더해 풀에서 꺼낸 DamageFloater의 Show를 부른다. DamageFloater는 Sequence가 끝나면 스스로 풀에 Release한다.",
+      "sources": [{ "path": "Assets/01_Script/Ingame/FeedBack/DamageFloaterFeedback.cs", "line": 45, "end_line": 62 }, { "path": "Assets/01_Script/Ingame/DamageFloater/DamageFloater.cs", "line": 60, "end_line": 70 }]
+    },
+    {
+      "id": "hiteffect", "type": "cloud", "label": "HitEffectFeedback", "sublabel": "풀에서 타격 이펙트 Get → Play", "tag": "ObjectPool",
+      "explanation": "풀에서 꺼낸 HitEffect의 Play(HitPosition)를 부른다. 파티클이 멈추면 OnParticleSystemStopped에서 스스로 풀에 Release한다.",
+      "sources": [{ "path": "Assets/01_Script/Ingame/FeedBack/HitEffectFeedback.cs", "line": 41, "end_line": 53 }, { "path": "Assets/01_Script/Ingame/HitEffect/HitEffect.cs", "line": 32, "end_line": 42 }]
+    }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "입력 (ClickInfo 생성)", "wraps": ["clicker", "autoclicker"] },
+    { "kind": "region", "label": "골드", "wraps": ["gamemanager", "uicurrency"] },
+    { "kind": "region", "label": "연출 (IFeedback)", "wraps": ["container", "scale", "flash", "sound", "shake", "floater", "hiteffect"] }
+  ],
+  "connections": [
+    { "id": "clicker-hit", "from": "clicker", "to": "capybara", "label": "호출: Hit(Manual)", "variant": "emphasis" },
+    { "id": "auto-hit", "from": "autoclicker", "to": "capybara", "label": "호출: Hit(Auto)", "variant": "emphasis" },
+    { "id": "hit-gold", "from": "capybara", "to": "gamemanager", "label": "호출: AddGold", "variant": "emphasis" },
+    { "id": "hit-feedback", "from": "capybara", "to": "container", "label": "호출: PlayAll", "variant": "emphasis" },
+    { "id": "ui-subscribe", "from": "uicurrency", "to": "gamemanager", "label": "구독: OnGoldChanged", "variant": "dashed" },
+    { "id": "gold-event", "from": "gamemanager", "to": "uicurrency", "label": "이벤트 발생 → Refresh", "variant": "dashed" },
+    { "id": "pf-scale", "from": "container", "to": "scale", "label": "PlayFeedback" },
+    { "id": "pf-flash", "from": "container", "to": "flash", "label": "PlayFeedback" },
+    { "id": "pf-sound", "from": "container", "to": "sound", "label": "PlayFeedback" },
+    { "id": "pf-shake", "from": "container", "to": "shake", "label": "PlayFeedback" },
+    { "id": "pf-floater", "from": "container", "to": "floater", "label": "PlayFeedback" },
+    { "id": "pf-hiteffect", "from": "container", "to": "hiteffect", "label": "PlayFeedback" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "선 읽는 법", "items": ["실선 = 메서드 호출 (굵은 실선은 Hit을 지나는 주 흐름)", "점선 = 이벤트: UI_Currency가 OnGoldChanged를 구독하고, AddGold가 이벤트를 발생시키면 Refresh가 불린다", "PlayFeedback 실선은 IFeedback 인터페이스를 통한 호출"] },
+    { "dot": "emerald", "title": "구조 규칙", "items": ["대미지는 모두 Capybara.Hit(ClickInfo) 한 곳으로 들어간다", "골드는 GameManager.AddGold로만 바뀌고, UI는 Update에서 값을 읽지 않는다", "Clicker는 ClickPower, AutoClicker는 AutoPower를 GameManager에서 읽어 ClickInfo를 만든다"] },
+    { "dot": "amber", "title": "연출 메모", "items": ["FeedbackContainer는 자기와 자식의 IFeedback을 모두 재생하며, 실제로 붙은 연출은 프리팹이 정한다", "DamageFloater와 HitEffect는 Instantiate·Destroy 대신 풀에서 Get하고 끝나면 스스로 Release한다"] }
+  ]
+}

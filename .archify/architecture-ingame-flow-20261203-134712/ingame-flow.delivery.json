@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "61525577-fa1e-4912-a55a-0c8cce3286f2",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\ruddn\\Desktop\\CapybaraCLicker\\.archify\\architecture-ingame-flow-20261203-134712\\candidate.json",
+  "output": "C:\\Users\\ruddn\\Desktop\\CapybaraCLicker\\.archify\\architecture-ingame-flow-20261203-134712\\ingame-flow.html",
+  "specification": {
+    "sha256": "3567bd1075a864ec6c60f39bd291dff041850b0bcf9f548c0105a4c3bcf6ed02",
+    "bytes": 8707
+  },
+  "artifact": {
+    "sha256": "c254e47138ef74e3764d84c1168d169153f2f6616c31c359e5848c3b586c3940",
+    "bytes": 974773
+  }
+}
