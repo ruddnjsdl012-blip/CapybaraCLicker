@@ -8,13 +8,13 @@ description: 이 프로젝트에서 IFeedback을 구현하는 새 피드백 컴�
 ## 먼저 읽을 것
 
 - 프로젝트 루트의 `CLAUDE.md`
-- `Assets/01_Script/Ingame/FeedBack/`의 `IFeedback.cs`, `FeedbackContainer.cs`와 비슷한 피드백 구현
+- `Assets/01_Script/Ingame/Feedback/`의 `IFeedback.cs`, `FeedbackContainer.cs`와 비슷한 피드백 구현
 
 ## 작업 순서
 
 1. `PlayFeedback`의 현재 매개변수와 새 연출에 필요한 참조·조절값을 확인한다.
 2. `Capybara`, `FeedbackContainer`, `IFeedback`, `GameManager` 또는 기존 피드백을 바꿔야 한다면, 파일을 만들기 전에 멈추고 이유를 알린다.
-3. `Assets/01_Script/Ingame/FeedBack/`에 새 C# 파일 하나만 만든다. 이름은 `<이름>Feedback.cs`로 한다.
+3. `Assets/01_Script/Ingame/Feedback/`에 새 C# 파일 하나만 만든다. 이름은 `<이름>Feedback.cs`로 한다.
 4. `dotnet format Tools/Lint/Lint.csproj --verify-no-changes --severity warn`으로 서식 검사를 실행한다. Unity CLI에 연결돼 있으면 다시 컴파일하고 Console을 확인한다. 연결이 없으면 컴파일 미확인으로 보고한다.
 
 ## 구현 규칙
