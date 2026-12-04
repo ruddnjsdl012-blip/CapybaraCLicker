@@ -64,6 +64,7 @@ Unity에서 더 지키는 것:
 - 코드에 한국어 주석을 단다. 클래스 위에 무엇을 하는 클래스인지 한 줄, 메서드 안에는 단계마다 한 줄을 적는다.
 - 함수를 나눌 때 다른 곳에서 다시 쓰지 않는 코드는 잘게 쪼개지 않는다. 호출 깊이는 Unity 메서드에서 1~2단계까지만 나눈다. 예를 들어 `Update` → `HandleClick`까지만 나눈다.
 - 싱글톤은 클래스마다 `_instance`, `Instance`, 중복 파괴 코드를 직접 짜지 않고 `SingletonBehaviour`를 상속해 만든다.
+- 매니저 싱글톤은 `SingletonBehaviour<T>`를 상속한다. 초기화는 `Awake` 대신 `OnAwake`를 재정의해 넣는다.
 
 ## 커밋
 
@@ -73,7 +74,7 @@ Unity에서 더 지키는 것:
 ## 인게임 구조
 
 - 대미지는 모두 `Capybara.Hit(ClickInfo)` 한 곳으로 들어간다. 입력을 받는 클래스는 `ClickInfo`를 만들어 `Hit`에 넘기기만 하고, 골드를 직접 바꾸거나 연출을 직접 부르지 않는다.
-- 골드는 `GameManager.AddGold`로만 바꾼다. 화면은 `OnGoldChanged`를 구독해 바뀔 때만 다시 그리고, `Update`에서 값을 읽지 않는다.
+- 재화는 `CurrencyManager`로만 바꾼다. 화면은 `CurrencyManager`의 이벤트를 구독해 바뀔 때만 다시 그리고, `Update`에서 값을 읽지 않는다.
 - 새 연출을 추가할 때는 `IFeedback` 구현 컴포넌트를 더하고 `Capybara`, `FeedbackContainer`, `IFeedback`을 고치지 않는다. 순서는 `add-feedback` Skill을 따른다.
 - 맞을 때마다 생기는 대미지 숫자(`DamageFloater`)와 타격 이펙트(`HitEffect`)는 `Instantiate`·`Destroy`하지 않는다. 그 피드백 컴포넌트가 가진 `ObjectPool`에서 `Get`으로 꺼내고, 연출이 끝나면 오브젝트가 스스로 `Release`해 풀로 돌아간다.
 - 타격 이펙트 프리팹은 `Assets/02_Prefab/Effect`에 두고, 루트에 `HitEffect`를 붙이고 파티클의 Play On Awake를 끈다. 재생은 `HitEffect.Play`로만 하고, 끝나면 `OnParticleSystemStopped`에서 풀로 돌아간다.
