@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\ruddn\\Desktop\\CapybaraCLicker\\.archify\\architecture-ingame-flow-20261204-101046\\candidate.json",
+    "sha256": "3aaa02d0715b02a5fdb6d39d845567f4d53b124388a45009a9e289f02fc2fb82",
+    "bytes": 15921
+  },
+  "artifact": {
+    "path": "C:\\Users\\ruddn\\Desktop\\CapybaraCLicker\\.archify\\architecture-ingame-flow-20261204-101046\\ingame-flow.html",
+    "sha256": "8517a0f245c5b688c4df82c59c058eb7ba37bf90518dbdcdd1b0888a44610d03",
+    "bytes": 989298
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\ruddn\\Desktop\\CapybaraCLicker\\.archify\\architecture-ingame-flow-20261204-101046\\ingame-flow.finalize.json",
+    "summaryReceipt": "C:\\Users\\ruddn\\Desktop\\CapybaraCLicker\\.archify\\architecture-ingame-flow-20261204-101046\\ingame-flow.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\ruddn\\Desktop\\CapybaraCLicker\\.archify\\architecture-ingame-flow-20261204-101046\\ingame-flow.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "94a4dd4d69bcda02ba184b726f56f807a23acede",
+    "count": 24
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.4",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-03T04:48:08.696Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 4706,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

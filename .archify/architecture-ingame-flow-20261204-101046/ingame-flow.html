@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="dark light">
   <meta name="generator" content="archify 3.3.4">
   <meta name="archify-reader-contract" content="declared-wide-v1">
-  <title>카피바라 클리커 인게임 구조: 클릭 → Hit → 골드·연출 다이어그램</title>
+  <title>카피바라 클리커 구조: 클릭 → Hit → 재화 저장·연출 다이어그램</title>
   <script>
     // Resolve the theme before first paint so light-preference users don't
     // see a dark flash. The toolbar script below re-applies with UI state.
@@ -6260,19 +6260,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
            data-preset-badge-blueprint="블루프린트 / 개정 01"
            data-preset-badge-editorial="에디토리얼 / 현장 노트">
         <div class="pulse-dot"></div>
-        <h1>카피바라 클리커 인게임 구조: 클릭 → Hit → 골드·연출</h1>
+        <h1>카피바라 클리커 구조: 클릭 → Hit → 재화 저장·연출</h1>
       </div>
     </div>
 
-    <script id="archify-explanations-data" type="application/json">{"clicker":"Update에서 Pointer.current의 누름을 확인하고, 누른 자리를 월드 좌표로 바꿔 Physics2D.OverlapPoint로 Collider2D를 찾는다. Capybara가 붙어 있으면 GameManager.ClickPower와 누른 자리로 ClickType.Manual인 ClickInfo를 만들어 Hit에 넘긴다.","autoclicker":"Awake에서 씬의 Capybara를 찾아 두고, Update에서 흐른 시간이 _interval에 닿을 때마다 GameManager.AutoPower와 카피바라 위치로 ClickType.Auto인 ClickInfo를 만들어 Hit에 넘긴다.","capybara":"대미지가 0 이하면 아무것도 하지 않는다. 그렇지 않으면 GameManager.AddGold(Damage)로 골드를 올린 뒤 FeedbackContainer.PlayAll(clickInfo)로 연출을 재생한다. 입력 클래스는 골드나 연출을 직접 건드리지 않는다.","gamemanager":"AddGold는 0 이하를 무시하고 _gold를 더한 뒤 OnGoldChanged 이벤트를 발생시킨다. ClickPower와 AutoPower는 Clicker와 AutoClicker가 ClickInfo를 만들 때 읽는다.","uicurrency":"Start에서 OnGoldChanged에 Refresh를 구독하고 한 번 그린다. 이후에는 이벤트가 올 때만 Gold.ToFormattedString()으로 텍스트를 다시 쓴다. OnDestroy에서 구독을 해제한다.","container":"Awake에서 GetComponentsInChildren\u003cIFeedback\u003e()으로 자기와 자식의 연출을 모아 두고, PlayAll에서 각 연출의 PlayFeedback(clickInfo)를 차례로 부른다. 어떤 연출이 붙어 있는지는 프리팹 구성이 정한다.","shake":"ClickType이 Manual이 아니면 바로 끝나므로 오리의 자동 공격에서는 카메라가 흔들리지 않는다.","floater":"맞은 자리에 랜덤 오프셋을 더해 풀에서 꺼낸 DamageFloater의 Show를 부른다. DamageFloater는 Sequence가 끝나면 스스로 풀에 Release한다.","hiteffect":"풀에서 꺼낸 HitEffect의 Play(HitPosition)를 부른다. 파티클이 멈추면 OnParticleSystemStopped에서 스스로 풀에 Release한다."}</script>
+    <script id="archify-explanations-data" type="application/json">{"clicker":"Update에서 Pointer.current의 누름을 확인하고, 누른 자리를 월드 좌표로 바꿔 Physics2D.OverlapPoint로 Collider2D를 찾는다. Capybara가 붙어 있으면 GameManager.ClickPower와 누른 자리로 ClickType.Manual인 ClickInfo를 만들어 Hit에 넘긴다.","autoclicker":"Awake에서 씬의 Capybara를 찾아 두고, Update에서 흐른 시간이 _interval에 닿을 때마다 GameManager.AutoPower와 카피바라 위치로 ClickType.Auto인 ClickInfo를 만들어 Hit에 넘긴다.","gamemanager":"골드 코드가 빠져 ClickPower와 AutoPower만 남았다. Clicker와 AutoClicker가 ClickInfo를 만들 때 이 값을 읽는다.","capybara":"대미지가 0 이하면 아무것도 하지 않는다. 그렇지 않으면 CurrencyManager.Add(CurrencyType.Gold, Damage)로 골드를 올린 뒤 FeedbackContainer.PlayAll(clickInfo)로 연출을 재생한다. 입력 클래스는 재화나 연출을 직접 건드리지 않는다.","currency":"골드와 젬 잔액을 CurrencyType 순서의 double 배열 하나에 든다. OnAwake에서 PlayerPrefsCurrencyRepository를 만들어 ICurrencyRepository 필드에 넣고, LoadBalances로 종류마다 Load해 배열을 채운다. Add와 TrySpend는 잔액을 바꾼 뒤 바뀐 종류 하나만 Save하고 OnCurrencyChanged(type)를 보낸다. TrySpend는 잔액이 모자라면 바꾸지 않고 false를 돌려준다.","irepo":"재화 종류를 받아 잔액을 돌려주는 Load와, 종류와 잔액을 받아 저장하는 Save 두 가지만 약속한다. PlayerPrefs나 키 같은 저장 방법은 나오지 않는다. CurrencyManager는 이 약속만 안다.","pprepo":"ICurrencyRepository를 구현한다. Load는 키가 없거나 숫자로 읽히지 않거나 NaN·무한대면 0을 돌려준다. Save는 잔액을 InvariantCulture의 \"R\" 형식 문자열로 바꿔 SetString한 뒤 PlayerPrefs.Save를 부른다. 키는 GetKey 한 곳에서 만든다.","prefs":"기기에 남는 저장값이다. 키는 GetKey가 \"Currency_\"와 재화 종류 이름을 이어 만든다. 한 번도 바뀌지 않은 재화는 키가 없다.","uicurrency":"Start에서 OnCurrencyChanged에 Refresh를 구독하고 골드와 젬을 한 번씩 그린다. 이후에는 이벤트가 담아 보낸 종류의 칸만 Get(type).ToFormattedString()으로 다시 쓴다. OnDestroy에서 구독을 해제한다.","container":"Awake에서 GetComponentsInChildren\u003cIFeedback\u003e()으로 자기와 자식의 연출을 모아 두고, PlayAll에서 각 연출의 PlayFeedback(clickInfo)를 차례로 부른다. 어떤 연출이 붙어 있는지는 프리팹 구성이 정한다.","shake":"ClickType이 Manual이 아니면 바로 끝나므로 오리의 자동 공격에서는 카메라가 흔들리지 않는다.","floater":"맞은 자리에 랜덤 오프셋을 더해 풀에서 꺼낸 DamageFloater의 Show를 부른다. DamageFloater는 Sequence가 끝나면 스스로 풀에 Release한다.","hiteffect":"풀에서 꺼낸 HitEffect의 Play(HitPosition)를 부른다. 파티클이 멈추면 OnParticleSystemStopped에서 스스로 풀에 Release한다."}</script>
 
-    <script id="archify-source-evidence-data" type="application/json">{"schemaVersion":1,"verified":true,"repository":{"url":"https://github.com/ruddnjsdl012-blip/CapybaraCLicker","revision":"be99c00101a668cb2b981ae471e01f6f415967c6","shortRevision":"be99c00","label":"ruddnjsdl012-blip/CapybaraCLicker","href":"https://github.com/ruddnjsdl012-blip/CapybaraCLicker/tree/be99c00101a668cb2b981ae471e01f6f415967c6"},"referenceCount":15,"nodes":{"clicker":[{"path":"Assets/01_Script/Ingame/Click/Clicker.cs","line":7,"endLine":33,"href":"https://github.com/ruddnjsdl012-blip/CapybaraCLicker/blob/be99c00101a668cb2b981ae471e01f6f415967c6/Assets/01_Script/Ingame/Click/Clicker.cs#L7-L33"}],"autoclicker":[{"path":"Assets/01_Script/Ingame/Click/AutoClicker.cs","line":11,"endLine":38,"href":"https://github.com/ruddnjsdl012-blip/CapybaraCLicker/blob/be99c00101a668cb2b981ae471e01f6f415967c6/Assets/01_Script/Ingame/Click/AutoClicker.cs#L11-L38"}],"capybara":[{"path":"Assets/01_Script/Ingame/Capybara/Capybara.cs","line":15,"endLine":28,"href":"https://github.com/ruddnjsdl012-blip/CapybaraCLicker/blob/be99c00101a668cb2b981ae471e01f6f415967c6/Assets/01_Script/Ingame/Capybara/Capybara.cs#L15-L28"}],"gamemanager":[{"path":"Assets/01_Script/Ingame/Game/GameManager.cs","line":5,"endLine":32,"href":"https://github.com/ruddnjsdl012-blip/CapybaraCLicker/blob/be99c00101a668cb2b981ae471e01f6f415967c6/Assets/01_Script/Ingame/Game/GameManager.cs#L5-L32"}],"uicurrency":[{"path":"Assets/01_Script/UI/Currency/UI_Currency.cs","line":9,"endLine":34,"href":"https://github.com/ruddnjsdl012-blip/CapybaraCLicker/blob/be99c00101a668cb2b981ae471e01f6f415967c6/Assets/01_Script/UI/Currency/UI_Currency.cs#L9-L34"}],"container":[{"path":"Assets/01_Script/Ingame/FeedBack/FeedbackContainer.cs","line":8,"endLine":21,"href":"https://github.com/ruddnjsdl012-blip/CapybaraCLicker/blob/be99c00101a668cb2b981ae471e01f6f415967c6/Assets/01_Script/Ingame/FeedBack/FeedbackContainer.cs#L8-L21"},{"path":"Assets/01_Script/Ingame/FeedBack/IFeedback.cs","line":2,"endLine":5,"href":"https://github.com/ruddnjsdl012-blip/CapybaraCLicker/blob/be99c00101a668cb2b981ae471e01f6f415967c6/Assets/01_Script/Ingame/FeedBack/IFeedback.cs#L2-L5"}],"scale":[{"path":"Assets/01_Script/Ingame/FeedBack/ScaleFeedback.cs","line":21,"endLine":29,"href":"https://github.com/ruddnjsdl012-blip/CapybaraCLicker/blob/be99c00101a668cb2b981ae471e01f6f415967c6/Assets/01_Script/Ingame/FeedBack/ScaleFeedback.cs#L21-L29"}],"flash":[{"path":"Assets/01_Script/Ingame/FeedBack/FlashFeedback.cs","line":22,"endLine":30,"href":"https://github.com/ruddnjsdl012-blip/CapybaraCLicker/blob/be99c00101a668cb2b981ae471e01f6f415967c6/Assets/01_Script/Ingame/FeedBack/FlashFeedback.cs#L22-L30"}],"sound":[{"path":"Assets/01_Script/Ingame/FeedBack/SoundFeedback.cs","line":19,"endLine":26,"href":"https://github.com/ruddnjsdl012-blip/CapybaraCLicker/blob/be99c00101a668cb2b981ae471e01f6f415967c6/Assets/01_Script/Ingame/FeedBack/SoundFeedback.cs#L19-L26"}],"shake":[{"path":"Assets/01_Script/Ingame/FeedBack/CameraShakeFeedback.cs","line":44,"endLine":64,"href":"https://github.com/ruddnjsdl012-blip/CapybaraCLicker/blob/be99c00101a668cb2b981ae471e01f6f415967c6/Assets/01_Script/Ingame/FeedBack/CameraShakeFeedback.cs#L44-L64"}],"floater":[{"path":"Assets/01_Script/Ingame/FeedBack/DamageFloaterFeedback.cs","line":45,"endLine":62,"href":"https://github.com/ruddnjsdl012-blip/CapybaraCLicker/blob/be99c00101a668cb2b981ae471e01f6f415967c6/Assets/01_Script/Ingame/FeedBack/DamageFloaterFeedback.cs#L45-L62"},{"path":"Assets/01_Script/Ingame/DamageFloater/DamageFloater.cs","line":60,"endLine":70,"href":"https://github.com/ruddnjsdl012-blip/CapybaraCLicker/blob/be99c00101a668cb2b981ae471e01f6f415967c6/Assets/01_Script/Ingame/DamageFloater/DamageFloater.cs#L60-L70"}],"hiteffect":[{"path":"Assets/01_Script/Ingame/FeedBack/HitEffectFeedback.cs","line":41,"endLine":53,"href":"https://github.com/ruddnjsdl012-blip/CapybaraCLicker/blob/be99c00101a668cb2b981ae471e01f6f415967c6/Assets/01_Script/Ingame/FeedBack/HitEffectFeedback.cs#L41-L53"},{"path":"Assets/01_Script/Ingame/HitEffect/HitEffect.cs","line":32,"endLine":42,"href":"https://github.com/ruddnjsdl012-blip/CapybaraCLicker/blob/be99c00101a668cb2b981ae471e01f6f415967c6/Assets/01_Script/Ingame/HitEffect/HitEffect.cs#L32-L42"}]}}</script>
+    <script id="archify-source-evidence-data" type="application/json">{"schemaVersion":1,"verified":true,"repository":{"url":"https://github.com/ruddnjsdl012-blip/CapybaraCLicker","revision":"94a4dd4d69bcda02ba184b726f56f807a23acede","shortRevision":"94a4dd4","label":"ruddnjsdl012-blip/CapybaraCLicker","href":"https://github.com/ruddnjsdl012-blip/CapybaraCLicker/tree/94a4dd4d69bcda02ba184b726f56f807a23acede"},"referenceCount":24,"nodes":{"clicker":[{"path":"Assets/01_Script/Ingame/Click/Clicker.cs","line":7,"endLine":33,"href":"https://github.com/ruddnjsdl012-blip/CapybaraCLicker/blob/94a4dd4d69bcda02ba184b726f56f807a23acede/Assets/01_Script/Ingame/Click/Clicker.cs#L7-L33"}],"autoclicker":[{"path":"Assets/01_Script/Ingame/Click/AutoClicker.cs","line":11,"endLine":38,"href":"https://github.com/ruddnjsdl012-blip/CapybaraCLicker/blob/94a4dd4d69bcda02ba184b726f56f807a23acede/Assets/01_Script/Ingame/Click/AutoClicker.cs#L11-L38"}],"gamemanager":[{"path":"Assets/01_Script/Ingame/Game/GameManager.cs","line":4,"endLine":11,"href":"https://github.com/ruddnjsdl012-blip/CapybaraCLicker/blob/94a4dd4d69bcda02ba184b726f56f807a23acede/Assets/01_Script/Ingame/Game/GameManager.cs#L4-L11"}],"capybara":[{"path":"Assets/01_Script/Ingame/Capybara/Capybara.cs","line":15,"endLine":28,"href":"https://github.com/ruddnjsdl012-blip/CapybaraCLicker/blob/94a4dd4d69bcda02ba184b726f56f807a23acede/Assets/01_Script/Ingame/Capybara/Capybara.cs#L15-L28"}],"currency":[{"path":"Assets/01_Script/Outgame/Currency/Manager/CurrencyManager.cs","line":4,"endLine":30,"href":"https://github.com/ruddnjsdl012-blip/CapybaraCLicker/blob/94a4dd4d69bcda02ba184b726f56f807a23acede/Assets/01_Script/Outgame/Currency/Manager/CurrencyManager.cs#L4-L30"},{"path":"Assets/01_Script/Outgame/Currency/Manager/CurrencyManager.cs","line":38,"endLine":54,"href":"https://github.com/ruddnjsdl012-blip/CapybaraCLicker/blob/94a4dd4d69bcda02ba184b726f56f807a23acede/Assets/01_Script/Outgame/Currency/Manager/CurrencyManager.cs#L38-L54"},{"path":"Assets/01_Script/Outgame/Currency/Manager/CurrencyManager.cs","line":56,"endLine":80,"href":"https://github.com/ruddnjsdl012-blip/CapybaraCLicker/blob/94a4dd4d69bcda02ba184b726f56f807a23acede/Assets/01_Script/Outgame/Currency/Manager/CurrencyManager.cs#L56-L80"}],"irepo":[{"path":"Assets/01_Script/Outgame/Currency/Domain/ICurrencyRepository.cs","line":2,"endLine":9,"href":"https://github.com/ruddnjsdl012-blip/CapybaraCLicker/blob/94a4dd4d69bcda02ba184b726f56f807a23acede/Assets/01_Script/Outgame/Currency/Domain/ICurrencyRepository.cs#L2-L9"},{"path":"Assets/01_Script/Outgame/Currency/Domain/CurrencyType.cs","line":2,"endLine":10,"href":"https://github.com/ruddnjsdl012-blip/CapybaraCLicker/blob/94a4dd4d69bcda02ba184b726f56f807a23acede/Assets/01_Script/Outgame/Currency/Domain/CurrencyType.cs#L2-L10"}],"pprepo":[{"path":"Assets/01_Script/Outgame/Currency/Repository/PlayerPrefsCurrencyRepository.cs","line":5,"endLine":30,"href":"https://github.com/ruddnjsdl012-blip/CapybaraCLicker/blob/94a4dd4d69bcda02ba184b726f56f807a23acede/Assets/01_Script/Outgame/Currency/Repository/PlayerPrefsCurrencyRepository.cs#L5-L30"},{"path":"Assets/01_Script/Outgame/Currency/Repository/PlayerPrefsCurrencyRepository.cs","line":32,"endLine":48,"href":"https://github.com/ruddnjsdl012-blip/CapybaraCLicker/blob/94a4dd4d69bcda02ba184b726f56f807a23acede/Assets/01_Script/Outgame/Currency/Repository/PlayerPrefsCurrencyRepository.cs#L32-L48"}],"prefs":[{"path":"Assets/01_Script/Outgame/Currency/Repository/PlayerPrefsCurrencyRepository.cs","line":37,"endLine":41,"href":"https://github.com/ruddnjsdl012-blip/CapybaraCLicker/blob/94a4dd4d69bcda02ba184b726f56f807a23acede/Assets/01_Script/Outgame/Currency/Repository/PlayerPrefsCurrencyRepository.cs#L37-L41"},{"path":"Assets/01_Script/Outgame/Currency/Repository/PlayerPrefsCurrencyRepository.cs","line":44,"endLine":48,"href":"https://github.com/ruddnjsdl012-blip/CapybaraCLicker/blob/94a4dd4d69bcda02ba184b726f56f807a23acede/Assets/01_Script/Outgame/Currency/Repository/PlayerPrefsCurrencyRepository.cs#L44-L48"}],"uicurrency":[{"path":"Assets/01_Script/UI/Currency/UI_Currency.cs","line":10,"endLine":39,"href":"https://github.com/ruddnjsdl012-blip/CapybaraCLicker/blob/94a4dd4d69bcda02ba184b726f56f807a23acede/Assets/01_Script/UI/Currency/UI_Currency.cs#L10-L39"}],"container":[{"path":"Assets/01_Script/Ingame/FeedBack/FeedbackContainer.cs","line":8,"endLine":21,"href":"https://github.com/ruddnjsdl012-blip/CapybaraCLicker/blob/94a4dd4d69bcda02ba184b726f56f807a23acede/Assets/01_Script/Ingame/FeedBack/FeedbackContainer.cs#L8-L21"},{"path":"Assets/01_Script/Ingame/FeedBack/IFeedback.cs","line":2,"endLine":5,"href":"https://github.com/ruddnjsdl012-blip/CapybaraCLicker/blob/94a4dd4d69bcda02ba184b726f56f807a23acede/Assets/01_Script/Ingame/FeedBack/IFeedback.cs#L2-L5"}],"scale":[{"path":"Assets/01_Script/Ingame/FeedBack/ScaleFeedback.cs","line":21,"endLine":29,"href":"https://github.com/ruddnjsdl012-blip/CapybaraCLicker/blob/94a4dd4d69bcda02ba184b726f56f807a23acede/Assets/01_Script/Ingame/FeedBack/ScaleFeedback.cs#L21-L29"}],"flash":[{"path":"Assets/01_Script/Ingame/FeedBack/FlashFeedback.cs","line":22,"endLine":30,"href":"https://github.com/ruddnjsdl012-blip/CapybaraCLicker/blob/94a4dd4d69bcda02ba184b726f56f807a23acede/Assets/01_Script/Ingame/FeedBack/FlashFeedback.cs#L22-L30"}],"sound":[{"path":"Assets/01_Script/Ingame/FeedBack/SoundFeedback.cs","line":19,"endLine":26,"href":"https://github.com/ruddnjsdl012-blip/CapybaraCLicker/blob/94a4dd4d69bcda02ba184b726f56f807a23acede/Assets/01_Script/Ingame/FeedBack/SoundFeedback.cs#L19-L26"}],"shake":[{"path":"Assets/01_Script/Ingame/FeedBack/CameraShakeFeedback.cs","line":44,"endLine":64,"href":"https://github.com/ruddnjsdl012-blip/CapybaraCLicker/blob/94a4dd4d69bcda02ba184b726f56f807a23acede/Assets/01_Script/Ingame/FeedBack/CameraShakeFeedback.cs#L44-L64"}],"floater":[{"path":"Assets/01_Script/Ingame/FeedBack/DamageFloaterFeedback.cs","line":45,"endLine":62,"href":"https://github.com/ruddnjsdl012-blip/CapybaraCLicker/blob/94a4dd4d69bcda02ba184b726f56f807a23acede/Assets/01_Script/Ingame/FeedBack/DamageFloaterFeedback.cs#L45-L62"},{"path":"Assets/01_Script/Ingame/DamageFloater/DamageFloater.cs","line":60,"endLine":70,"href":"https://github.com/ruddnjsdl012-blip/CapybaraCLicker/blob/94a4dd4d69bcda02ba184b726f56f807a23acede/Assets/01_Script/Ingame/DamageFloater/DamageFloater.cs#L60-L70"}],"hiteffect":[{"path":"Assets/01_Script/Ingame/FeedBack/HitEffectFeedback.cs","line":41,"endLine":53,"href":"https://github.com/ruddnjsdl012-blip/CapybaraCLicker/blob/94a4dd4d69bcda02ba184b726f56f807a23acede/Assets/01_Script/Ingame/FeedBack/HitEffectFeedback.cs#L41-L53"},{"path":"Assets/01_Script/Ingame/HitEffect/HitEffect.cs","line":32,"endLine":42,"href":"https://github.com/ruddnjsdl012-blip/CapybaraCLicker/blob/94a4dd4d69bcda02ba184b726f56f807a23acede/Assets/01_Script/Ingame/HitEffect/HitEffect.cs#L32-L42"}]}}</script>
     <script id="archify-i18n-data" type="application/json">{"locale":"ko","messages":{"viewer.kind.frontend":"프런트엔드","viewer.kind.backend":"백엔드","viewer.kind.database":"데이터베이스","viewer.kind.cloud":"클라우드","viewer.kind.security":"보안","viewer.kind.messagebus":"메시지 버스","viewer.kind.external":"외부","viewer.kind.neutral":"중립","viewer.kind.node":"노드","viewer.kind.start":"시작","viewer.kind.active":"활성","viewer.kind.waiting":"대기","viewer.kind.decision":"판단","viewer.kind.success":"성공","viewer.kind.failure":"실패","viewer.toolbar.actions":"다이어그램 동작","viewer.diagnosis.button":"코드 분석","viewer.diagnosis.title":"아키텍처 진단","viewer.diagnosis.local":"Archify에 내장되어 있으며 로컬에서 실행됩니다","viewer.diagnosis.starMapTitle":"방사형 별 지도","viewer.diagnosis.starMap":"방사형 별 지도로 파일과 함수 사이의 의존 관계를 살펴보세요.","viewer.diagnosis.modelTitle":"회전 가능한 3D 모델","viewer.diagnosis.model":"3D 모델을 돌려 모듈이 어떻게 연결되는지 확인하세요.","viewer.diagnosis.countsTitle":"구성 요소별 문제 수","viewer.diagnosis.counts":"이 다이어그램에서 구성 요소별 문제 수, 의존성이 집중된 영역, 순환 의존성, 그리고 그림에 표시되지 않은 의존성을 확인하세요.","viewer.diagnosis.findingsTitle":"소스 코드와 AI 수정","viewer.diagnosis.findings":"각 발견 사항에서 소스 코드를 열고 AI에 수정 작업을 맡길 수 있습니다.","viewer.diagnosis.ask":"AI 어시스턴트에게 이렇게 요청하세요:","viewer.diagnosis.prompt":"Archify로 이 프로젝트의 아키텍처 다이어그램을 만들고 아키텍처 진단을 시작해 줘.","viewer.diagnosis.copy":"요청 복사","viewer.theme.toggle.title":"테마 전환 (T)","viewer.theme.toggle":"색상 테마 전환","viewer.theme.dark":"다크","viewer.theme.light":"라이트","viewer.preset.choose.title":"시각 스타일 선택 (S로 순환)","viewer.preset.choose":"시각 스타일 선택","viewer.preset.style":"스타일","viewer.preset.menu":"시각 스타일","viewer.preset.identity":"시각적 정체성","viewer.preset.cycles":"S로 순환","viewer.preset.classic":"클래식","viewer.preset.classic.short":"클래식","viewer.preset.classic.hint":"안정적인 기술 기본 스타일","viewer.preset.flow":"시그널 플로우","viewer.preset.flow.short":"플로우","viewer.preset.flow.hint":"동적 흐름을 강조하는 프레젠테이션","viewer.preset.blueprint":"블루프린트","viewer.preset.blueprint.hint":"엔지니어링 리뷰용","viewer.preset.editorial":"에디토리얼","viewer.preset.editorial.hint":"발행 및 출시 노트에 적합","viewer.preset.badge.signalFlow":"시그널 플로우","viewer.preset.badge.blueprint":"블루프린트 / 개정 01","viewer.preset.badge.editorial":"에디토리얼 / 현장 노트","viewer.preset.badge.editorialPlate":"ARCHIFY / 도판 04","viewer.preset.current":"현재 시각 스타일: {style}. 시각 스타일 선택","viewer.motion.live":"동적","viewer.motion.still":"정적","viewer.motion.pause":"동작 일시정지","viewer.motion.resume":"동작 재개","viewer.motion.reduced":"동작 최소화 설정으로 인해 동작이 일시정지되었습니다","viewer.motion.hidden":"페이지가 보이지 않는 동안 동작이 일시정지되었습니다","viewer.motion.yielding":"동작 일시정지; 현재 {owner}에 양보 중","viewer.motion.yielding.title":"실시간 미리보기 활성화 · {owner}에 양보 중","viewer.owner.route":"경로 탐색","viewer.owner.lens":"시맨틱 렌즈","viewer.owner.relationship":"관계 미리보기","viewer.owner.intent":"의도 추적","viewer.owner.focus":"시맨틱 포커스","viewer.owner.legend":"범례 미리보기","viewer.owner.reader":"읽는 이의 상호작용","viewer.present.enter":"프레젠테이션 모드 진입","viewer.present.enter.title":"프레젠테이션 모드 (F)","viewer.present.exit":"프레젠테이션 모드 종료","viewer.present.exit.title":"프레젠테이션 모드 종료 (F 또는 Escape)","viewer.present.present":"프레젠테이션","viewer.present.exit.label":"종료","viewer.export.button":"내보내기","viewer.export.button.title":"다이어그램 내보내기 (E)","viewer.export.diagram":"다이어그램 내보내기","viewer.export.menu":"내보내기","viewer.export.subtitle":"가볍고 깔끔한 출력물","viewer.export.share":"공유","viewer.export.shareCard":"공유 카드","viewer.export.routeShareCard":"경로 공유 카드","viewer.export.reachShareCard":"도달범위 공유 카드","viewer.export.copyDiagram":"다이어그램 복사","viewer.export.clipboardPng":"PNG를 클립보드로","viewer.export.raster":"래스터 이미지","viewer.export.image":"이미지","viewer.export.lossless":"무손실 이미지","viewer.export.compact":"압축 이미지","viewer.export.modern":"최신 이미지 포맷","viewer.export.vectorMotion":"벡터 및 동작","viewer.export.vectorMotion.heading":"벡터 및 동작","viewer.export.editable":"편집 가능한 벡터","viewer.export.svg.auto":"SVG · 자동","viewer.export.svg.auto.hint":"호스트 테마에 맞춤","viewer.export.svg.light":"SVG · 라이트","viewer.export.svg.light.hint":"항상 라이트 테마","viewer.export.svg.dark":"SVG · 다크","viewer.export.svg.dark.hint":"항상 다크 테마","viewer.export.motion6s":"6초 동작","viewer.export.unsupported":"이 브라우저에서 지원하지 않습니다","viewer.export.clipboardUnsupported":"이 브라우저는 이미지 클립보드 쓰기를 지원하지 않습니다","viewer.export.clipboardUnsupported.short":"이 브라우저는 이미지 클립보드 쓰기를 지원하지 않습니다.","viewer.export.motionUnavailable":"이 브라우저에서는 동작을 캡처할 수 없습니다","viewer.export.webmUnavailable":"이 브라우저에서는 WebM을 사용할 수 없습니다","viewer.export.failed":"내보내기 실패: {message}","viewer.export.unknownVariant":"알 수 없는 공유 카드 유형: {variant}","viewer.export.routeRequired":"경로 공유 카드를 내보내려면 먼저 경로를 추적하세요","viewer.export.reachRequired":"도달범위 공유 카드를 내보내려면 먼저 편집된 도달범위를 추적하세요","viewer.export.unknown":"알 수 없음","viewer.export.routeFailed":"경로 공유 카드 내보내기 실패: {message}","viewer.export.reachFailed":"도달범위 공유 카드 내보내기 실패: {message}","viewer.export.copyFailed":"복사 실패: {message}","viewer.export.copiedPng":"PNG를 클립보드에 복사했습니다","viewer.export.downloadedRoute":"경로 공유 카드를 다운로드했습니다","viewer.export.downloadedReach":"도달범위 공유 카드를 다운로드했습니다","viewer.export.downloadedWebm":"WebM을 다운로드했습니다","viewer.export.recording":"6초 분량 동작을 녹화 중…","viewer.export.card.routeSummary.one":"경로: {source} → {target} · 방향성 홉 {count}개","viewer.export.card.routeSummary.other":"경로: {source} → {target} · 방향성 홉 {count}개","viewer.export.card.reachSummary":"{origin}에서 시작한 편집된 {direction} · {nodes} · {links} · 최대 {hops}","viewer.export.card.node.one":"노드 {count}개","viewer.export.card.node.other":"노드 {count}개","viewer.export.card.link.one":"연결 {count}개","viewer.export.card.link.other":"연결 {count}개","viewer.export.card.hop.one":"홉 {count}개","viewer.export.card.hop.other":"홉 {count}개","viewer.export.card.routeBadge":"ARCHIFY · 경로 · {hops}","viewer.export.card.reachBadge":"ARCHIFY · {direction} 도달범위","viewer.export.direction.upstream":"업스트림","viewer.export.direction.downstream":"다운스트림","viewer.export.error.canvasUnavailable":"{label}에 캔버스를 사용할 수 없습니다","viewer.export.error.contextUnavailable":"{label}에 2D 캔버스 컨텍스트를 만들 수 없습니다","viewer.export.error.toBlobUnavailable":"{label}에서 canvas.toBlob을 사용할 수 없습니다","viewer.export.error.toBlobNull":"{label}의 canvas.toBlob이 데이터를 반환하지 않았습니다","viewer.export.error.variantsCombined":"공유 카드 유형을 함께 조합할 수 없습니다","viewer.export.error.viewerState":"공유 카드 내보내기가 임시 뷰어 상태를 제거하지 못했습니다","viewer.export.error.routeState":"경로 카드 내보내기가 해석된 경로를 안전하게 보존하지 못했습니다","viewer.export.error.reachState":"도달범위 카드 내보내기가 편집된 도달범위를 안전하게 보존하지 못했습니다","viewer.export.error.webmRequirements":"WebM 동작 내보내기는 추적 애니메이션과 브라우저의 MediaRecorder 지원이 필요합니다","viewer.export.error.mediaRecorder":"MediaRecorder 실패","viewer.export.error.emptyWebm":"MediaRecorder가 빈 WebM을 생성했습니다","viewer.export.error.webmBackground":"WebM 내보내기용 SVG 배경을 불러오지 못했습니다","viewer.guide.title":"이 시스템 살펴보기","viewer.focus.selectedNodes":"선택한 노드 {count}개","viewer.guide.eyebrow":"다이어그램 가이드","viewer.guide.close":"다이어그램 가이드 닫기","viewer.guide.inspecting":"컴파일된 시맨틱 구조 검사 중","viewer.guide.actions":"다이어그램 탐색 동작","viewer.guide.find":"아무 노드나 찾기","viewer.guide.find.hint":"라벨, 역할, 유형, 고정 ID로 검색합니다.","viewer.guide.route":"경로 추적","viewer.guide.route.aria":"방향성 경로 추적","viewer.guide.route.hint":"두 시맨틱 노드가 편집된 방향으로 어떻게 연결되는지 확인합니다.","viewer.guide.map":"전체 시스템 보기","viewer.guide.map.hint":"실시간 뷰포트와 고정 노드가 있는 시맨틱 레이더를 엽니다.","viewer.guide.lens":"시맨틱 유형 비교","viewer.guide.lens.hint":"역할 수를 세고, 트래픽을 표시하고, 직접 편집된 연결을 비교합니다.","viewer.guide.present":"프레젠테이션 모드 진입","viewer.guide.present.hint":"내보내기는 그대로 두고 실시간 다이어그램에 뷰포트 전체를 할애합니다.","viewer.guide.shortcuts":"추가 키보드 단축키","viewer.guide.shortcut.export":"내보내기","viewer.guide.shortcut.theme":"테마","viewer.guide.shortcut.style":"스타일","viewer.guide.shortcut.reset":"초기화","viewer.guide.shortcut.zoomIn":"확대","viewer.guide.shortcut.zoomOut":"축소","viewer.guide.shortcut.close":"닫기","viewer.guide.credit":"Archify가 유용했다면 GitHub에 Star를 남겨 주세요","viewer.guide.star":"Star","viewer.feedback.label":"피드백과 응원","viewer.feedback.tagline":"이해하고, 계획하고, 공유하고 싶은 모든 것을 인터랙티브 시각 자료로 바꿔 보세요.","viewer.feedback.trigger":"피드백","viewer.feedback.issue":"이슈 열기","viewer.feedback.issueHint":"버그 제보 또는 기능 제안","viewer.feedback.email":"이메일 보내기","viewer.feedback.copyEmail":"이메일 주소 복사","viewer.feedback.starPrompt":"Archify가 도움이 되었다면","viewer.feedback.star":"Star 누르기","viewer.feedback.starLabel":"GitHub에서 Archify에 Star 누르기","viewer.feedback.starTitle":"GitHub에서 Archify 응원하기","viewer.feedback.starBody":"눌러 주시는 Star 하나하나가 오픈소스 개발을 이어가는 큰 힘이 됩니다.","viewer.guide.facts":"{nodes} · {relationships}","viewer.guide.fact.node.one":"시맨틱 노드 {count}개","viewer.guide.fact.node.other":"시맨틱 노드 {count}개","viewer.guide.fact.relationship.one":"관계 {count}개","viewer.guide.fact.relationship.other":"관계 {count}개","viewer.guide.open":"다이어그램 가이드 열기","viewer.finder.title":"노드 찾기","viewer.finder.close":"노드 찾기 닫기","viewer.finder.placeholder":"라벨 또는 ID로 검색","viewer.finder.search":"다이어그램 노드 검색","viewer.finder.results":"다이어그램 노드","viewer.finder.empty":"일치하는 노드가 없습니다","viewer.finder.result.focus":"{label} 포커스","viewer.finder.result.routeStart":"{label}을(를) 경로 시작점으로 선택","viewer.finder.result.routeTarget":"{label}을(를) 경로 도착점으로 선택, {links}","viewer.finder.status.empty":"일치하는 노드가 없습니다","viewer.finder.status.count.one":"일치하는 노드 {count}개","viewer.finder.status.count.other":"일치하는 노드 {count}개","viewer.finder.noun.nodes":"노드","viewer.finder.link.one":"연결 {count}개","viewer.finder.link.other":"연결 {count}개","viewer.finder.result.focus.one":"{label} 포커스, 관련 연결 {count}개","viewer.finder.result.focus.other":"{label} 포커스, 관련 연결 {count}개","viewer.finder.status.filtered":"{noun} {available}개 중 {visible}개","viewer.finder.status.all":"{noun} {available}개","viewer.passport.eyebrow":"시맨틱 패스포트","viewer.passport.metadata":"노드 메타데이터","viewer.passport.evidence":"검증된 소스 근거","viewer.passport.verified":"검증된 소스","viewer.passport.verificationScope":"고정된 리비전 기준 로컬 Git으로 검증했습니다. 원격 접근 권한은 확인하지 않았습니다.","viewer.passport.payload":"페이로드","viewer.passport.payload.role.request":"요청","viewer.passport.payload.role.response":"응답","viewer.passport.payload.role.flow":"흐름","viewer.passport.payload.diff":"추가 {added} · 삭제 {removed} · 변경 {modified} · 유지 {unchanged}","viewer.passport.payload.unchanged":"변경되지 않은 필드 {count}개","viewer.passport.payload.sample":"예시 페이로드 (읽기 전용)","viewer.passport.payload.after":"변경 후 페이로드 (읽기 전용)","viewer.passport.payload.before":"변경 전 페이로드 (읽기 전용)","viewer.passport.payload.field.added":"추가 {path}: {after}","viewer.passport.payload.field.removed":"삭제 {path}: {before}","viewer.passport.payload.field.modified":"변경 {path}: {before} → {after}","viewer.passport.payload.field.unchanged":"{path}: {after}","viewer.passport.reach":"편집된 도달범위","viewer.passport.reach.trace":"편집된 도달가능성 추적","viewer.passport.upstream":"업스트림","viewer.passport.downstream":"다운스트림","viewer.passport.upstream.trace":"업스트림 편집 도달가능성 추적","viewer.passport.downstream.trace":"다운스트림 편집 도달가능성 추적","viewer.passport.close":"시맨틱 패스포트 닫기","viewer.passport.move":"의미 정보 패널 이동. 드래그하거나 화살표 키를 사용하고, Home 키로 초기화하세요.","viewer.passport.copy":"링크 복사","viewer.passport.copy.focus":"포커스된 노드의 링크 복사","viewer.passport.relations":"관계","viewer.passport.relations.show":"연결된 관계 표시","viewer.passport.relations.hide":"연결된 관계 숨기기","viewer.passport.relations.list":"연결된 관계","viewer.passport.copyRelation":"관계 복사","viewer.passport.copyNode":"노드 복사","viewer.passport.copyPinned":"고정된 관계의 링크 복사","viewer.passport.copySource":"소스 노드의 링크 복사","viewer.passport.copy.focused.success":"포커스된 노드 링크를 복사했습니다","viewer.passport.copy.pinned.success":"고정된 관계 링크를 복사했습니다","viewer.passport.copy.focused.failed":"포커스된 노드 링크를 복사할 수 없습니다","viewer.passport.copy.pinned.failed":"고정된 관계 링크를 복사할 수 없습니다","viewer.passport.relationship.none":"연결된 관계가 없습니다","viewer.passport.relationship.count.one":"관계 {count}개","viewer.passport.relationship.count.other":"관계 {count}개","viewer.passport.relationship.show.one":"연결된 관계 {count}개 표시","viewer.passport.relationship.show.other":"연결된 관계 {count}개 표시","viewer.passport.relationship.summary":"출향 {out}개 · 입향 {in}개{loops}","viewer.passport.relationship.loops":" · 자기순환 {count}개","viewer.passport.relationship.explorer":"직접 관계 탐색기","viewer.passport.relationship.help":"방향키로 관계를 탐색하세요. Enter 또는 Space로 상세정보를 고정하고, Escape로 지웁니다.","viewer.passport.relationship.loopsBack":"되돌아옴","viewer.passport.relationship.connectsTo":"연결 대상","viewer.passport.relationship.connectsFrom":"연결 출처","viewer.passport.relationship.pinned":"고정된 관계 · {from} → {to} · {label}","viewer.passport.relationship.inspect":"{total}개 중 {index}번 관계 검사: {from}에서 {to}로, {label}. Enter로 상세정보 확인.","viewer.passport.relationship.group.out":"출향","viewer.passport.relationship.group.in":"입향","viewer.passport.relationship.group.loop":"자기순환","viewer.passport.relationship.row":"{group}: {relationship}, {neighbor}","viewer.passport.relationship.direction.out":"출 →","viewer.passport.relationship.direction.in":"← 입","viewer.passport.relationship.direction.loop":"순환","viewer.passport.sourceCount.one":"검증된 소스 참조 {count}개","viewer.passport.sourceCount.other":"검증된 소스 참조 {count}개","viewer.passport.repository.open":"검증된 저장소 리비전 {revision} 열기","viewer.passport.source.open":"리비전 {revision}의 검증된 소스 {path} 열기","viewer.passport.source.openLink":"열기 ↗","viewer.passport.reach.upstream.one":"업스트림 편집 노드 {count}개 추적","viewer.passport.reach.upstream.other":"업스트림 편집 노드 {count}개 추적","viewer.passport.reach.downstream.one":"다운스트림 편집 노드 {count}개 추적","viewer.passport.reach.downstream.other":"다운스트림 편집 노드 {count}개 추적","viewer.passport.reach.noUpstream":"업스트림 편집 노드가 없습니다","viewer.passport.reach.noDownstream":"다운스트림 편집 노드가 없습니다","viewer.passport.reach.status":"{direction} · 노드 {nodes}개 · 연결 {links}개 · 최대 {hops}홉","viewer.route.eyebrow":"경로 탐색","viewer.route.start":"시작 노드 선택","viewer.route.start.find":"시작점 찾기","viewer.route.start.find.aria":"경로 시작점 찾기","viewer.route.copy":"링크 복사","viewer.route.copy.aria":"추적된 경로의 링크 복사","viewer.route.clear":"지우기","viewer.route.clear.aria":"경로 탐색 지우기","viewer.route.traced":"추적된 경로","viewer.route.pickTwo":"다이어그램에서 시맨틱 노드 두 개를 선택하세요","viewer.route.pickOne":"다이어그램에서 시맨틱 노드 하나를 선택하세요","viewer.route.controls":"경로 이동 제어","viewer.route.previous":"이전 경로 위치","viewer.route.play":"경로 이동 재생","viewer.route.pause":"경로 이동 일시정지","viewer.route.replay":"경로 이동 다시 재생","viewer.route.next":"다음 경로 위치","viewer.route.journey":"이동 경로","viewer.route.pause.label":"일시정지","viewer.route.replay.label":"다시 재생","viewer.route.overview":"개요","viewer.route.overview.aria":"전체 경로 개요 표시","viewer.route.instructions":"출발지를 먼저 선택한 뒤 도착지를 선택하세요. 방향이 중요합니다.","viewer.route.destination":"{label}에서 출발할 도착지 선택","viewer.route.destination.find":"도착지 찾기","viewer.route.destination.find.aria":"도달 가능한 경로 도착지 찾기","viewer.route.differentDestination":"다른 도착지 선택","viewer.route.distinct":"경로에는 서로 다른 시맨틱 노드 두 개가 필요합니다.","viewer.route.unreachable":"{label}(으)로 가는 방향성 경로가 없습니다","viewer.route.unreachable.detail":"{source}에서 {target}에 도달할 수 없습니다. 강조 표시된 도착지를 선택하세요.","viewer.route.start.instructions":"출발지를 선택하세요. 다음 단계에서는 방향성으로 도달 가능한 도착지만 표시됩니다.","viewer.route.copy.success":"추적된 경로 링크를 복사했습니다","viewer.route.copy.failed":"경로 링크를 복사할 수 없습니다","viewer.route.position":"경로 위치 {total}개 중 {index}번: {label}","viewer.route.step":"{total}단계 중 {index}단계 · {phase} · {label}","viewer.route.motionRequired":"자동 이동에는 동적 모드가 필요합니다","viewer.route.trigger.clear":"추적된 경로 지우기","viewer.route.overview.status":"{nodes} · {hops} · 최단 편집 경로","viewer.route.overview.node.one":"노드 {count}개","viewer.route.overview.node.other":"노드 {count}개","viewer.route.overview.hop.one":"방향성 홉 {count}개","viewer.route.overview.hop.other":"방향성 홉 {count}개","viewer.route.phase.playing":"재생 중","viewer.route.phase.complete":"완료됨","viewer.route.phase.inspecting":"검사 중","viewer.route.destination.count.one":"방향성 도착지 {count}개 사용 가능. 강조 표시된 노드를 선택하세요.","viewer.route.destination.count.other":"방향성 도착지 {count}개 사용 가능. 강조 표시된 노드를 선택하세요.","viewer.route.noOutgoing":"여기서 시작하는 출향 경로가 없습니다. 지우고 다른 출발지를 선택하세요.","viewer.route.result.title":"{source}에서 {target}까지","viewer.route.finder.source.title":"경로 시작점 선택","viewer.route.finder.source.placeholder":"경로 출발지 검색","viewer.route.finder.source.empty":"일치하는 경로 출발지가 없습니다","viewer.route.finder.source.results":"경로를 시작할 수 있는 노드","viewer.route.finder.source.noun":"경로 출발지","viewer.route.finder.source.badge":"시작","viewer.route.finder.target.title":"{label}에서 출발할 도착지","viewer.route.finder.target.placeholder":"도달 가능한 도착지 검색","viewer.route.finder.target.empty":"일치하는 도달 가능한 도착지가 없습니다","viewer.route.finder.target.results":"도달 가능한 경로 도착지","viewer.route.finder.target.noun":"도달 가능한 도착지","viewer.route.hop.one":"홉 {count}개","viewer.route.hop.other":"홉 {count}개","viewer.lens.eyebrow":"시맨틱 렌즈","viewer.lens.title":"시스템 역할 비교","viewer.lens.close":"시맨틱 렌즈 닫기","viewer.lens.instruction":"시맨틱 유형을 최대 두 개까지 선택하세요. 하나를 선택하면 실제 트래픽을 표시하고, 두 개를 선택하면 직접 편집된 관계만 비교합니다.","viewer.lens.kinds":"시맨틱 유형","viewer.lens.choose":"유형을 선택해 해당 노드와 연결된 관계를 확인하세요.","viewer.lens.copy":"시맨틱 렌즈 링크 복사","viewer.lens.clear":"시맨틱 렌즈 지우기","viewer.lens.open":"시맨틱 렌즈 열기","viewer.lens.openActive":"활성 시맨틱 렌즈 열기","viewer.lens.legend":"시맨틱 범례","viewer.lens.legend.inspect.one":"{label} 검사, 노드 {count}개","viewer.lens.legend.inspect.other":"{label} 검사, 노드 {count}개","viewer.lens.kind.count.one":"{label}, 노드 {count}개","viewer.lens.kind.count.other":"{label}, 노드 {count}개","viewer.lens.compare.one":"{first} → {second}: {forward} · {second} → {first}: {reverse} · 직접 관계 {count}개","viewer.lens.compare.other":"{first} → {second}: {forward} · {second} → {first}: {reverse} · 직접 관계 {count}개","viewer.lens.single":"{nodes} · {relationships} · 연결된 주변 노드는 계속 표시됩니다","viewer.lens.node.one":"{label} 노드 {count}개","viewer.lens.node.other":"{label} 노드 {count}개","viewer.lens.relationship.one":"연결된 관계 {count}개","viewer.lens.relationship.other":"연결된 관계 {count}개","viewer.radar.title":"시맨틱 레이더","viewer.radar.building":"개요 구성 중","viewer.radar.openFull":"전체 시맨틱 레이더 열기","viewer.radar.open":"레이더 열기","viewer.radar.close":"시맨틱 레이더 닫기","viewer.radar.surface":"다이어그램 개요입니다. 노드를 클릭해 포커스하거나 방향키로 이동하세요.","viewer.radar.click":"노드 클릭","viewer.radar.drag":"드래그로 이동","viewer.radar.space":"시맨틱 레이더를 표시하려면 지도 공간이 더 필요합니다.","viewer.radar.nodes":"시맨틱 다이어그램 레이더 노드","viewer.radar.focus":"시맨틱 레이더에서 {label} 포커스","viewer.radar.status":"노드 {count}개 · {viewport}","viewer.radar.fullMap":"노드 {count}개 · 전체 지도","viewer.radar.compacted":"시맨틱 패스포트나 지도 컨트롤을 가리지 않도록 레이더를 축소했습니다.","viewer.radar.cancelWaiting":"지도 공간 확보를 기다리는 시맨틱 레이더 취소","viewer.radar.needsSpace":"시맨틱 레이더를 표시하려면 지도 공간이 더 필요합니다","viewer.radar.viewport.full":"전체 지도","viewer.radar.viewport.width":"너비 {percent}%","viewer.radar.viewport.scale":"뷰포트 {percent}%","viewer.nav.controls":"다이어그램 보기 제어","viewer.nav.route":"방향성 경로 추적","viewer.nav.route.title":"경로 추적 (R)","viewer.nav.route.short":"경로","viewer.nav.radar":"시맨틱 레이더 열기","viewer.nav.radar.title":"시맨틱 레이더 (M)","viewer.nav.radar.short":"지도","viewer.nav.lens":"시맨틱 렌즈 열기","viewer.nav.lens.title":"시맨틱 렌즈 (L)","viewer.nav.lens.short":"렌즈","viewer.nav.find":"노드 찾기","viewer.nav.find.title":"노드 찾기 (/)","viewer.outline.title":"노드 목록","viewer.rail.show":"설명 및 목록","viewer.rail.controls":"측면 패널","viewer.rail.collapse":"측면 패널 접기","viewer.rail.bottom":"패널을 다이어그램 아래로 이동","viewer.rail.right":"패널을 다이어그램 옆으로 이동","viewer.nav.guide":"다이어그램 가이드 열기","viewer.nav.guide.title":"다이어그램 가이드 (?)","viewer.nav.zoomOut":"축소","viewer.nav.zoomOut.title":"축소 (-)","viewer.nav.reset":"다이어그램 보기 초기화","viewer.nav.reset.title":"보기 초기화 (0)","viewer.nav.read":"읽기","viewer.nav.zoomIn":"확대","viewer.nav.zoomIn.title":"확대 (+)","viewer.nav.camera":"{hint}. 다이어그램 보기 초기화","viewer.nav.camera.title":"{semantic}{hint} · 보기 초기화 (0)","viewer.nav.camera.semantic":"시맨틱 카메라 활성 · ","viewer.nav.level.map":"개요","viewer.nav.level.read":"읽기","viewer.nav.level.full":"전체","viewer.nav.level.auto":"자동","viewer.nav.detail.map":"확대하면 관계 라벨과 노드 컨텍스트가 표시됩니다","viewer.nav.detail.read":"다시 확대하면 태그와 주석이 표시됩니다","viewer.nav.detail.full":"다이어그램 전체 상세정보","viewer.intent.summary":"{label}. 출향 {out}개, 입향 {in}개{loops}. 연결 총 {total}개. Enter로 상세정보 확인.","viewer.intent.loops":", 자기순환 {count}개","viewer.common.copied":"복사됨","viewer.common.copyFailed":"복사 실패","viewer.common.copyLink":"링크 복사","viewer.common.clear":"지우기","viewer.common.close":"닫기","viewer.passport.explain":"설명","viewer.passport.explain.show":"이 노드의 설명 보기","viewer.passport.explanation":"설명","viewer.passport.explanation.back":"{label} 설명. 활성화하면 패스포트로 돌아갑니다","viewer.passport.explanation.backLink":"패스포트로 돌아가기","viewer.passport.drilldowns":"하위 다이어그램","viewer.passport.drilldowns.list":"하위 다이어그램 열기","viewer.passport.drilldowns.hint":"Ctrl+클릭 또는 두 번 클릭하면 첫 항목이 열립니다","viewer.passport.drilldowns.open":"{label} 열기","viewer.passport.back":"상위 다이어그램으로 돌아가기","viewer.passport.back.aria":"상위 다이어그램으로 돌아가기","viewer.nav.back":"뒤로","viewer.nav.back.title":"상위 다이어그램으로 돌아가기"}}</script>
     <!-- Main Diagram -->
     <div class="diagram-container" data-detail-level="read"
          data-preset-badge-editorial-plate="ARCHIFY / 도판 04">
-      <svg viewBox="0 0 1248 1390" role="img" lang="ko" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="showcase" data-node-ui="" data-reader-fit="intrinsic-height" data-reader-min-text="7.5" data-reader-primary-text="14">
-        <title id="archify-diagram-title">카피바라 클리커 인게임 구조: 클릭 → Hit → 골드·연출</title>
+      <svg viewBox="0 0 1270 1058" role="img" lang="ko" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="showcase" data-node-ui="" data-reader-fit="intrinsic-height" data-reader-min-text="7.5" data-reader-primary-text="14">
+        <title id="archify-diagram-title">카피바라 클리커 구조: 클릭 → Hit → 재화 저장·연출</title>
         <desc id="archify-diagram-description">Archify로 생성한 아키텍처 다이어그램입니다.</desc>
         <!-- Definitions -->
         <defs>
@@ -6318,288 +6318,378 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <rect width="100%" height="100%" fill="url(#grid)" />
 
         <!-- Boundaries (behind everything) -->
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="0" data-composition-frame-label="입력 (ClickInfo 생성)" x="696.5999999999999" y="48" width="495" height="110" rx="12" class="c-region" stroke-width="1"/>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="0" data-composition-frame-label="입력 (ClickInfo 생성)" x="240" y="160" width="457" height="110" rx="12" class="c-region" stroke-width="1"/>
 
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="1" data-composition-frame-label="골드" x="47.99999999999997" y="804" width="568.8" height="110" rx="12" class="c-region" stroke-width="1"/>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="1" data-composition-frame-label="재화 도메인 (Outgame/Currency)" x="362" y="500" width="316" height="370" rx="12" class="c-region" stroke-width="1"/>
 
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="2" data-composition-frame-label="연출 (IFeedback)" x="680.8" y="396" width="526.6000000000001" height="926" rx="12" class="c-region" stroke-width="1"/>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="2" data-composition-frame-label="연출 (IFeedback)" x="685" y="27" width="545" height="691" rx="12" class="c-region" stroke-width="1"/>
 
         <!-- Connection paths (before components for correct z-order) -->
         <g data-graph-role="automatic-crossover" style="--step:0">
-          <path data-graph-role="automatic-crossover-underlay" d="M 892.5999999999999 122 L 929.0999999999999 122 Q 937.0999999999999 122 937.0999999999999 130 L 937.0999999999999 256" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="clicker" data-edge-to="capybara" data-edge-label="호출: Hit(Manual)" data-edge-key="0" data-edge-id="clicker-hit" data-composition-points="892.5999999999999,122;937.0999999999999,122;937.0999999999999,256" data-composition-crossover="halo" data-composition-independent="true" d="M 892.5999999999999 122 L 929.0999999999999 122 Q 937.0999999999999 122 937.0999999999999 130 L 937.0999999999999 256" class="a-emphasis" data-animate="edge" style="--step:0" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 353 250 L 353 368 Q 353 376 361 376 L 444 376" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="clicker" data-edge-to="capybara" data-edge-label="호출: Hit(Manual)" data-edge-key="0" data-edge-id="clicker-hit" data-composition-points="353,250;353,376;444,376" data-composition-crossover="halo" data-composition-independent="true" d="M 353 250 L 353 368 Q 353 376 361 376 L 444 376" class="a-emphasis" data-animate="edge" style="--step:0" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:1">
-          <path data-graph-role="automatic-crossover-underlay" d="M 1004.5999999999999 138 L 1004.5999999999999 256" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="autoclicker" data-edge-to="capybara" data-edge-label="호출: Hit(Auto)" data-edge-key="1" data-edge-id="auto-hit" data-composition-points="1004.5999999999999,138;1004.5999999999999,256" data-composition-crossover="halo" data-composition-independent="true" d="M 1004.5999999999999 138 L 1004.5999999999999 256" class="a-emphasis" data-animate="edge" style="--step:1" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 568.5 250 L 568.5 340" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="autoclicker" data-edge-to="capybara" data-edge-label="호출: Hit(Auto)" data-edge-key="1" data-edge-id="auto-hit" data-composition-points="568.5,250;568.5,340" data-composition-crossover="halo" data-composition-independent="true" d="M 568.5 250 L 568.5 340" class="a-emphasis" data-animate="edge" style="--step:1" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:2">
-          <path data-graph-role="automatic-crossover-underlay" d="M 867.5999999999999 286.1 L 578.8 286.1 Q 570.8 286.1 570.8 294.1 L 570.8 834" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="capybara" data-edge-to="gamemanager" data-edge-label="호출: AddGold" data-edge-key="2" data-edge-id="hit-gold" data-composition-points="867.5999999999999,286.1;570.8,286.1;570.8,834" data-composition-crossover="halo" data-composition-independent="true" d="M 867.5999999999999 286.1 L 578.8 286.1 Q 570.8 286.1 570.8 294.1 L 570.8 834" class="a-emphasis" data-animate="edge" style="--step:2" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 353 190 L 353 78 Q 353 70 361 70 L 437 70" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="clicker" data-edge-to="gamemanager" data-edge-label="읽기: ClickPower" data-edge-key="2" data-edge-id="clicker-power" data-composition-points="353,190;353,70;437,70" data-composition-crossover="halo" data-composition-independent="true" d="M 353 190 L 353 78 Q 353 70 361 70 L 437 70" class="a-default" data-animate="edge" style="--step:2" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:3">
-          <path data-graph-role="automatic-crossover-underlay" d="M 867.5999999999999 308.1 L 761.25 308.1 Q 753.25 308.1 753.25 316.1 L 753.25 1236" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="capybara" data-edge-to="container" data-edge-label="호출: PlayAll" data-edge-key="3" data-edge-id="hit-feedback" data-composition-points="867.5999999999999,308.1;753.25,308.1;753.25,1236" data-composition-crossover="halo" data-composition-independent="true" d="M 867.5999999999999 308.1 L 761.25 308.1 Q 753.25 308.1 753.25 316.1 L 753.25 1236" class="a-emphasis" data-animate="edge" style="--step:3" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 568.5 190 L 568.5 100" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="autoclicker" data-edge-to="gamemanager" data-edge-label="읽기: AutoPower" data-edge-key="3" data-edge-id="auto-power" data-composition-points="568.5,190;568.5,100" data-composition-crossover="halo" data-composition-independent="true" d="M 568.5 190 L 568.5 100" class="a-default" data-animate="edge" style="--step:3" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:4">
-          <path data-graph-role="automatic-crossover-underlay" d="M 282 878 L 420.79999999999995 878" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="uicurrency" data-edge-to="gamemanager" data-edge-label="구독: OnGoldChanged" data-edge-key="4" data-edge-id="ui-subscribe" data-composition-points="282,878;420.79999999999995,878" data-composition-crossover="halo" data-composition-independent="true" d="M 282 878 L 420.79999999999995 878" class="a-dashed" data-animate="edge" style="--step:4" stroke-width="1.5" marker-end="url(#arrowhead-dashed)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 520.5 412 L 520.5 530" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="capybara" data-edge-to="currency" data-edge-label="호출: Add(Gold)" data-edge-key="4" data-edge-id="hit-gold" data-composition-points="520.5,412;520.5,530" data-composition-crossover="halo" data-composition-independent="true" d="M 520.5 412 L 520.5 530" class="a-emphasis" data-animate="edge" style="--step:4" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:5">
-          <path data-graph-role="automatic-crossover-underlay" d="M 420.79999999999995 850 L 282 850" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="gamemanager" data-edge-to="uicurrency" data-edge-label="이벤트 발생 → Refresh" data-edge-key="5" data-edge-id="gold-event" data-composition-points="420.79999999999995,850;282,850" data-composition-crossover="halo" data-composition-independent="true" d="M 420.79999999999995 850 L 282 850" class="a-dashed" data-animate="edge" style="--step:5" stroke-width="1.5" marker-end="url(#arrowhead-dashed)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 597 376 L 715 376" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="capybara" data-edge-to="container" data-edge-label="호출: PlayAll" data-edge-key="5" data-edge-id="hit-feedback" data-composition-points="597,376;715,376" data-composition-crossover="halo" data-composition-independent="true" d="M 597 376 L 715 376" class="a-emphasis" data-animate="edge" style="--step:5" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:6">
-          <path data-graph-role="automatic-crossover-underlay" d="M 768.3 1236 L 768.3 478 Q 768.3 470 776.3 470 L 1006.4 470" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="container" data-edge-to="scale" data-edge-label="PlayFeedback" data-edge-key="6" data-edge-id="pf-scale" data-composition-points="768.3,1236;768.3,470;1006.4,470" data-composition-crossover="halo" data-composition-independent="true" d="M 768.3 1236 L 768.3 478 Q 768.3 470 776.3 470 L 1006.4 470" class="a-default" data-animate="edge" style="--step:6" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 520 602 L 520 660" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="currency" data-edge-to="irepo" data-edge-label="시작: Load · 변경 후: Save" data-edge-key="6" data-edge-id="currency-repo" data-composition-points="520,602;520,660" data-composition-crossover="halo" data-composition-independent="true" d="M 520 602 L 520 660" class="a-default" data-animate="edge" style="--step:6" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:7">
-          <path data-graph-role="automatic-crossover-underlay" d="M 796.3 1236 L 796.3 634 Q 796.3 626 804.3 626 L 1006.4 626" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="container" data-edge-to="flash" data-edge-label="PlayFeedback" data-edge-key="7" data-edge-id="pf-flash" data-composition-points="796.3,1236;796.3,626;1006.4,626" data-composition-crossover="halo" data-composition-independent="true" d="M 796.3 1236 L 796.3 634 Q 796.3 626 804.3 626 L 1006.4 626" class="a-default" data-animate="edge" style="--step:7" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 520.5 720 L 520.5 790" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="irepo" data-edge-to="pprepo" data-edge-label="구현 클래스가 실행" data-edge-key="7" data-edge-id="repo-impl" data-composition-points="520.5,720;520.5,790" data-composition-crossover="halo" data-composition-independent="true" d="M 520.5 720 L 520.5 790" class="a-default" data-animate="edge" style="--step:7" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:8">
-          <path data-graph-role="automatic-crossover-underlay" d="M 810.3 1236 L 810.3 776 Q 810.3 768 818.3 768 L 1006.4 768" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="container" data-edge-to="sound" data-edge-label="PlayFeedback" data-edge-key="8" data-edge-id="pf-sound" data-composition-points="810.3,1236;810.3,768;1006.4,768" data-composition-crossover="halo" data-composition-independent="true" d="M 810.3 1236 L 810.3 776 Q 810.3 768 818.3 768 L 1006.4 768" class="a-default" data-animate="edge" style="--step:8" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 520 850 L 520 930" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="pprepo" data-edge-to="prefs" data-edge-label="GetString · SetString" data-edge-key="8" data-edge-id="impl-prefs" data-composition-points="520,850;520,930" data-composition-crossover="halo" data-composition-independent="true" d="M 520 850 L 520 930" class="a-default" data-animate="edge" style="--step:8" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:9">
-          <path data-graph-role="automatic-crossover-underlay" d="M 828.3 1236 L 828.3 938 Q 828.3 930 836.3 930 L 984.9 930" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="container" data-edge-to="shake" data-edge-label="PlayFeedback" data-edge-key="9" data-edge-id="pf-shake" data-composition-points="828.3,1236;828.3,930;984.9,930" data-composition-crossover="halo" data-composition-independent="true" d="M 828.3 1236 L 828.3 938 Q 828.3 930 836.3 930 L 984.9 930" class="a-default" data-animate="edge" style="--step:9" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 263 573 L 437 573" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="uicurrency" data-edge-to="currency" data-edge-label="구독: OnCurrencyChanged" data-edge-key="9" data-edge-id="ui-subscribe" data-composition-points="263,573;437,573" data-composition-crossover="halo" data-composition-independent="true" d="M 263 573 L 437 573" class="a-dashed" data-animate="edge" style="--step:9" stroke-width="1.5" marker-end="url(#arrowhead-dashed)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:10">
-          <path data-graph-role="automatic-crossover-underlay" d="M 846.3 1236 L 846.3 1106 Q 846.3 1098 854.3 1098 L 977.4 1098" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="container" data-edge-to="floater" data-edge-label="PlayFeedback" data-edge-key="10" data-edge-id="pf-floater" data-composition-points="846.3,1236;846.3,1098;977.4,1098" data-composition-crossover="halo" data-composition-independent="true" d="M 846.3 1236 L 846.3 1106 Q 846.3 1098 854.3 1098 L 977.4 1098" class="a-default" data-animate="edge" style="--step:10" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 437 559 L 263 559" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="currency" data-edge-to="uicurrency" data-edge-label="이벤트(type) → Refresh" data-edge-key="10" data-edge-id="currency-event" data-composition-points="437,559;263,559" data-composition-crossover="halo" data-composition-independent="true" d="M 437 559 L 263 559" class="a-dashed" data-animate="edge" style="--step:10" stroke-width="1.5" marker-end="url(#arrowhead-dashed)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:11">
-          <path data-graph-role="automatic-crossover-underlay" d="M 881.8 1273 L 981.9 1273" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="container" data-edge-to="hiteffect" data-edge-label="PlayFeedback" data-edge-key="11" data-edge-id="pf-hiteffect" data-composition-points="881.8,1273;981.9,1273" data-composition-crossover="halo" data-composition-independent="true" d="M 881.8 1273 L 981.9 1273" class="a-default" data-animate="edge" style="--step:11" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 805 320 L 805 109 Q 805 101 813 101 L 1000 101" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="container" data-edge-to="scale" data-edge-label="PlayFeedback" data-edge-key="11" data-edge-id="pf-scale" data-composition-points="805,320;805,101;1000,101" data-composition-crossover="halo" data-composition-independent="true" d="M 805 320 L 805 109 Q 805 101 813 101 L 1000 101" class="a-default" data-animate="edge" style="--step:11" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:12">
+          <path data-graph-role="automatic-crossover-underlay" d="M 819 320 L 819 210 Q 819 202 827 202 L 1000 202" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="container" data-edge-to="flash" data-edge-label="PlayFeedback" data-edge-key="12" data-edge-id="pf-flash" data-composition-points="819,320;819,202;1000,202" data-composition-crossover="halo" data-composition-independent="true" d="M 819 320 L 819 210 Q 819 202 827 202 L 1000 202" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:13">
+          <path data-graph-role="automatic-crossover-underlay" d="M 895 361 L 1009 361 Q 1016 361 1016 354 L 1016 347" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="container" data-edge-to="sound" data-edge-label="PlayFeedback" data-edge-key="13" data-edge-id="pf-sound" data-composition-points="895,361;1016,361;1016,347" data-composition-crossover="halo" data-composition-independent="true" d="M 895 361 L 1009 361 Q 1016 361 1016 354 L 1016 347" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:14">
+          <path data-graph-role="automatic-crossover-underlay" d="M 895 412 L 1000 412" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="container" data-edge-to="shake" data-edge-label="PlayFeedback" data-edge-key="14" data-edge-id="pf-shake" data-composition-points="895,412;1000,412" data-composition-crossover="halo" data-composition-independent="true" d="M 895 412 L 1000 412" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:15">
+          <path data-graph-role="automatic-crossover-underlay" d="M 819 430 L 819 539 Q 819 547 827 547 L 1000 547" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="container" data-edge-to="floater" data-edge-label="PlayFeedback" data-edge-key="15" data-edge-id="pf-floater" data-composition-points="819,430;819,547;1000,547" data-composition-crossover="halo" data-composition-independent="true" d="M 819 430 L 819 539 Q 819 547 827 547 L 1000 547" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:16">
+          <path data-graph-role="automatic-crossover-underlay" d="M 805 430 L 805 654 Q 805 662 813 662 L 1000 662" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="container" data-edge-to="hiteffect" data-edge-label="PlayFeedback" data-edge-key="16" data-edge-id="pf-hiteffect" data-composition-points="805,430;805,662;1000,662" data-composition-crossover="halo" data-composition-independent="true" d="M 805 430 L 805 654 Q 805 662 813 662 L 1000 662" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
 
         <!-- Components -->
         <g id="node-clicker" data-node-id="clicker" data-node-label="Clicker" tabindex="0" role="button" aria-label="Clicker 포커스, 손 클릭 · Pointer.current, 입력 (ClickInfo 생성)" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="손 클릭 · Pointer.current" data-node-context="입력 (ClickInfo 생성)">
           <title>Clicker · 손 클릭 · Pointer.current · 입력 (ClickInfo 생성)</title>
-          <rect x="726.5999999999999" y="78" width="166" height="60" rx="8" class="c-mask"/>
-          <rect x="726.5999999999999" y="78" width="166" height="60" rx="8" class="c-frontend" data-animate="node" style="--step:0" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(732.5999999999999 84) scale(0.6875)">
+          <rect x="270" y="190" width="166" height="60" rx="8" class="c-mask"/>
+          <rect x="270" y="190" width="166" height="60" rx="8" class="c-frontend" data-animate="node" style="--step:0" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(276 196) scale(0.6875)">
             <rect x="2" y="3" width="12" height="10" rx="2"/>
             <path d="M2 6.5h12"/>
             <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
             <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="809.5999999999999" y="106" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Clicker</text>
-        <text data-detail="context" x="809.5999999999999" y="122" class="t-muted" font-size="10.5" text-anchor="middle">손 클릭 · Pointer.current</text>
+          <text data-node-label="" data-detail-anchor="" x="353" y="218" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Clicker</text>
+        <text data-detail="context" x="353" y="234" class="t-muted" font-size="10.5" text-anchor="middle">손 클릭 · Pointer.current</text>
         </g>
 
         <g id="node-autoclicker" data-node-id="autoclicker" data-node-label="AutoClicker" tabindex="0" role="button" aria-label="AutoClicker 포커스, 오리 · _interval마다 자동 공격, 입력 (ClickInfo 생성)" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="오리 · _interval마다 자동 공격" data-node-context="입력 (ClickInfo 생성)">
           <title>AutoClicker · 오리 · _interval마다 자동 공격 · 입력 (ClickInfo 생성)</title>
-          <rect x="964.5999999999999" y="78" width="197" height="60" rx="8" class="c-mask"/>
-          <rect x="964.5999999999999" y="78" width="197" height="60" rx="8" class="c-frontend" data-animate="node" style="--step:1" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(970.5999999999999 84) scale(0.6875)">
+          <rect x="470" y="190" width="197" height="60" rx="8" class="c-mask"/>
+          <rect x="470" y="190" width="197" height="60" rx="8" class="c-frontend" data-animate="node" style="--step:1" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(476 196) scale(0.6875)">
             <rect x="2" y="3" width="12" height="10" rx="2"/>
             <path d="M2 6.5h12"/>
             <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
             <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="1063.1" y="106" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">AutoClicker</text>
-        <text data-detail="context" x="1063.1" y="122" class="t-muted" font-size="10.5" text-anchor="middle">오리 · _interval마다 자동 공격</text>
+          <text data-node-label="" data-detail-anchor="" x="568.5" y="218" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">AutoClicker</text>
+        <text data-detail="context" x="568.5" y="234" class="t-muted" font-size="10.5" text-anchor="middle">오리 · _interval마다 자동 공격</text>
+        </g>
+
+        <g id="node-gamemanager" data-node-id="gamemanager" data-node-label="GameManager" tabindex="0" role="button" aria-label="GameManager 포커스, 싱글톤 · 클릭·자동 파워만, 아키텍처 구성요소" aria-pressed="false" data-node-kind="backend" data-node-sublabel="싱글톤 · 클릭·자동 파워만" data-node-context="아키텍처 구성요소">
+          <title>GameManager · 싱글톤 · 클릭·자동 파워만 · 아키텍처 구성요소</title>
+          <rect x="437" y="40" width="166" height="60" rx="8" class="c-mask"/>
+          <rect x="437" y="40" width="166" height="60" rx="8" class="c-backend" data-animate="node" style="--step:3" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(443 46) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="520" y="68" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">GameManager</text>
+        <text data-detail="context" x="520" y="84" class="t-muted" font-size="10.5" text-anchor="middle">싱글톤 · 클릭·자동 파워만</text>
         </g>
 
         <g id="node-capybara" data-node-id="capybara" data-node-label="Capybara.Hit()" tabindex="0" role="button" aria-label="Capybara.Hit() 포커스, 모든 대미지의 단일 입구, 아키텍처 구성요소" aria-pressed="false" data-node-kind="backend" data-node-sublabel="모든 대미지의 단일 입구" data-node-tag="Damage ≤ 0이면 무시" data-node-context="아키텍처 구성요소">
           <title>Capybara.Hit() · 모든 대미지의 단일 입구 · 아키텍처 구성요소 · Damage ≤ 0이면 무시</title>
-          <rect x="867.5999999999999" y="256" width="153" height="72" rx="8" class="c-mask"/>
-          <rect x="867.5999999999999" y="256" width="153" height="72" rx="8" class="c-backend" data-animate="node" style="--step:1" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(873.5999999999999 262) scale(0.6875)">
+          <rect x="444" y="340" width="153" height="72" rx="8" class="c-mask"/>
+          <rect x="444" y="340" width="153" height="72" rx="8" class="c-backend" data-animate="node" style="--step:1" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(450 346) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="944.0999999999999" y="290" class="t-primary" font-size="12.5" font-weight="600" text-anchor="middle">Capybara.Hit()</text>
-        <text data-detail="context" x="944.0999999999999" y="306" class="t-muted" font-size="10.5" text-anchor="middle">모든 대미지의 단일 입구</text>
-        <text data-detail="fine" x="944.0999999999999" y="320" class="t-backend" font-size="7" text-anchor="middle">Damage ≤ 0이면 무시</text>
+          <text data-node-label="" data-detail-anchor="" x="520.5" y="374" class="t-primary" font-size="12.5" font-weight="600" text-anchor="middle">Capybara.Hit()</text>
+        <text data-detail="context" x="520.5" y="390" class="t-muted" font-size="10.5" text-anchor="middle">모든 대미지의 단일 입구</text>
+        <text data-detail="fine" x="520.5" y="404" class="t-backend" font-size="7" text-anchor="middle">Damage ≤ 0이면 무시</text>
         </g>
 
-        <g id="node-gamemanager" data-node-id="gamemanager" data-node-label="GameManager" tabindex="0" role="button" aria-label="GameManager 포커스, 싱글톤 · 골드와 파워 보관, 골드" aria-pressed="false" data-node-kind="backend" data-node-sublabel="싱글톤 · 골드와 파워 보관" data-node-context="골드">
-          <title>GameManager · 싱글톤 · 골드와 파워 보관 · 골드</title>
-          <rect x="420.79999999999995" y="834" width="166" height="60" rx="8" class="c-mask"/>
-          <rect x="420.79999999999995" y="834" width="166" height="60" rx="8" class="c-backend" data-animate="node" style="--step:3" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(426.79999999999995 840) scale(0.6875)">
+        <g id="node-currency" data-node-id="currency" data-node-label="CurrencyManager" tabindex="0" role="button" aria-label="CurrencyManager 포커스, 싱글톤 · 종류별 잔액 배열, 재화 도메인 (Outgame/Currency)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="싱글톤 · 종류별 잔액 배열" data-node-tag="amount ≤ 0이면 무시" data-node-context="재화 도메인 (Outgame/Currency)">
+          <title>CurrencyManager · 싱글톤 · 종류별 잔액 배열 · 재화 도메인 (Outgame/Currency) · amount ≤ 0이면 무시</title>
+          <rect x="437" y="530" width="166" height="72" rx="8" class="c-mask"/>
+          <rect x="437" y="530" width="166" height="72" rx="8" class="c-backend" data-animate="node" style="--step:5" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(443 536) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="503.79999999999995" y="862" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">GameManager</text>
-        <text data-detail="context" x="503.79999999999995" y="878" class="t-muted" font-size="10.5" text-anchor="middle">싱글톤 · 골드와 파워 보관</text>
+          <text data-node-label="" data-detail-anchor="" x="520" y="564" class="t-primary" font-size="13.1" font-weight="600" text-anchor="middle">CurrencyManager</text>
+        <text data-detail="context" x="520" y="580" class="t-muted" font-size="10.5" text-anchor="middle">싱글톤 · 종류별 잔액 배열</text>
+        <text data-detail="fine" x="520" y="594" class="t-backend" font-size="7" text-anchor="middle">amount ≤ 0이면 무시</text>
         </g>
 
-        <g id="node-uicurrency" data-node-id="uicurrency" data-node-label="UI_Currency" tabindex="0" role="button" aria-label="UI_Currency 포커스, 골드 텍스트 · ToFormattedString, 골드" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="골드 텍스트 · ToFormattedString" data-node-context="골드">
-          <title>UI_Currency · 골드 텍스트 · ToFormattedString · 골드</title>
-          <rect x="77.99999999999997" y="834" width="204" height="60" rx="8" class="c-mask"/>
-          <rect x="77.99999999999997" y="834" width="204" height="60" rx="8" class="c-frontend" data-animate="node" style="--step:4" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(83.99999999999997 840) scale(0.6875)">
+        <g id="node-irepo" data-node-id="irepo" data-node-label="ICurrencyRepository" tabindex="0" role="button" aria-label="ICurrencyRepository 포커스, 저장 약속 · Load / Save, 재화 도메인 (Outgame/Currency)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="저장 약속 · Load / Save" data-node-context="재화 도메인 (Outgame/Currency)">
+          <title>ICurrencyRepository · 저장 약속 · Load / Save · 재화 도메인 (Outgame/Currency)</title>
+          <rect x="428" y="660" width="185" height="60" rx="8" class="c-mask"/>
+          <rect x="428" y="660" width="185" height="60" rx="8" class="c-backend" data-animate="node" style="--step:7" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(434 666) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="520.5" y="688" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">ICurrencyRepository</text>
+        <text data-detail="context" x="520.5" y="704" class="t-muted" font-size="10.5" text-anchor="middle">저장 약속 · Load / Save</text>
+        </g>
+
+        <g id="node-pprepo" data-node-id="pprepo" data-node-label="PlayerPrefsCurrencyRepository" tabindex="0" role="button" aria-label="PlayerPrefsCurrencyRepository 포커스, 약속 구현 · 일반 클래스, 재화 도메인 (Outgame/Currency)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="약속 구현 · 일반 클래스" data-node-context="재화 도메인 (Outgame/Currency)">
+          <title>PlayerPrefsCurrencyRepository · 약속 구현 · 일반 클래스 · 재화 도메인 (Outgame/Currency)</title>
+          <rect x="392" y="790" width="256" height="60" rx="8" class="c-mask"/>
+          <rect x="392" y="790" width="256" height="60" rx="8" class="c-backend" data-animate="node" style="--step:8" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(398 796) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="520" y="818" class="t-primary" font-size="11.9" font-weight="600" text-anchor="middle">PlayerPrefsCurrencyRepository</text>
+        <text data-detail="context" x="520" y="834" class="t-muted" font-size="10.5" text-anchor="middle">약속 구현 · 일반 클래스</text>
+        </g>
+
+        <g id="node-prefs" data-node-id="prefs" data-node-label="PlayerPrefs" tabindex="0" role="button" aria-label="PlayerPrefs 포커스, Currency_Gold · Currency_Gem, 아키텍처 구성요소" aria-pressed="false" data-node-kind="database" data-node-sublabel="Currency_Gold · Currency_Gem" data-node-context="아키텍처 구성요소">
+          <title>PlayerPrefs · Currency_Gold · Currency_Gem · 아키텍처 구성요소</title>
+          <rect x="428" y="930" width="185" height="60" rx="8" class="c-mask"/>
+          <rect x="428" y="930" width="185" height="60" rx="8" class="c-database" data-animate="node" style="--step:9" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(434 936) scale(0.6875)">
+            <ellipse cx="8" cy="4" rx="5" ry="2"/>
+            <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="520.5" y="958" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">PlayerPrefs</text>
+        <text data-detail="context" x="520.5" y="974" class="t-muted" font-size="10.5" text-anchor="middle">Currency_Gold · Currency_Gem</text>
+        </g>
+
+        <g id="node-uicurrency" data-node-id="uicurrency" data-node-label="UI_Currency" tabindex="0" role="button" aria-label="UI_Currency 포커스, 골드·젬 텍스트 · ToFormattedString, 아키텍처 구성요소" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="골드·젬 텍스트 · ToFormattedString" data-node-context="아키텍처 구성요소">
+          <title>UI_Currency · 골드·젬 텍스트 · ToFormattedString · 아키텍처 구성요소</title>
+          <rect x="40" y="536" width="223" height="60" rx="8" class="c-mask"/>
+          <rect x="40" y="536" width="223" height="60" rx="8" class="c-frontend" data-animate="node" style="--step:9" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(46 542) scale(0.6875)">
             <rect x="2" y="3" width="12" height="10" rx="2"/>
             <path d="M2 6.5h12"/>
             <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
             <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="179.99999999999997" y="862" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">UI_Currency</text>
-        <text data-detail="context" x="179.99999999999997" y="878" class="t-muted" font-size="10.5" text-anchor="middle">골드 텍스트 · ToFormattedString</text>
+          <text data-node-label="" data-detail-anchor="" x="151.5" y="564" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">UI_Currency</text>
+        <text data-detail="context" x="151.5" y="580" class="t-muted" font-size="10.5" text-anchor="middle">골드·젬 텍스트 · ToFormattedString</text>
         </g>
 
         <g id="node-container" data-node-id="container" data-node-label="FeedbackContainer" tabindex="0" role="button" aria-label="FeedbackContainer 포커스, PlayAll · IFeedback 묶음, 연출 (IFeedback)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="PlayAll · IFeedback 묶음" data-node-context="연출 (IFeedback)">
           <title>FeedbackContainer · PlayAll · IFeedback 묶음 · 연출 (IFeedback)</title>
-          <rect x="710.8" y="1236" width="171" height="60" rx="8" class="c-mask"/>
-          <rect x="710.8" y="1236" width="171" height="60" rx="8" class="c-backend" data-animate="node" style="--step:4" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(716.8 1242) scale(0.6875)">
+          <rect x="715" y="320" width="180" height="110" rx="8" class="c-mask"/>
+          <rect x="715" y="320" width="180" height="110" rx="8" class="c-backend" data-animate="node" style="--step:6" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(721 326) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="796.3" y="1264" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">FeedbackContainer</text>
-        <text data-detail="context" x="796.3" y="1280" class="t-muted" font-size="10.5" text-anchor="middle">PlayAll · IFeedback 묶음</text>
+          <text data-node-label="" data-detail-anchor="" x="805" y="373" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">FeedbackContainer</text>
+        <text data-detail="context" x="805" y="389" class="t-muted" font-size="10.5" text-anchor="middle">PlayAll · IFeedback 묶음</text>
         </g>
 
         <g id="node-scale" data-node-id="scale" data-node-label="ScaleFeedback" tabindex="0" role="button" aria-label="ScaleFeedback 포커스, DOPunchScale 움찔, 연출 (IFeedback)" aria-pressed="false" data-node-kind="cloud" data-node-sublabel="DOPunchScale 움찔" data-node-context="연출 (IFeedback)">
           <title>ScaleFeedback · DOPunchScale 움찔 · 연출 (IFeedback)</title>
-          <rect x="1006.4" y="426" width="142" height="60" rx="8" class="c-mask"/>
-          <rect x="1006.4" y="426" width="142" height="60" rx="8" class="c-cloud" data-animate="node" style="--step:7" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="cloud" class="semantic-sigil s-cloud" transform="translate(1012.4 432) scale(0.6875)">
+          <rect x="1000" y="57" width="142" height="60" rx="8" class="c-mask"/>
+          <rect x="1000" y="57" width="142" height="60" rx="8" class="c-cloud" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="cloud" class="semantic-sigil s-cloud" transform="translate(1006 63) scale(0.6875)">
             <path d="M4.3 12.5h7.3a2.4 2.4 0 0 0 .2-4.8 4 4 0 0 0-7.5-1.3A3.1 3.1 0 0 0 4.3 12.5Z"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="1077.4" y="454" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">ScaleFeedback</text>
-        <text data-detail="context" x="1077.4" y="470" class="t-muted" font-size="10.5" text-anchor="middle">DOPunchScale 움찔</text>
+          <text data-node-label="" data-detail-anchor="" x="1071" y="85" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">ScaleFeedback</text>
+        <text data-detail="context" x="1071" y="101" class="t-muted" font-size="10.5" text-anchor="middle">DOPunchScale 움찔</text>
         </g>
 
         <g id="node-flash" data-node-id="flash" data-node-label="FlashFeedback" tabindex="0" role="button" aria-label="FlashFeedback 포커스, DOColor 번쩍임, 연출 (IFeedback)" aria-pressed="false" data-node-kind="cloud" data-node-sublabel="DOColor 번쩍임" data-node-context="연출 (IFeedback)">
           <title>FlashFeedback · DOColor 번쩍임 · 연출 (IFeedback)</title>
-          <rect x="1006.4" y="582" width="142" height="60" rx="8" class="c-mask"/>
-          <rect x="1006.4" y="582" width="142" height="60" rx="8" class="c-cloud" data-animate="node" style="--step:8" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="cloud" class="semantic-sigil s-cloud" transform="translate(1012.4 588) scale(0.6875)">
+          <rect x="1000" y="172" width="142" height="60" rx="8" class="c-mask"/>
+          <rect x="1000" y="172" width="142" height="60" rx="8" class="c-cloud" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="cloud" class="semantic-sigil s-cloud" transform="translate(1006 178) scale(0.6875)">
             <path d="M4.3 12.5h7.3a2.4 2.4 0 0 0 .2-4.8 4 4 0 0 0-7.5-1.3A3.1 3.1 0 0 0 4.3 12.5Z"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="1077.4" y="610" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">FlashFeedback</text>
-        <text data-detail="context" x="1077.4" y="626" class="t-muted" font-size="10.5" text-anchor="middle">DOColor 번쩍임</text>
+          <text data-node-label="" data-detail-anchor="" x="1071" y="200" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">FlashFeedback</text>
+        <text data-detail="context" x="1071" y="216" class="t-muted" font-size="10.5" text-anchor="middle">DOColor 번쩍임</text>
         </g>
 
         <g id="node-sound" data-node-id="sound" data-node-label="SoundFeedback" tabindex="0" role="button" aria-label="SoundFeedback 포커스, 랜덤 피치 효과음, 연출 (IFeedback)" aria-pressed="false" data-node-kind="cloud" data-node-sublabel="랜덤 피치 효과음" data-node-context="연출 (IFeedback)">
           <title>SoundFeedback · 랜덤 피치 효과음 · 연출 (IFeedback)</title>
-          <rect x="1006.4" y="738" width="142" height="60" rx="8" class="c-mask"/>
-          <rect x="1006.4" y="738" width="142" height="60" rx="8" class="c-cloud" data-animate="node" style="--step:9" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="cloud" class="semantic-sigil s-cloud" transform="translate(1012.4 744) scale(0.6875)">
+          <rect x="1000" y="287" width="142" height="60" rx="8" class="c-mask"/>
+          <rect x="1000" y="287" width="142" height="60" rx="8" class="c-cloud" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="cloud" class="semantic-sigil s-cloud" transform="translate(1006 293) scale(0.6875)">
             <path d="M4.3 12.5h7.3a2.4 2.4 0 0 0 .2-4.8 4 4 0 0 0-7.5-1.3A3.1 3.1 0 0 0 4.3 12.5Z"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="1077.4" y="766" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">SoundFeedback</text>
-        <text data-detail="context" x="1077.4" y="782" class="t-muted" font-size="10.5" text-anchor="middle">랜덤 피치 효과음</text>
+          <text data-node-label="" data-detail-anchor="" x="1071" y="315" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">SoundFeedback</text>
+        <text data-detail="context" x="1071" y="331" class="t-muted" font-size="10.5" text-anchor="middle">랜덤 피치 효과음</text>
         </g>
 
         <g id="node-shake" data-node-id="shake" data-node-label="CameraShakeFeedback" tabindex="0" role="button" aria-label="CameraShakeFeedback 포커스, 카메라 흔들기, 연출 (IFeedback)" aria-pressed="false" data-node-kind="cloud" data-node-sublabel="카메라 흔들기" data-node-tag="Manual일 때만" data-node-context="연출 (IFeedback)">
           <title>CameraShakeFeedback · 카메라 흔들기 · 연출 (IFeedback) · Manual일 때만</title>
-          <rect x="984.9" y="894" width="185" height="72" rx="8" class="c-mask"/>
-          <rect x="984.9" y="894" width="185" height="72" rx="8" class="c-cloud" data-animate="node" style="--step:10" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="cloud" class="semantic-sigil s-cloud" transform="translate(990.9 900) scale(0.6875)">
+          <rect x="1000" y="396" width="185" height="72" rx="8" class="c-mask"/>
+          <rect x="1000" y="396" width="185" height="72" rx="8" class="c-cloud" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="cloud" class="semantic-sigil s-cloud" transform="translate(1006 402) scale(0.6875)">
             <path d="M4.3 12.5h7.3a2.4 2.4 0 0 0 .2-4.8 4 4 0 0 0-7.5-1.3A3.1 3.1 0 0 0 4.3 12.5Z"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="1077.4" y="928" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">CameraShakeFeedback</text>
-        <text data-detail="context" x="1077.4" y="944" class="t-muted" font-size="10.5" text-anchor="middle">카메라 흔들기</text>
-        <text data-detail="fine" x="1077.4" y="958" class="t-cloud" font-size="7" text-anchor="middle">Manual일 때만</text>
+          <text data-node-label="" data-detail-anchor="" x="1092.5" y="430" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">CameraShakeFeedback</text>
+        <text data-detail="context" x="1092.5" y="446" class="t-muted" font-size="10.5" text-anchor="middle">카메라 흔들기</text>
+        <text data-detail="fine" x="1092.5" y="460" class="t-cloud" font-size="7" text-anchor="middle">Manual일 때만</text>
         </g>
 
         <g id="node-floater" data-node-id="floater" data-node-label="DamageFloaterFeedback" tabindex="0" role="button" aria-label="DamageFloaterFeedback 포커스, 풀에서 대미지 숫자 Get → Show, 연출 (IFeedback)" aria-pressed="false" data-node-kind="cloud" data-node-sublabel="풀에서 대미지 숫자 Get → Show" data-node-tag="ObjectPool" data-node-context="연출 (IFeedback)">
           <title>DamageFloaterFeedback · 풀에서 대미지 숫자 Get → Show · 연출 (IFeedback) · ObjectPool</title>
-          <rect x="977.4" y="1062" width="200" height="72" rx="8" class="c-mask"/>
-          <rect x="977.4" y="1062" width="200" height="72" rx="8" class="c-cloud" data-animate="node" style="--step:11" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="cloud" class="semantic-sigil s-cloud" transform="translate(983.4 1068) scale(0.6875)">
+          <rect x="1000" y="511" width="200" height="72" rx="8" class="c-mask"/>
+          <rect x="1000" y="511" width="200" height="72" rx="8" class="c-cloud" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="cloud" class="semantic-sigil s-cloud" transform="translate(1006 517) scale(0.6875)">
             <path d="M4.3 12.5h7.3a2.4 2.4 0 0 0 .2-4.8 4 4 0 0 0-7.5-1.3A3.1 3.1 0 0 0 4.3 12.5Z"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="1077.4" y="1096" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">DamageFloaterFeedback</text>
-        <text data-detail="context" x="1077.4" y="1112" class="t-muted" font-size="10.5" text-anchor="middle">풀에서 대미지 숫자 Get → Show</text>
-        <text data-detail="fine" x="1077.4" y="1126" class="t-cloud" font-size="7" text-anchor="middle">ObjectPool</text>
+          <text data-node-label="" data-detail-anchor="" x="1100" y="545" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">DamageFloaterFeedback</text>
+        <text data-detail="context" x="1100" y="561" class="t-muted" font-size="10.5" text-anchor="middle">풀에서 대미지 숫자 Get → Show</text>
+        <text data-detail="fine" x="1100" y="575" class="t-cloud" font-size="7" text-anchor="middle">ObjectPool</text>
         </g>
 
         <g id="node-hiteffect" data-node-id="hiteffect" data-node-label="HitEffectFeedback" tabindex="0" role="button" aria-label="HitEffectFeedback 포커스, 풀에서 타격 이펙트 Get → Play, 연출 (IFeedback)" aria-pressed="false" data-node-kind="cloud" data-node-sublabel="풀에서 타격 이펙트 Get → Play" data-node-tag="ObjectPool" data-node-context="연출 (IFeedback)">
           <title>HitEffectFeedback · 풀에서 타격 이펙트 Get → Play · 연출 (IFeedback) · ObjectPool</title>
-          <rect x="981.9" y="1230" width="191" height="72" rx="8" class="c-mask"/>
-          <rect x="981.9" y="1230" width="191" height="72" rx="8" class="c-cloud" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="cloud" class="semantic-sigil s-cloud" transform="translate(987.9 1236) scale(0.6875)">
+          <rect x="1000" y="626" width="191" height="72" rx="8" class="c-mask"/>
+          <rect x="1000" y="626" width="191" height="72" rx="8" class="c-cloud" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="cloud" class="semantic-sigil s-cloud" transform="translate(1006 632) scale(0.6875)">
             <path d="M4.3 12.5h7.3a2.4 2.4 0 0 0 .2-4.8 4 4 0 0 0-7.5-1.3A3.1 3.1 0 0 0 4.3 12.5Z"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="1077.4" y="1264" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">HitEffectFeedback</text>
-        <text data-detail="context" x="1077.4" y="1280" class="t-muted" font-size="10.5" text-anchor="middle">풀에서 타격 이펙트 Get → Play</text>
-        <text data-detail="fine" x="1077.4" y="1294" class="t-cloud" font-size="7" text-anchor="middle">ObjectPool</text>
+          <text data-node-label="" data-detail-anchor="" x="1095.5" y="660" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">HitEffectFeedback</text>
+        <text data-detail="context" x="1095.5" y="676" class="t-muted" font-size="10.5" text-anchor="middle">풀에서 타격 이펙트 Get → Play</text>
+        <text data-detail="fine" x="1095.5" y="690" class="t-cloud" font-size="7" text-anchor="middle">ObjectPool</text>
         </g>
 
         <!-- Connection labels -->
         <g data-detail="context" data-edge-from="clicker" data-edge-to="capybara" data-edge-label="호출: Hit(Manual)" data-edge-key="0" data-edge-id="clicker-hit">
-          <rect x="891.3" y="169" width="91.6" height="14" rx="3" class="c-mask"/>
-          <text x="937.0999999999999" y="179" class="t-edge-emphasis" font-size="8.7" font-weight="500" text-anchor="middle">호출: Hit(Manual)</text>
+          <rect x="255.39999999999998" y="306" width="91.6" height="14" rx="3" class="c-mask"/>
+          <text x="301.2" y="316" class="t-edge-emphasis" font-size="8.7" font-weight="500" text-anchor="middle">호출: Hit(Manual)</text>
         </g>
         <g data-detail="context" data-edge-from="autoclicker" data-edge-to="capybara" data-edge-label="호출: Hit(Auto)" data-edge-key="1" data-edge-id="auto-hit">
-          <rect x="1010.5999999999999" y="190" width="82" height="14" rx="3" class="c-mask"/>
-          <text x="1051.6" y="200" class="t-edge-emphasis" font-size="8.8" font-weight="500" text-anchor="middle">호출: Hit(Auto)</text>
+          <rect x="480.5" y="288" width="82" height="14" rx="3" class="c-mask"/>
+          <text x="521.5" y="298" class="t-edge-emphasis" font-size="8.8" font-weight="500" text-anchor="middle">호출: Hit(Auto)</text>
         </g>
-        <g data-detail="context" data-edge-from="capybara" data-edge-to="gamemanager" data-edge-label="호출: AddGold" data-edge-key="2" data-edge-id="hit-gold">
-          <rect x="682.9999999999999" y="266.1" width="72.4" height="14" rx="3" class="c-mask"/>
-          <text x="719.1999999999999" y="276.1" class="t-edge-emphasis" font-size="9" font-weight="500" text-anchor="middle">호출: AddGold</text>
+        <g data-detail="context" data-edge-from="clicker" data-edge-to="gamemanager" data-edge-label="읽기: ClickPower" data-edge-key="2" data-edge-id="clicker-power">
+          <rect x="351.6" y="50" width="86.8" height="14" rx="3" class="c-mask"/>
+          <text x="395" y="60" class="t-edge-default" font-size="8.8" font-weight="500" text-anchor="middle">읽기: ClickPower</text>
         </g>
-        <g data-detail="context" data-edge-from="capybara" data-edge-to="container" data-edge-label="호출: PlayAll" data-edge-key="3" data-edge-id="hit-feedback">
-          <rect x="774.2249999999999" y="318.1" width="72.4" height="14" rx="3" class="c-mask"/>
-          <text x="810.425" y="328.1" class="t-edge-emphasis" font-size="9" font-weight="500" text-anchor="middle">호출: PlayAll</text>
+        <g data-detail="context" data-edge-from="autoclicker" data-edge-to="gamemanager" data-edge-label="읽기: AutoPower" data-edge-key="3" data-edge-id="auto-power">
+          <rect x="527.5" y="170" width="82" height="14" rx="3" class="c-mask"/>
+          <text x="568.5" y="180" class="t-edge-default" font-size="8.8" font-weight="500" text-anchor="middle">읽기: AutoPower</text>
         </g>
-        <g data-detail="context" data-edge-from="uicurrency" data-edge-to="gamemanager" data-edge-label="구독: OnGoldChanged" data-edge-key="4" data-edge-id="ui-subscribe">
-          <rect x="300.79999999999995" y="888" width="101.2" height="14" rx="3" class="c-mask"/>
-          <text x="351.4" y="898" class="t-edge-dashed" font-size="8.6" font-weight="500" text-anchor="middle">구독: OnGoldChanged</text>
+        <g data-detail="context" data-edge-from="capybara" data-edge-to="currency" data-edge-label="호출: Add(Gold)" data-edge-key="4" data-edge-id="hit-gold">
+          <rect x="432.5" y="464" width="82" height="14" rx="3" class="c-mask"/>
+          <text x="473.5" y="474" class="t-edge-emphasis" font-size="8.8" font-weight="500" text-anchor="middle">호출: Add(Gold)</text>
         </g>
-        <g data-detail="context" data-edge-from="gamemanager" data-edge-to="uicurrency" data-edge-label="이벤트 발생 → Refresh" data-edge-key="5" data-edge-id="gold-event">
-          <rect x="296" y="830" width="110.8" height="14" rx="3" class="c-mask"/>
-          <text x="351.4" y="840" class="t-edge-dashed" font-size="8.4" font-weight="500" text-anchor="middle">이벤트 발생 → Refresh</text>
+        <g data-detail="context" data-edge-from="capybara" data-edge-to="container" data-edge-label="호출: PlayAll" data-edge-key="5" data-edge-id="hit-feedback">
+          <rect x="619.8" y="356" width="72.4" height="14" rx="3" class="c-mask"/>
+          <text x="656" y="366" class="t-edge-emphasis" font-size="9" font-weight="500" text-anchor="middle">호출: PlayAll</text>
         </g>
-        <g data-detail="context" data-edge-from="container" data-edge-to="scale" data-edge-label="PlayFeedback" data-edge-key="6" data-edge-id="pf-scale">
-          <rect x="853.55" y="450" width="67.6" height="14" rx="3" class="c-mask"/>
-          <text x="887.3499999999999" y="460" class="t-edge-default" font-size="10" font-weight="500" textLength="63.599999999999994" lengthAdjust="spacingAndGlyphs" text-anchor="middle">PlayFeedback</text>
+        <g data-detail="context" data-edge-from="currency" data-edge-to="irepo" data-edge-label="시작: Load · 변경 후: Save" data-edge-key="6" data-edge-id="currency-repo">
+          <rect x="379.20000000000005" y="624" width="134.8" height="14" rx="3" class="c-mask"/>
+          <text x="446.6" y="634" class="t-edge-default" font-size="8.6" font-weight="500" text-anchor="middle">시작: Load · 변경 후: Save</text>
         </g>
-        <g data-detail="context" data-edge-from="container" data-edge-to="flash" data-edge-label="PlayFeedback" data-edge-key="7" data-edge-id="pf-flash">
-          <rect x="867.55" y="606" width="67.6" height="14" rx="3" class="c-mask"/>
-          <text x="901.3499999999999" y="616" class="t-edge-default" font-size="10" font-weight="500" textLength="63.599999999999994" lengthAdjust="spacingAndGlyphs" text-anchor="middle">PlayFeedback</text>
+        <g data-detail="context" data-edge-from="irepo" data-edge-to="pprepo" data-edge-label="구현 클래스가 실행" data-edge-key="7" data-edge-id="repo-impl">
+          <rect x="418.1" y="748" width="96.39999999999999" height="14" rx="3" class="c-mask"/>
+          <text x="466.3" y="758" class="t-edge-default" font-size="9.2" font-weight="500" text-anchor="middle">구현 클래스가 실행</text>
         </g>
-        <g data-detail="context" data-edge-from="container" data-edge-to="sound" data-edge-label="PlayFeedback" data-edge-key="8" data-edge-id="pf-sound">
-          <rect x="874.55" y="748" width="67.6" height="14" rx="3" class="c-mask"/>
-          <text x="908.3499999999999" y="758" class="t-edge-default" font-size="10" font-weight="500" textLength="63.599999999999994" lengthAdjust="spacingAndGlyphs" text-anchor="middle">PlayFeedback</text>
+        <g data-detail="context" data-edge-from="pprepo" data-edge-to="prefs" data-edge-label="GetString · SetString" data-edge-key="8" data-edge-id="impl-prefs">
+          <rect x="403.20000000000005" y="883" width="110.8" height="14" rx="3" class="c-mask"/>
+          <text x="458.6" y="893" class="t-edge-default" font-size="10" font-weight="500" textLength="106.8" lengthAdjust="spacingAndGlyphs" text-anchor="middle">GetString · SetString</text>
         </g>
-        <g data-detail="context" data-edge-from="container" data-edge-to="shake" data-edge-label="PlayFeedback" data-edge-key="9" data-edge-id="pf-shake">
-          <rect x="872.8" y="910" width="67.6" height="14" rx="3" class="c-mask"/>
-          <text x="906.5999999999999" y="920" class="t-edge-default" font-size="10" font-weight="500" textLength="63.599999999999994" lengthAdjust="spacingAndGlyphs" text-anchor="middle">PlayFeedback</text>
+        <g data-detail="context" data-edge-from="uicurrency" data-edge-to="currency" data-edge-label="구독: OnCurrencyChanged" data-edge-key="9" data-edge-id="ui-subscribe">
+          <rect x="289.8" y="583" width="120.39999999999999" height="14" rx="3" class="c-mask"/>
+          <text x="350" y="593" class="t-edge-dashed" font-size="8.5" font-weight="500" text-anchor="middle">구독: OnCurrencyChanged</text>
         </g>
-        <g data-detail="context" data-edge-from="container" data-edge-to="floater" data-edge-label="PlayFeedback" data-edge-key="10" data-edge-id="pf-floater">
-          <rect x="878.05" y="1078" width="67.6" height="14" rx="3" class="c-mask"/>
-          <text x="911.8499999999999" y="1088" class="t-edge-default" font-size="10" font-weight="500" textLength="63.599999999999994" lengthAdjust="spacingAndGlyphs" text-anchor="middle">PlayFeedback</text>
+        <g data-detail="context" data-edge-from="currency" data-edge-to="uicurrency" data-edge-label="이벤트(type) → Refresh" data-edge-key="10" data-edge-id="currency-event">
+          <rect x="292.2" y="539" width="115.6" height="14" rx="3" class="c-mask"/>
+          <text x="350" y="549" class="t-edge-dashed" font-size="8.3" font-weight="500" text-anchor="middle">이벤트(type) → Refresh</text>
         </g>
-        <g data-detail="context" data-edge-from="container" data-edge-to="hiteffect" data-edge-label="PlayFeedback" data-edge-key="11" data-edge-id="pf-hiteffect">
-          <rect x="898.05" y="1253" width="67.6" height="14" rx="3" class="c-mask"/>
-          <text x="931.8499999999999" y="1263" class="t-edge-default" font-size="10" font-weight="500" textLength="63.599999999999994" lengthAdjust="spacingAndGlyphs" text-anchor="middle">PlayFeedback</text>
+        <g data-detail="context" data-edge-from="container" data-edge-to="scale" data-edge-label="PlayFeedback" data-edge-key="11" data-edge-id="pf-scale">
+          <rect x="868.7" y="81" width="67.6" height="14" rx="3" class="c-mask"/>
+          <text x="902.5" y="91" class="t-edge-default" font-size="10" font-weight="500" textLength="63.599999999999994" lengthAdjust="spacingAndGlyphs" text-anchor="middle">PlayFeedback</text>
+        </g>
+        <g data-detail="context" data-edge-from="container" data-edge-to="flash" data-edge-label="PlayFeedback" data-edge-key="12" data-edge-id="pf-flash">
+          <rect x="875.7" y="182" width="67.6" height="14" rx="3" class="c-mask"/>
+          <text x="909.5" y="192" class="t-edge-default" font-size="10" font-weight="500" textLength="63.599999999999994" lengthAdjust="spacingAndGlyphs" text-anchor="middle">PlayFeedback</text>
+        </g>
+        <g data-detail="context" data-edge-from="container" data-edge-to="sound" data-edge-label="PlayFeedback" data-edge-key="13" data-edge-id="pf-sound">
+          <rect x="921.7" y="341" width="67.6" height="14" rx="3" class="c-mask"/>
+          <text x="955.5" y="351" class="t-edge-default" font-size="10" font-weight="500" textLength="63.599999999999994" lengthAdjust="spacingAndGlyphs" text-anchor="middle">PlayFeedback</text>
+        </g>
+        <g data-detail="context" data-edge-from="container" data-edge-to="shake" data-edge-label="PlayFeedback" data-edge-key="14" data-edge-id="pf-shake">
+          <rect x="913.7" y="392" width="67.6" height="14" rx="3" class="c-mask"/>
+          <text x="947.5" y="402" class="t-edge-default" font-size="10" font-weight="500" textLength="63.599999999999994" lengthAdjust="spacingAndGlyphs" text-anchor="middle">PlayFeedback</text>
+        </g>
+        <g data-detail="context" data-edge-from="container" data-edge-to="floater" data-edge-label="PlayFeedback" data-edge-key="15" data-edge-id="pf-floater">
+          <rect x="875.7" y="527" width="67.6" height="14" rx="3" class="c-mask"/>
+          <text x="909.5" y="537" class="t-edge-default" font-size="10" font-weight="500" textLength="63.599999999999994" lengthAdjust="spacingAndGlyphs" text-anchor="middle">PlayFeedback</text>
+        </g>
+        <g data-detail="context" data-edge-from="container" data-edge-to="hiteffect" data-edge-label="PlayFeedback" data-edge-key="16" data-edge-id="pf-hiteffect">
+          <rect x="868.7" y="642" width="67.6" height="14" rx="3" class="c-mask"/>
+          <text x="902.5" y="652" class="t-edge-default" font-size="10" font-weight="500" textLength="63.599999999999994" lengthAdjust="spacingAndGlyphs" text-anchor="middle">PlayFeedback</text>
         </g>
 
         <!-- Boundary labels (foreground masks keep routes out of titles) -->
         <g data-graph-role="structural-frame-label" data-composition-frame-id="0" data-composition-frame-kind="region" data-composition-frame-label="입력 (ClickInfo 생성)">
-          <rect data-graph-role="structural-frame-label-mask" x="700.5999999999999" y="58" width="123.39999999999999" height="16" rx="3" class="c-mask"/>
-          <text data-boundary-label="" x="704.5999999999999" y="71" class="t-cloud" font-size="9" font-weight="600">입력 (ClickInfo 생성)</text>
+          <rect data-graph-role="structural-frame-label-mask" x="361" y="170" width="123.39999999999999" height="16" rx="3" class="c-mask"/>
+          <text data-boundary-label="" x="365" y="183" class="t-cloud" font-size="9" font-weight="600">입력 (ClickInfo 생성)</text>
         </g>
 
-        <g data-graph-role="structural-frame-label" data-composition-frame-id="1" data-composition-frame-kind="region" data-composition-frame-label="골드">
-          <rect data-graph-role="structural-frame-label-mask" x="51.99999999999997" y="814" width="31.599999999999998" height="16" rx="3" class="c-mask"/>
-          <text data-boundary-label="" x="55.99999999999997" y="827" class="t-cloud" font-size="9" font-weight="600">골드</text>
+        <g data-graph-role="structural-frame-label" data-composition-frame-id="1" data-composition-frame-kind="region" data-composition-frame-label="재화 도메인 (Outgame/Currency)">
+          <rect data-graph-role="structural-frame-label-mask" x="366" y="510" width="172" height="16" rx="3" class="c-mask"/>
+          <text data-boundary-label="" x="370" y="523" class="t-cloud" font-size="9" font-weight="600">재화 도메인 (Outgame/Currency)</text>
         </g>
 
         <g data-graph-role="structural-frame-label" data-composition-frame-id="2" data-composition-frame-kind="region" data-composition-frame-label="연출 (IFeedback)">
-          <rect data-graph-role="structural-frame-label-mask" x="761.25" y="406" width="96.39999999999999" height="16" rx="3" class="c-mask"/>
-          <text data-boundary-label="" x="765.25" y="419" class="t-cloud" font-size="9" font-weight="600">연출 (IFeedback)</text>
+          <rect data-graph-role="structural-frame-label-mask" x="689" y="37" width="96.39999999999999" height="16" rx="3" class="c-mask"/>
+          <text data-boundary-label="" x="693" y="50" class="t-cloud" font-size="9" font-weight="600">연출 (IFeedback)</text>
         </g>
 
         <!-- Legend -->
         <g data-legend="" data-legend-bridge="">
-          <text x="40" y="1354" class="t-primary" font-size="12" font-weight="650">범례</text>
-          <g data-legend-semantic-kind="frontend" data-legend-kind="frontend" data-legend-label="입력·화면 (클릭 주체, UI)" data-legend-x="40" data-legend-baseline="1374" data-legend-width="198">
-            <rect x="40" y="1365" width="16" height="10" rx="2.5" class="c-frontend" stroke-width="1"/>
-            <text x="62" y="1374" class="t-muted" font-size="10" font-weight="500">입력·화면 (클릭 주체, UI)</text>
+          <text x="40" y="1022" class="t-primary" font-size="12" font-weight="650">범례</text>
+          <g data-legend-semantic-kind="frontend" data-legend-kind="frontend" data-legend-label="입력·화면 (클릭 주체, UI)" data-legend-x="40" data-legend-baseline="1042" data-legend-width="198">
+            <rect x="40" y="1033" width="16" height="10" rx="2.5" class="c-frontend" stroke-width="1"/>
+            <text x="62" y="1042" class="t-muted" font-size="10" font-weight="500">입력·화면 (클릭 주체, UI)</text>
           </g>
-          <g data-legend-semantic-kind="backend" data-legend-kind="backend" data-legend-label="핵심 로직 (Hit, 골드, 연출 묶음)" data-legend-x="260" data-legend-baseline="1374" data-legend-width="242">
-            <rect x="260" y="1365" width="16" height="10" rx="2.5" class="c-backend" stroke-width="1"/>
-            <text x="282" y="1374" class="t-muted" font-size="10" font-weight="500">핵심 로직 (Hit, 골드, 연출 묶음)</text>
+          <g data-legend-semantic-kind="backend" data-legend-kind="backend" data-legend-label="핵심 로직 (Hit, 파워, 재화, 저장소, 연출 묶음)" data-legend-x="260" data-legend-baseline="1042" data-legend-width="329">
+            <rect x="260" y="1033" width="16" height="10" rx="2.5" class="c-backend" stroke-width="1"/>
+            <text x="282" y="1042" class="t-muted" font-size="10" font-weight="500">핵심 로직 (Hit, 파워, 재화, 저장소, 연출 묶음)</text>
           </g>
-          <g data-legend-semantic-kind="cloud" data-legend-kind="cloud" data-legend-label="연출 컴포넌트 (IFeedback 구현)" data-legend-x="524" data-legend-baseline="1374" data-legend-width="229">
-            <rect x="524" y="1365" width="16" height="10" rx="2.5" class="c-cloud" stroke-width="1"/>
-            <text x="546" y="1374" class="t-muted" font-size="10" font-weight="500">연출 컴포넌트 (IFeedback 구현)</text>
+          <g data-legend-semantic-kind="database" data-legend-kind="database" data-legend-label="저장 위치 (기기의 PlayerPrefs)" data-legend-x="611" data-legend-baseline="1042" data-legend-width="229">
+            <rect x="611" y="1033" width="16" height="10" rx="2.5" class="c-database" stroke-width="1"/>
+            <text x="633" y="1042" class="t-muted" font-size="10" font-weight="500">저장 위치 (기기의 PlayerPrefs)</text>
+          </g>
+          <g data-legend-semantic-kind="cloud" data-legend-kind="cloud" data-legend-label="연출 컴포넌트 (IFeedback 구현)" data-legend-x="862" data-legend-baseline="1042" data-legend-width="229">
+            <rect x="862" y="1033" width="16" height="10" rx="2.5" class="c-cloud" stroke-width="1"/>
+            <text x="884" y="1042" class="t-muted" font-size="10" font-weight="500">연출 컴포넌트 (IFeedback 구현)</text>
           </g>
         </g>
       </svg>
@@ -6808,7 +6898,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </div>
         <ul>
           <li>실선 = 메서드 호출 (굵은 실선은 Hit을 지나는 주 흐름)</li>
-          <li>점선 = 이벤트: UI_Currency가 OnGoldChanged를 구독하고, AddGold가 이벤트를 발생시키면 Refresh가 불린다</li>
+          <li>점선 = 이벤트: UI_Currency가 OnCurrencyChanged를 구독하고, 잔액이 바뀌면 바뀐 종류를 담아 Refresh가 불린다</li>
           <li>PlayFeedback 실선은 IFeedback 인터페이스를 통한 호출</li>
         </ul>
       </div>
@@ -6820,8 +6910,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </div>
         <ul>
           <li>대미지는 모두 Capybara.Hit(ClickInfo) 한 곳으로 들어간다</li>
-          <li>골드는 GameManager.AddGold로만 바뀌고, UI는 Update에서 값을 읽지 않는다</li>
-          <li>Clicker는 ClickPower, AutoClicker는 AutoPower를 GameManager에서 읽어 ClickInfo를 만든다</li>
+          <li>재화는 CurrencyManager로만 바뀌고, UI는 Update에서 값을 읽지 않는다</li>
+          <li>GameManager에는 ClickPower와 AutoPower만 남았다</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-dot violet"></div>
+          <h3>저장 나누기</h3>
+        </div>
+        <ul>
+          <li>CurrencyManager는 언제 저장할지만 정한다: OnAwake에서 Load, Add·TrySpend로 잔액이 바뀐 뒤 그 종류만 Save</li>
+          <li>저장소는 어디에 어떻게 저장할지 정한다: 키 Currency_&lt;종류&gt;, 문화권과 무관한 &quot;R&quot; 문자열</li>
+          <li>PlayerPrefsCurrencyRepository 이름은 OnAwake의 생성 한 줄에만 나온다</li>
         </ul>
       </div>
 
