@@ -6,7 +6,7 @@
 
 세로 화면의 2D 클리커로, 카피바라를 눌러 골드를 벌고 골드로 업그레이드를 사는 게임을 만든다. HUD의 Canvas Scaler 기준 해상도는 1080×2400이다.
 
-Unity 버전은 `ProjectSettings/ProjectVersion.txt` 기준 6000.3.22f1이다. URP 패키지와 `Assets/Settings/UniversalRP.asset`, `Assets/Settings/Renderer2D.asset`이 있으며, 전자는 후자를 렌더러로 참조한다. 빌드에 등록된 씬은 `Assets/00_Scene/GameScene.unity` 하나다.
+Unity 버전은 `ProjectSettings/ProjectVersion.txt` 기준 6000.3.22f1이다. URP 패키지와 `Assets/Settings/UniversalRP.asset`, `Assets/Settings/Renderer2D.asset`이 있으며, 전자는 후자를 렌더러로 참조한다. `Assets/00_Scene`의 `LoginScene`은 빌드 0번, `GameScene`은 빌드 1번이다. 게임은 `LoginScene`에서 시작한다.
 
 ## 범위
 
@@ -22,6 +22,10 @@ Unity 버전은 `ProjectSettings/ProjectVersion.txt` 기준 6000.3.22f1이다. U
 | --- | --- |
 | 카피바라 | Capybara |
 | 오리 | Duck |
+| 계정 | Account |
+| 회원가입 | Register |
+| 로그인 | LogIn |
+| 로그아웃 | LogOut |
 
 ## 파일 자리
 
