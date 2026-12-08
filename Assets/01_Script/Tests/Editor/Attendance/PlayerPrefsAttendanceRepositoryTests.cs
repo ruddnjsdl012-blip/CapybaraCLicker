@@ -52,6 +52,7 @@ public class PlayerPrefsAttendanceRepositoryTests
     }
 
     [TestCase(1)]
+    [TestCase(3)]
     [TestCase(7)]
     public void 문화권과_무관하게_같은_계정의_값을_복원한다(int count)
     {
@@ -65,7 +66,9 @@ public class PlayerPrefsAttendanceRepositoryTests
             Assert.That(PlayerPrefs.GetString(_dateKey), Is.EqualTo("2026-03-05"));
             Assert.That(_repository.Load().ClaimedCount, Is.EqualTo(count));
             Assert.That(_repository.Load().LastClaimDate, Is.EqualTo(Today));
-            Assert.That(new PlayerPrefsAttendanceRepository(_email + ".other").Load().ClaimedCount, Is.Zero);
+            Attendance otherAttendance = new PlayerPrefsAttendanceRepository(_email + ".other").Load();
+            Assert.That(otherAttendance.ClaimedCount, Is.Zero);
+            Assert.That(otherAttendance.LastClaimDate, Is.Null);
         }
         finally
         {
