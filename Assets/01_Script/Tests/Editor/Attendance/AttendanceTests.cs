@@ -31,6 +31,7 @@ public class AttendanceTests
     {
         // 시각은 버리고 날짜만 저장한다.
         Attendance attendance = new Attendance(before, before == 0 ? null : Today.AddDays(-1));
+        Assert.That(attendance.GetClaimDay(Today), Is.EqualTo(after));
         Assert.That(attendance.TryClaim(Today), Is.True);
         Assert.That(attendance.ClaimedCount, Is.EqualTo(after));
         Assert.That(attendance.LastClaimDate, Is.EqualTo(Today));
