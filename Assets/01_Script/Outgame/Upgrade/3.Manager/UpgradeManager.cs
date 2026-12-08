@@ -28,8 +28,12 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
 
     protected override void OnAwake()
     {
-        // 레벨을 저장하고 불러올 저장소를 만든다.
-        _repository = new PlayerPrefsUpgradeRepository();
+        // 로그인 계정의 저장소를 연다. 로그인 직전에는 기본 레벨로 초기화한다.
+        AccountManager account = AccountManager.Instance;
+        if (account != null && account.IsLoggedIn)
+        {
+            _repository = new PlayerPrefsUpgradeRepository(account.Email);
+        }
 
         // 표의 줄마다 저장된 레벨의 업그레이드를 만든다.
         _upgrades = CreateUpgrades(_specTable, _repository);
@@ -45,7 +49,7 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
     {
         // 해당 종류의 레벨을 올린다. 최대 레벨이면 알리지 않고 끝낸다.
         Upgrade upgrade = _upgrades[(int)type];
-        if (!upgrade.TryLevelUp())
+        if (_repository == null || !upgrade.TryLevelUp())
         {
             return false;
         }
@@ -73,7 +77,7 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
         {
             // 저장된 레벨을 불러와 0부터 최대 레벨 사이로 자른다.
             UpgradeSpec spec = table.Specs[i];
-            int level = Math.Clamp(repository.LoadLevel(spec.Type), 0, Math.Max(0, spec.MaxLevel));
+            int level = Math.Clamp(repository?.LoadLevel(spec.Type) ?? 0, 0, Math.Max(0, spec.MaxLevel));
 
             Upgrade upgrade = new Upgrade(spec, level);
             int index = (int)upgrade.Type;

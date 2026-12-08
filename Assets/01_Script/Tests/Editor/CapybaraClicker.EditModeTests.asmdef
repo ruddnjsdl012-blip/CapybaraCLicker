@@ -1,0 +1,12 @@
+{
+  "name": "CapybaraClicker.EditModeTests",
+  "references": [
+    "CapybaraClicker.Domain"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

@@ -1,4 +1,6 @@
 using System;
+using UnityEngine;
+using UnityEngine.SceneManagement;
 
 // 재화 종류별 잔액을 배열 하나에 들고 더하기와 빼기를 맡는 싱글톤 클래스.
 public class CurrencyManager : SingletonBehaviour<CurrencyManager>
@@ -13,11 +15,21 @@ public class CurrencyManager : SingletonBehaviour<CurrencyManager>
 
     protected override void OnAwake()
     {
-        // 저장소를 만든다.
-        _repository = new PlayerPrefsCurrencyRepository();
+        // 로그인 계정의 저장소를 열고 잔액을 초기화한다.
+        AccountManager account = AccountManager.Instance;
+        if (account != null && account.IsLoggedIn)
+        {
+            _repository = new PlayerPrefsCurrencyRepository(account.Email);
+        }
 
-        // 저장된 잔액으로 배열을 채운다.
         LoadBalances();
+
+        // 게임 씬을 직접 열었으면 로그인 씬으로 보낸다.
+        if (_repository == null)
+        {
+            Debug.LogWarning("로그인한 계정이 없어 LoginScene을 엽니다.");
+            SceneManager.LoadScene("LoginScene");
+        }
     }
 
     private void LoadBalances()
@@ -25,7 +37,8 @@ public class CurrencyManager : SingletonBehaviour<CurrencyManager>
         // 재화 종류마다 저장소에서 잔액을 불러와 배열에 넣는다.
         for (int i = 0; i < _balances.Length; i++)
         {
-            _balances[i] = _repository.Load((CurrencyType)i);
+            CurrencyType type = (CurrencyType)i;
+            _balances[i] = _repository?.Load(type) ?? new Currency(type, 0);
         }
     }
 
@@ -37,8 +50,8 @@ public class CurrencyManager : SingletonBehaviour<CurrencyManager>
 
     public void Add(Currency amount)
     {
-        // 0이면 아무것도 하지 않는다.
-        if (amount.IsZero)
+        // 로그인하지 않았거나 0이면 아무것도 하지 않는다.
+        if (_repository == null || amount.IsZero)
         {
             return;
         }
@@ -56,8 +69,8 @@ public class CurrencyManager : SingletonBehaviour<CurrencyManager>
 
     public bool TrySpend(Currency amount)
     {
-        // 0이면 뺄 것이 없으므로 실패로 돌려준다.
-        if (amount.IsZero)
+        // 로그인하지 않았거나 차감할 금액이 0이면 실패한다.
+        if (_repository == null || amount.IsZero)
         {
             return false;
         }

@@ -31,7 +31,7 @@ Unity 버전은 `ProjectSettings/ProjectVersion.txt` 기준 6000.3.22f1이다. U
 
 - 새 에셋은 Assets 아래의 기존 번호 폴더에 둔다. 스크립트는 Assets/01_Script, 기획 값은 Assets/07_Data에 둔다.
 - 프리팹은 Assets/02_Prefab의 Ingame(Stage, Capybara, Duck, DamageFloater), UI(HUD, UI_UpgradeItem, UI_Login, UI_AttendancePopup), Effect(ClickEffect, HeartEffect)로 나눈다. Assets/04_Animation의 클립과 Animator Controller는 요청 없이 고치지 않는다.
-- GameScene의 Hierarchy는 --- Manager ---, --- Click ---, --- Game ---, --- UI --- 네 묶음이다. 새 오브젝트도 맞는 묶음 아래에 둔다. Main Camera와 Global Light 2D는 묶음 밖에, BGM은 Manager 아래에, EventSystem은 UI 아래에 있다.
+- GameScene의 Hierarchy는 --- Manager ---, --- Click ---, --- Game ---, --- UI --- 네 묶음이다. 새 오브젝트도 맞는 묶음 아래에 둔다. 씬 전환 후에도 유지되는 `AccountManager`는 `LoginScene`의 루트에 둔다. Main Camera와 Global Light 2D는 묶음 밖에, BGM은 Manager 아래에, EventSystem은 UI 아래에 있다.
 - Stage, Capybara, Duck 프리팹은 --- Game --- 아래에 있다. Capybara의 루트에 Box Collider 2D가 있고 자식 Visual에 Sprite Renderer와 Animator가 있다.
 - Unity가 생성한 파일과 폴더(*.csproj, *.sln, Library, Temp, Logs, UserSettings)는 손으로 고치지 않는다. 씬·프리팹 수정과 에셋 이동은 Unity Editor에서 하고 .meta 파일은 에셋과 함께 관리한다.
 
@@ -89,3 +89,8 @@ Unity에서 더 지키는 것:
 
 - 요청받은 범위 밖의 파일을 고치지 않는다.
 - 코드를 고친 뒤에는 Console에 컴파일 오류가 없는지 확인한다.
+- `4.Domain`이나 명세를 고치면 EditMode 테스트를 실행한다. 테스트는 `Assets/01_Script/Tests/Editor`에 둔다.
+
+## 아웃게임 구조
+
+아웃게임 코드(`Assets/01_Script/Outgame`, `Assets/01_Script/UI`)를 만들거나 고치기 전에 `.claude/rules/outgame.md`를 읽고 따른다.
