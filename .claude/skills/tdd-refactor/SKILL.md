@@ -1,13 +1,13 @@
 ---
 name: tdd-refactor
-description: 테스트가 통과하는 상태를 지키면서 이번 이슈에서 만들거나 바꾼 코드의 구조를 고칠 때 쓴다. `/tdd-refactor 1`처럼 이슈 번호를 준다. 중복, 이름, 단일 책임, 불필요한 복잡도, 규칙 위반을 점검해 고칠 목록을 승인받고, 하나씩 고치며 EditMode 테스트를 모두 돌린다. tdd-green 다음 단계(TDD의 Refactor)다.
+description: 테스트가 통과하는 상태를 지키면서 이번 이슈에서 만들거나 바꾼 코드의 구조를 고칠 때 쓴다. `/tdd-refactor fever 1`처럼 기능 이름과 이슈 번호를 준다. 중복, 이름, 단일 책임, 불필요한 복잡도, 규칙 위반을 점검해 고칠 목록을 승인받고, 하나씩 고치며 EditMode 테스트를 모두 돌린다. tdd-green 다음 단계(TDD의 Refactor)다.
 ---
 
 # 구조 다듬기 (tdd-refactor)
 
 `tdd-green`으로 테스트가 모두 통과한 뒤, **동작은 그대로 두고 코드 구조만** 고치는 절차다. 고칠 때마다 EditMode 테스트를 모두 돌려 통과하는 상태를 지킨다. 커밋은 사용자가 요청할 때만 한다.
 
-입력: 이슈 번호 (`$ARGUMENTS`). 예: `/tdd-refactor 1`
+`$ARGUMENTS`의 입력 형식은 `[기능] 이슈번호`다. `/tdd-refactor fever 1`처럼 기능 이름을 먼저 쓴다. 기능 폴더가 하나면 `/tdd-refactor 1`도 쓸 수 있다.
 
 ## 지켜야 할 것
 
@@ -21,8 +21,9 @@ description: 테스트가 통과하는 상태를 지키면서 이번 이슈에�
 
 ## 0. 준비
 
-1. `$ARGUMENTS`에서 이슈 번호 N을 읽는다. 숫자가 아니거나 비었으면 사용법(`/tdd-refactor 1`)을 알리고 멈춘다.
-2. 기능 폴더를 정한다. `docs/features/*/issue-{N}.md`가 하나뿐이면 그 폴더다. 여럿이면 사용자에게 묻는다. 없으면 `/test-scenarios {N}`, `/tdd-red {N}`, `/tdd-green {N}`을 먼저 하라고 알리고 멈춘다.
+1. `$ARGUMENTS`에서 양의 정수인 이슈 번호 N을 읽는다. 앞에 기능 이름이 있으면 함께 읽는다. 기능 이름은 경로 구분자 없는 영문 소문자 단어 또는 하이픈으로 이은 이름이다. 입력 형식이 틀리면 사용법(`/tdd-refactor fever 1`)을 알리고 멈춘다.
+2. 기능을 지정하면 `docs/features/{기능}/issues.md`가 있는지 확인한다. 생략하면 `docs/features/*/issues.md`가 하나일 때만 해당 폴더를 쓴다. 목록이 여럿이면 기능 이름을 묻고, 지정한 목록이 없거나 목록이 하나도 없으면 알리고 멈춘다.
+3. 선택한 `issues.md`에 이슈 N이 있는지 확인한다. 없으면 알리고 멈춘다. `docs/features/{기능}/issue-{N}.md`가 없으면 `/test-scenarios {기능} N`, `/tdd-red {기능} N`, `/tdd-green {기능} N`을 먼저 하라고 알리고 멈춘다.
 
 ## 1. 규칙 읽기
 

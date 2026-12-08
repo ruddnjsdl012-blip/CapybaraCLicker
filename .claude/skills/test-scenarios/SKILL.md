@@ -1,13 +1,13 @@
 ---
 name: test-scenarios
-description: 이슈 하나를 구현하기 전에 시그니처(클래스·메서드·프로퍼티, 실패 동작, 파일 자리)를 먼저 정하고, 이슈의 완료 조건으로 EditMode 테스트 시나리오를 뽑을 때 쓴다. `/test-scenarios 1`처럼 docs/features/{기능}/issues.md의 이슈 번호를 준다. 결과는 docs/features/{기능}/issue-{N}.md에 남기고, 다음 단계에서 이 시나리오를 실패하는 테스트로 바꾼다.
+description: 이슈 하나를 구현하기 전에 시그니처(클래스·메서드·프로퍼티, 실패 동작, 파일 자리)를 먼저 정하고, 이슈의 완료 조건으로 EditMode 테스트 시나리오를 뽑을 때 쓴다. `/test-scenarios fever 1`처럼 기능 이름과 docs/features/{기능}/issues.md의 이슈 번호를 준다. 결과는 docs/features/{기능}/issue-{N}.md에 남기고, 다음 단계에서 이 시나리오를 실패하는 테스트로 바꾼다.
 ---
 
 # 테스트 시나리오 (test-scenarios)
 
 이슈 하나를 구현하기 전에, 코드의 겉모양(시그니처)을 먼저 정하고 그 시그니처로 테스트 시나리오를 뽑는 절차다. 시나리오는 다음 단계에서 실패하는 테스트가 된다. 이 Skill은 문서 `issue-{N}.md`만 만든다. 구현 코드, 테스트 코드, 씬, 프리팹, `issues.md`, `prd.md`, `CLAUDE.md`는 고치지 않는다. 커밋은 사용자가 요청할 때만 한다.
 
-입력: 이슈 번호 (`$ARGUMENTS`). 예: `/test-scenarios 1`
+`$ARGUMENTS`의 입력 형식은 `[기능] 이슈번호`다. `/test-scenarios fever 1`처럼 기능 이름을 먼저 쓴다. 기능 폴더가 하나면 `/test-scenarios 1`도 쓸 수 있다.
 
 ## 지켜야 할 것
 
@@ -20,9 +20,9 @@ description: 이슈 하나를 구현하기 전에 시그니처(클래스·메서
 
 ## 0. 준비
 
-1. `$ARGUMENTS`에서 이슈 번호 N을 읽는다. 숫자가 아니거나 비었으면 사용법(`/test-scenarios 1`)을 알리고 멈춘다.
-2. 기능 폴더를 정한다. `docs/features/*/issues.md`가 하나뿐이면 그 폴더다. 여럿이면 사용자에게 어느 기능인지 묻는다. 이 폴더가 `{기능}`이다.
-3. `issues.md`에 「이슈 N.」이 있는지 본다. 없으면 있는 번호를 알리고 멈춘다.
+1. `$ARGUMENTS`에서 양의 정수인 이슈 번호 N을 읽는다. 앞에 기능 이름이 있으면 함께 읽는다. 기능 이름은 경로 구분자 없는 영문 소문자 단어 또는 하이픈으로 이은 이름이다. 입력 형식이 틀리면 사용법(`/test-scenarios fever 1`)을 알리고 멈춘다.
+2. 기능을 지정하면 `docs/features/{기능}/issues.md`가 있는지 확인한다. 생략하면 `docs/features/*/issues.md`가 하나일 때만 해당 폴더를 쓴다. 목록이 여럿이면 기능 이름을 묻고, 지정한 목록이 없거나 목록이 하나도 없으면 알리고 멈춘다.
+3. 선택한 `docs/features/{기능}/issues.md`에 「이슈 N.」이 있는지 본다. 없으면 그 기능의 이슈 번호를 보여 주고 멈춘다.
 4. `docs/features/{기능}/issue-{N}.md`가 이미 있으면 내용을 읽고, 덮어쓸지 이어서 고칠지 사용자에게 묻는다. 묻기 전에 파일을 바꾸지 않는다.
 
 ## 1. 읽고 시그니처 정하기
