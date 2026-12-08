@@ -1,0 +1,344 @@
+{
+  "meta": {
+    "title": "재화와 업그레이드 구조",
+    "subtitle": "다섯 계층으로 따라가는 구매와 재화 변경",
+    "viewBox": [
+      1180,
+      1050
+    ],
+    "output": ".archify/architecture-currency-upgrade-20261208-130843/currency-upgrade.html",
+    "locale": "ko",
+    "quality_profile": "standard"
+  },
+  "components": [
+    {
+      "id": "cu",
+      "label": "UI_Currency",
+      "sublabel": "재화 표시",
+      "type": "frontend",
+      "pos": [
+        57,
+        40
+      ],
+      "size": [
+        215,
+        62
+      ]
+    },
+    {
+      "id": "uu",
+      "label": "UI_UpgradeItem",
+      "sublabel": "구매 버튼",
+      "type": "frontend",
+      "pos": [
+        510,
+        40
+      ],
+      "size": [
+        215,
+        62
+      ]
+    },
+    {
+      "id": "purchase",
+      "label": "PurchaseUpgradeUseCase",
+      "sublabel": "구매 조율",
+      "type": "backend",
+      "pos": [
+        510,
+        190
+      ],
+      "size": [
+        215,
+        62
+      ]
+    },
+    {
+      "id": "cm",
+      "label": "CurrencyManager",
+      "sublabel": "잔액과 변경 이벤트",
+      "type": "backend",
+      "pos": [
+        57,
+        355
+      ],
+      "size": [
+        215,
+        62
+      ]
+    },
+    {
+      "id": "um",
+      "label": "UpgradeManager",
+      "sublabel": "레벨과 파워",
+      "type": "backend",
+      "pos": [
+        510,
+        355
+      ],
+      "size": [
+        215,
+        62
+      ]
+    },
+    {
+      "id": "currency",
+      "label": "Currency",
+      "sublabel": "금액 값 객체",
+      "type": "backend",
+      "pos": [
+        57,
+        535
+      ],
+      "size": [
+        215,
+        62
+      ]
+    },
+    {
+      "id": "ci",
+      "label": "ICurrencyRepository",
+      "sublabel": "재화 저장 약속",
+      "type": "backend",
+      "pos": [
+        311,
+        535
+      ],
+      "size": [
+        215,
+        62
+      ]
+    },
+    {
+      "id": "upgrade",
+      "label": "Upgrade",
+      "sublabel": "레벨을 가진 엔티티",
+      "type": "backend",
+      "pos": [
+        566,
+        535
+      ],
+      "size": [
+        215,
+        62
+      ]
+    },
+    {
+      "id": "ui",
+      "label": "IUpgradeRepository",
+      "sublabel": "레벨 저장 약속",
+      "type": "backend",
+      "pos": [
+        821,
+        535
+      ],
+      "size": [
+        215,
+        62
+      ]
+    },
+    {
+      "id": "cr",
+      "label": "PlayerPrefsCurrencyRepository",
+      "sublabel": "계정별 잔액 저장",
+      "type": "database",
+      "pos": [
+        57,
+        730
+      ],
+      "size": [
+        215,
+        62
+      ]
+    },
+    {
+      "id": "ur",
+      "label": "PlayerPrefsUpgradeRepository",
+      "sublabel": "계정별 레벨 저장",
+      "type": "database",
+      "pos": [
+        566,
+        730
+      ],
+      "size": [
+        215,
+        62
+      ]
+    },
+    {
+      "id": "capy",
+      "label": "Capybara",
+      "sublabel": "피격으로 골드 추가",
+      "type": "external",
+      "pos": [
+        57,
+        920
+      ],
+      "size": [
+        215,
+        62
+      ]
+    },
+    {
+      "id": "click",
+      "label": "Clicker",
+      "sublabel": "수동 클릭 파워",
+      "type": "external",
+      "pos": [
+        566,
+        920
+      ],
+      "size": [
+        215,
+        62
+      ]
+    },
+    {
+      "id": "auto",
+      "label": "AutoClicker",
+      "sublabel": "자동 공격 파워",
+      "type": "external",
+      "pos": [
+        821,
+        920
+      ],
+      "size": [
+        215,
+        62
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "link-0",
+      "from": "cu",
+      "to": "cm",
+      "variant": "dashed"
+    },
+    {
+      "id": "link-1",
+      "from": "uu",
+      "to": "um",
+      "variant": "dashed"
+    },
+    {
+      "id": "link-2",
+      "from": "uu",
+      "to": "cm",
+      "variant": "dashed"
+    },
+    {
+      "id": "link-3",
+      "from": "uu",
+      "to": "purchase",
+      "variant": "default",
+      "label": "구매 요청",
+      "labelAt": [
+        614,
+        138
+      ]
+    },
+    {
+      "id": "link-4",
+      "from": "purchase",
+      "to": "cm",
+      "variant": "default",
+      "label": "비용 차감",
+      "labelAt": [
+        277,
+        300
+      ]
+    },
+    {
+      "id": "link-5",
+      "from": "purchase",
+      "to": "um",
+      "variant": "default",
+      "label": "레벨 증가",
+      "labelAt": [
+        624,
+        307
+      ]
+    },
+    {
+      "id": "link-6",
+      "from": "cm",
+      "to": "currency",
+      "variant": "default"
+    },
+    {
+      "id": "link-7",
+      "from": "cm",
+      "to": "ci",
+      "variant": "default"
+    },
+    {
+      "id": "link-8",
+      "from": "um",
+      "to": "upgrade",
+      "variant": "default"
+    },
+    {
+      "id": "link-9",
+      "from": "um",
+      "to": "ui",
+      "variant": "default"
+    },
+    {
+      "id": "link-10",
+      "from": "cr",
+      "to": "ci",
+      "variant": "emphasis"
+    },
+    {
+      "id": "link-11",
+      "from": "ur",
+      "to": "ui",
+      "variant": "emphasis"
+    },
+    {
+      "id": "link-13",
+      "from": "capy",
+      "to": "cm",
+      "variant": "default",
+      "label": "골드 추가",
+      "labelAt": [
+        74,
+        820
+      ]
+    },
+    {
+      "id": "link-14",
+      "from": "click",
+      "to": "um",
+      "variant": "default"
+    },
+    {
+      "id": "link-15",
+      "from": "auto",
+      "to": "um",
+      "variant": "default"
+    }
+  ],
+  "cards": [
+    {
+      "title": "계층과 참조",
+      "dot": "violet",
+      "items": [
+        "위에서부터 UI, 2.UseCase, 3.Manager, 4.Domain, 5.Repository입니다. 맨 아래는 인게임입니다.",
+        "실선은 호출, 보라 점선은 이벤트 구독, 굵은 초록 선은 인터페이스 구현입니다."
+      ]
+    },
+    {
+      "title": "구매 한 번의 흐름",
+      "dot": "emerald",
+      "items": [
+        "구매 버튼 → PurchaseUpgradeUseCase → CurrencyManager.TrySpend → Currency 빼기 → 저장 → OnCurrencyChanged",
+        "이어서 UpgradeManager.TryLevelUp → Upgrade.TryLevelUp → 레벨 저장 → OnUpgradeChanged",
+        "Capybara는 재화 매니저에 골드를 더합니다. Clicker와 AutoClicker는 업그레이드 매니저에서 파워를 읽습니다."
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "diagram_type": "architecture"
+}

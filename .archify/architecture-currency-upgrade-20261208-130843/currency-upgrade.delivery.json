@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "c14266d5-a102-4a88-be37-d207d1206b73",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\ruddn\\orca\\workspaces\\CapybaraCLicker\\skipjack\\.archify\\architecture-currency-upgrade-20261208-130843\\candidate.json",
+  "output": "C:\\Users\\ruddn\\orca\\workspaces\\CapybaraCLicker\\skipjack\\.archify\\architecture-currency-upgrade-20261208-130843\\currency-upgrade.html",
+  "specification": {
+    "sha256": "aa7251362adc89e34bf77d6551a1c7209996ea351c71a253f3a22cc6807ff645",
+    "bytes": 6738
+  },
+  "artifact": {
+    "sha256": "2adc5d11d961af8593e99404ba4f487a890479f8a60ecd0df7552abaa80f5946",
+    "bytes": 982485
+  }
+}
