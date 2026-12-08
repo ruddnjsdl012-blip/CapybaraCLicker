@@ -94,5 +94,6 @@ public class PlayerPrefsAttendanceRepositoryTests
         Attendance attendance = _repository.Load();
         Assert.That(attendance.ClaimedCount, Is.Zero);
         Assert.That(attendance.LastClaimDate, Is.Null);
+        LogAssert.NoUnexpectedReceived();
     }
 }
