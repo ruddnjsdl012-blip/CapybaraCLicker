@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "6daf6d50-1176-4ce0-ab66-7b6dbb612920",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\ruddn\\orca\\workspaces\\CapybaraCLicker\\skipjack\\.archify\\architecture-outgame-20261208-130250\\candidate.json",
+  "output": "C:\\Users\\ruddn\\orca\\workspaces\\CapybaraCLicker\\skipjack\\.archify\\architecture-outgame-20261208-130250\\outgame.html",
+  "specification": {
+    "sha256": "69207b347059ec1c2381acedd0f6cfc01fb08017917dd1dbc85830a67a9e43af",
+    "bytes": 10441
+  },
+  "artifact": {
+    "sha256": "3a652b7a46c9d362a10df01a1ce867e92afb650ad3ba01a0e985ac95f2b88242",
+    "bytes": 1002023
+  }
+}

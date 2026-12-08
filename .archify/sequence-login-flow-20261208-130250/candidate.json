@@ -1,0 +1,165 @@
+{
+  "meta": {
+    "title": "로그인 버튼의 실행 흐름",
+    "subtitle": "입력 확인부터 GameScene 로드까지",
+    "viewBox": [
+      1360,
+      820
+    ],
+    "column_fit": "spread",
+    "output": ".archify/sequence-login-flow-20261208-130250/login-flow.html",
+    "locale": "ko",
+    "quality_profile": "standard"
+  },
+  "participants": [
+    {
+      "id": "ui",
+      "label": "UI_Login",
+      "type": "frontend"
+    },
+    {
+      "id": "use",
+      "label": "LogInOrRegisterUseCase",
+      "type": "backend"
+    },
+    {
+      "id": "manager",
+      "label": "AccountManager",
+      "type": "backend"
+    },
+    {
+      "id": "service",
+      "label": "LocalAuthService",
+      "type": "security"
+    },
+    {
+      "id": "data",
+      "label": "PlayerPrefs",
+      "type": "database"
+    },
+    {
+      "id": "scene",
+      "label": "SceneManager",
+      "type": "cloud"
+    }
+  ],
+  "messages": [
+    {
+      "id": "step-0",
+      "from": "ui",
+      "to": "use",
+      "y": 164,
+      "label": "입력 명세 확인",
+      "variant": "default"
+    },
+    {
+      "id": "step-1",
+      "from": "ui",
+      "to": "use",
+      "y": 208,
+      "label": "검증 통과 시 실행",
+      "variant": "default"
+    },
+    {
+      "id": "step-2",
+      "from": "use",
+      "to": "manager",
+      "y": 252,
+      "label": "LogIn",
+      "variant": "default"
+    },
+    {
+      "id": "step-3",
+      "from": "manager",
+      "to": "service",
+      "y": 296,
+      "label": "계정 인증",
+      "variant": "default"
+    },
+    {
+      "id": "step-4",
+      "from": "service",
+      "to": "data",
+      "y": 340,
+      "label": "이메일 키 조회와 해시 읽기",
+      "variant": "default"
+    },
+    {
+      "id": "step-5",
+      "from": "service",
+      "to": "manager",
+      "y": 384,
+      "label": "인증 결과",
+      "variant": "return"
+    },
+    {
+      "id": "step-6",
+      "from": "manager",
+      "to": "use",
+      "y": 428,
+      "label": "결과 전달",
+      "variant": "return"
+    },
+    {
+      "id": "step-7",
+      "from": "use",
+      "to": "manager",
+      "y": 472,
+      "label": "미가입 계정만 Register",
+      "variant": "emphasis"
+    },
+    {
+      "id": "step-8",
+      "from": "manager",
+      "to": "service",
+      "y": 516,
+      "label": "가입 요청",
+      "variant": "default"
+    },
+    {
+      "id": "step-9",
+      "from": "service",
+      "to": "data",
+      "y": 560,
+      "label": "해시 저장",
+      "variant": "default"
+    },
+    {
+      "id": "step-10",
+      "from": "manager",
+      "to": "use",
+      "y": 604,
+      "label": "가입 결과",
+      "variant": "return"
+    },
+    {
+      "id": "step-11",
+      "from": "use",
+      "to": "ui",
+      "y": 648,
+      "label": "성공 또는 실패",
+      "variant": "return"
+    },
+    {
+      "id": "step-12",
+      "from": "ui",
+      "to": "scene",
+      "y": 692,
+      "label": "성공 시 GameScene 비동기 로드",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "title": "분기",
+      "dot": "emerald",
+      "items": [
+        "가입되지 않은 이메일이면 회원가입을 시도합니다.",
+        "비밀번호가 맞지 않으면 안내를 표시하고 로그인 화면에 남습니다.",
+        "성공하면 로딩 패널을 켜고 게임 씬을 불러옵니다."
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "diagram_type": "sequence"
+}

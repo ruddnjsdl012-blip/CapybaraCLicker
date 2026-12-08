@@ -1,0 +1,298 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "standard",
+  "specification": {
+    "path": "C:\\Users\\ruddn\\orca\\workspaces\\CapybaraCLicker\\skipjack\\.archify\\architecture-outgame-20261208-130250\\candidate.json",
+    "sha256": "69207b347059ec1c2381acedd0f6cfc01fb08017917dd1dbc85830a67a9e43af",
+    "bytes": 10441
+  },
+  "artifact": {
+    "path": "C:\\Users\\ruddn\\orca\\workspaces\\CapybaraCLicker\\skipjack\\.archify\\architecture-outgame-20261208-130250\\outgame.html",
+    "sha256": "3a652b7a46c9d362a10df01a1ce867e92afb650ad3ba01a0e985ac95f2b88242",
+    "bytes": 1002023
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\ruddn\\orca\\workspaces\\CapybaraCLicker\\skipjack\\.archify\\architecture-outgame-20261208-130250\\outgame.finalize.json",
+    "summaryReceipt": "C:\\Users\\ruddn\\orca\\workspaces\\CapybaraCLicker\\skipjack\\.archify\\architecture-outgame-20261208-130250\\outgame.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\ruddn\\orca\\workspaces\\CapybaraCLicker\\skipjack\\.archify\\architecture-outgame-20261208-130250\\outgame.browser-check.json"
+  },
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.5",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.5",
+    "severity": "normal",
+    "summary": "Fixes the macOS Chrome disk leak in visual-check, speeds up Architecture routing ~28%, adds Thai locale, and ships Light-DOM Explainer and layout updates.",
+    "checkedAt": "2026-12-08T04:02:50.703Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.3.4 → 3.3.5. A previous check at 2026-12-08T04:02:50.703Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.5. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:9bd02384334090925b39bd08475b08853969c123bd8d120e85eefcc11c903277"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 4129,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "resolvedCrossovers": 5,
+      "routesOverSuggestedBends": 5,
+      "routesOverSuggestedStretch": 1
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [
+        {
+          "left": {
+            "id": "link-1",
+            "from": "uu",
+            "to": "um",
+            "label": "",
+            "collectionIndex": 1,
+            "artifactIndex": 2
+          },
+          "right": {
+            "id": "link-24",
+            "from": "cm",
+            "to": "am",
+            "label": "",
+            "collectionIndex": 24,
+            "artifactIndex": 25
+          },
+          "point": [
+            749,
+            352
+          ]
+        },
+        {
+          "left": {
+            "id": "link-2",
+            "from": "uu",
+            "to": "cm",
+            "label": "",
+            "collectionIndex": 2,
+            "artifactIndex": 3
+          },
+          "right": {
+            "id": "link-4",
+            "from": "purchase",
+            "to": "cm",
+            "label": "비용 차감",
+            "collectionIndex": 4,
+            "artifactIndex": 5
+          },
+          "point": [
+            391,
+            221
+          ],
+          "sharedNode": "cm"
+        },
+        {
+          "left": {
+            "id": "link-5",
+            "from": "purchase",
+            "to": "um",
+            "label": "레벨 증가",
+            "collectionIndex": 5,
+            "artifactIndex": 6
+          },
+          "right": {
+            "id": "link-24",
+            "from": "cm",
+            "to": "am",
+            "label": "",
+            "collectionIndex": 24,
+            "artifactIndex": 25
+          },
+          "point": [
+            617.5,
+            352
+          ]
+        },
+        {
+          "left": {
+            "id": "link-11",
+            "from": "ur",
+            "to": "ui",
+            "label": "",
+            "collectionIndex": 11,
+            "artifactIndex": 12
+          },
+          "right": {
+            "id": "link-15",
+            "from": "auto",
+            "to": "um",
+            "label": "",
+            "collectionIndex": 15,
+            "artifactIndex": 16
+          },
+          "point": [
+            837,
+            600
+          ]
+        },
+        {
+          "left": {
+            "id": "link-21",
+            "from": "account",
+            "to": "password",
+            "label": "",
+            "collectionIndex": 21,
+            "artifactIndex": 22
+          },
+          "right": {
+            "id": "link-22",
+            "from": "au",
+            "to": "email",
+            "label": "",
+            "collectionIndex": 22,
+            "artifactIndex": 23
+          },
+          "point": [
+            1602,
+            532
+          ]
+        }
+      ],
+      "detours": [
+        {
+          "relationship": {
+            "id": "link-13",
+            "from": "capy",
+            "to": "cm",
+            "label": "골드 추가",
+            "collectionIndex": 13,
+            "artifactIndex": 14
+          },
+          "bends": 4,
+          "stretch": 1.439,
+          "directCorridorBlockers": [
+            {
+              "id": "currency",
+              "label": "Currency",
+              "box": [
+                57,
+                535,
+                215,
+                62
+              ]
+            },
+            {
+              "id": "cr",
+              "label": "PlayerPrefsCurrencyRepository",
+              "box": [
+                57,
+                730,
+                215,
+                62
+              ]
+            }
+          ]
+        },
+        {
+          "relationship": {
+            "id": "link-14",
+            "from": "click",
+            "to": "um",
+            "label": "",
+            "collectionIndex": 14,
+            "artifactIndex": 15
+          },
+          "bends": 3,
+          "stretch": 1.085
+        },
+        {
+          "relationship": {
+            "id": "link-15",
+            "from": "auto",
+            "to": "um",
+            "label": "",
+            "collectionIndex": 15,
+            "artifactIndex": 16
+          },
+          "bends": 4,
+          "stretch": 1
+        },
+        {
+          "relationship": {
+            "id": "link-21",
+            "from": "account",
+            "to": "password",
+            "label": "",
+            "collectionIndex": 21,
+            "artifactIndex": 22
+          },
+          "bends": 4,
+          "stretch": 1.279,
+          "directCorridorBlockers": [
+            {
+              "id": "email",
+              "label": "EmailSpecification",
+              "box": [
+                1586,
+                535,
+                215,
+                62
+              ]
+            }
+          ]
+        },
+        {
+          "relationship": {
+            "id": "link-24",
+            "from": "cm",
+            "to": "am",
+            "label": "",
+            "collectionIndex": 24,
+            "artifactIndex": 25
+          },
+          "bends": 4,
+          "stretch": 1.069,
+          "directCorridorBlockers": [
+            {
+              "id": "um",
+              "label": "UpgradeManager",
+              "box": [
+                510,
+                355,
+                215,
+                62
+              ]
+            }
+          ]
+        }
+      ],
+      "truncated": false
+    },
+    "hints": [
+      "cm has 4 relationships facing its right side, which fits 3 ports: make that side at least 74px, or move some of those neighbours so they face another side of cm.",
+      "uu → um crosses cm → am: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "uu → cm and purchase → cm cross next to cm: move node uu or purchase so the two reach cm from different sides (for example one level with it, one directly above or below it).",
+      "purchase → um crosses cm → am: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "ur → ui crosses auto → um: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "account → password crosses au → email: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "click → um needs 3 bends: move node click or um so they share a row or column with matching centers, or sit diagonally with a clear corner.",
+      "auto → um needs 4 bends: move node auto or um so they share a row or column with matching centers, or sit diagonally with a clear corner."
+    ],
+    "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+  }
+}

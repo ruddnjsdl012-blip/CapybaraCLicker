@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "0dbbad2e-b642-4de1-978b-753cae69d7f2",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "C:\\Users\\ruddn\\orca\\workspaces\\CapybaraCLicker\\skipjack\\.archify\\sequence-login-flow-20261208-130250\\candidate.json",
+  "output": "C:\\Users\\ruddn\\orca\\workspaces\\CapybaraCLicker\\skipjack\\.archify\\sequence-login-flow-20261208-130250\\login-flow.html",
+  "specification": {
+    "sha256": "25a915469d706e3924b48e9fb8fc6793485062a26d1e879920abef42614d74a2",
+    "bytes": 3586
+  },
+  "artifact": {
+    "sha256": "694e018443c436696708892480d6be33aff1514eb884793389c6f3a77a4f15a7",
+    "bytes": 963560
+  }
+}
