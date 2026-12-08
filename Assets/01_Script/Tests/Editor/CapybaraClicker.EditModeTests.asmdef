@@ -1,7 +1,8 @@
 {
   "name": "CapybaraClicker.EditModeTests",
   "references": [
-    "CapybaraClicker.Domain"
+    "CapybaraClicker.Domain",
+    "CapybaraClicker.Attendance.Persistence"
   ],
   "includePlatforms": [
     "Editor"

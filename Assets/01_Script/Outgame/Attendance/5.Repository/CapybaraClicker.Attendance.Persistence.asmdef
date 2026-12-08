@@ -1,0 +1,4 @@
+{
+  "name": "CapybaraClicker.Attendance.Persistence",
+  "references": ["CapybaraClicker.Domain"]
+}
