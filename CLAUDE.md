@@ -82,6 +82,20 @@ Unity에서 더 지키는 것:
 - `4.Domain`이나 명세를 고치면 EditMode 테스트를 실행한다. 테스트는 `Assets/01_Script/Tests/Editor`에 둔다.
 - C# 파일을 만들거나 고친 뒤에는 `dotnet format Tools/Lint/Lint.csproj --verify-no-changes --severity warn`을 돌려 통과시킨다.
 
+## TDD 이슈 사이클
+
+`docs/features/{기능}/issues.md`의 이슈는 한 이슈씩 이 순서로 만든다. N은 이슈 번호다.
+
+1. `/test-scenarios N`으로 시그니처와 테스트 시나리오를 정한다.
+2. `/tdd-red N`으로 실패하는 테스트와 필요한 스텁을 쓴다.
+3. `/tdd-green N`으로 테스트가 통과하는 만큼 구현한다.
+4. Green에서 남긴 화면을 연결하고, 완료 조건의 「Play로 확인」 항목을 확인한다.
+5. `ac-verifier` 에이전트로 완료 조건을 코드와 대조한다.
+6. `/tdd-refactor N`으로 테스트를 지키며 구조를 다듬는다.
+7. 해당 이슈의 변경만 커밋한다.
+
+각 단계와 스킬에 명시된 승인 절차를 따른다. Play나 검증에서 빠진 동작을 발견했고 EditMode로 확인할 수 있다면, 실패하는 테스트부터 추가한다.
+
 ## 인게임 구조
 
 인게임 코드(`Assets/01_Script/Ingame`)를 만들거나 고치기 전에 `.claude/rules/ingame.md`를 읽고 따른다.
