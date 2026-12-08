@@ -42,6 +42,15 @@ public class PlayerPrefsAttendanceRepositoryTests
         LogAssert.NoUnexpectedReceived();
     }
 
+    [TestCase(null)]
+    [TestCase("")]
+    public void 이메일이_없으면_계정별_저장소를_만들지_않는다(string email)
+    {
+        // 저장 키에 붙일 이메일이 없는 상태를 거부한다.
+        ArgumentException error = Assert.Throws<ArgumentException>(() => new PlayerPrefsAttendanceRepository(email));
+        Assert.That(error.ParamName, Is.EqualTo("email"));
+    }
+
     [TestCase(1)]
     [TestCase(7)]
     public void 문화권과_무관하게_같은_계정의_값을_복원한다(int count)

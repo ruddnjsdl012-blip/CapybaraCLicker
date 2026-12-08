@@ -10,9 +10,14 @@ public sealed class Attendance : IReadOnlyAttendance
 
     public Attendance(int claimedCount = 0, DateTime? lastClaimDate = null)
     {
-        // 칸 수와 날짜가 함께 성립하는 상태만 받는다.
+        // 칸 수가 한 바퀴 범위 안에 있고 날짜와 함께 성립하는 상태만 받는다.
         if (!IsValidState(claimedCount, lastClaimDate))
         {
+            if (claimedCount < 0 || claimedCount > CycleLength)
+            {
+                throw new ArgumentOutOfRangeException(nameof(claimedCount), claimedCount, $"받은 칸 수는 0~{CycleLength}이어야 합니다.");
+            }
+
             throw new ArgumentException("출석 칸 수와 마지막 수령 날짜의 조합이 올바르지 않습니다.");
         }
 
@@ -29,7 +34,13 @@ public sealed class Attendance : IReadOnlyAttendance
     public int? GetClaimDay(DateTime today)
     {
         // 같은 날에는 더 받을 수 없고, 한 바퀴를 마치면 1일차로 돌아간다.
-        return LastClaimDate == today.Date ? null : ClaimedCount % CycleLength + 1;
+        return CanClaim(today) ? ClaimedCount % CycleLength + 1 : null;
+    }
+
+    public bool CanClaim(DateTime today)
+    {
+        // 마지막 수령 날짜와 오늘 날짜만 비교한다.
+        return LastClaimDate != today.Date;
     }
 
     public int GetCheckedCount(DateTime today)

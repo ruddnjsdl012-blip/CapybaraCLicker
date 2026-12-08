@@ -6,8 +6,8 @@ using UnityEngine;
 public struct AttendanceReward
 {
     [SerializeField] private CurrencyType _type;
-    [SerializeField] private int _amount;
+    [SerializeField] private double _amount;
 
     public CurrencyType Type => _type;
-    public int Amount => _amount;
+    public double Amount => _amount;
 }

@@ -23,6 +23,9 @@ public sealed class UI_AttendancePopup : MonoBehaviour
             string amount = reward.Amount.ToFormattedString();
             _day.text = $"{day}일차\n+{amount} {(isGold ? "골드" : "젬")}";
             _coin.sprite = isGold ? gold : gem;
+            Color color = _coin.color;
+            color.a = 1f;
+            _coin.color = color;
         }
 
         public void DrawState(bool done, bool ready)
@@ -105,9 +108,7 @@ public sealed class UI_AttendancePopup : MonoBehaviour
             return;
         }
 
-        DateTime today = _attendance.Today;
-        int checkedCount = _attendance.State.GetCheckedCount(today);
-        int? claimDay = _attendance.State.GetClaimDay(today);
+        (int checkedCount, int? claimDay) = _attendance.GetDisplayState();
         for (int i = 0; i < _slots.Length; i++)
         {
             _slots[i].DrawState(i < checkedCount, i + 1 == claimDay);

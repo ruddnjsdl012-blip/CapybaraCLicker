@@ -6,6 +6,7 @@ public interface IReadOnlyAttendance
     int ClaimedCount { get; }
     DateTime? LastClaimDate { get; }
 
+    bool CanClaim(DateTime today);
     int? GetClaimDay(DateTime today);
     int GetCheckedCount(DateTime today);
 }

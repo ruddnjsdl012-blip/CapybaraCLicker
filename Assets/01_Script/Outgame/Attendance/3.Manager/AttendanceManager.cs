@@ -15,7 +15,7 @@ public sealed class AttendanceManager : SingletonBehaviour<AttendanceManager>
 
     public IReadOnlyAttendance State => _attendance;
     public DateTime Today => _dateProvider.Today;
-    public bool CanClaim => _repository != null && _attendance.GetClaimDay(Today).HasValue;
+    public bool CanClaim => _repository != null && _attendance.CanClaim(Today);
 
     protected override void OnAwake()
     {
@@ -43,6 +43,13 @@ public sealed class AttendanceManager : SingletonBehaviour<AttendanceManager>
     {
         // 화면이나 유스케이스에 해당 일차의 보상 값을 돌려준다.
         return _rewardTable.GetReward(day);
+    }
+
+    public (int CheckedCount, int? ClaimDay) GetDisplayState()
+    {
+        // 같은 날짜에서 체크 수와 받을 칸을 함께 계산한다.
+        DateTime today = Today;
+        return (_attendance.GetCheckedCount(today), _attendance.GetClaimDay(today));
     }
 
     public bool TryClaim(out Currency reward)
