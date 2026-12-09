@@ -23,6 +23,12 @@ public class Capybara : MonoBehaviour
         // 대미지만큼 골드를 올린다.
         CurrencyManager.Instance.Add(new Currency(CurrencyType.Gold, clickInfo.Damage));
 
+        // 손으로 누른 타격만 피버를 충전한다.
+        if (clickInfo.ClickType == ClickType.Manual)
+        {
+            FeverManager.Instance?.TryCharge();
+        }
+
         // 클릭 정보를 넘겨 연출을 모두 재생한다.
         _feedbackContainer.PlayAll(clickInfo);
     }
