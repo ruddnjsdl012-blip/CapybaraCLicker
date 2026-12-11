@@ -29,15 +29,15 @@
 
 ### 정상
 
-- [ ] [정상] `Fever.DamageMultiplier` — 초기 상태에서 읽으면 1이다.
-- [ ] [정상] `Fever.IsActive`와 `DamageMultiplier` — 29번 충전한 상태는 비활성이며 배수는 1이다.
-- [ ] [정상] `Fever.TryCharge` — 29번 충전한 상태에서 한 번 더 충전하면 활성 상태가 되고 남은 시간은 10초다.
-- [ ] [정상] `Fever.DamageMultiplier` — 피버가 켜지면 2다.
-- [ ] [정상] `Fever.GaugeRatio`와 `PercentText` — 피버가 켜지면 비율은 1이고 문구는 `MAX!`다.
+- [x] [정상] `Fever.DamageMultiplier` — 초기 상태에서 읽으면 1이다.
+- [x] [정상] `Fever.IsActive`와 `DamageMultiplier` — 29번 충전한 상태는 비활성이며 배수는 1이다.
+- [x] [정상] `Fever.TryCharge` — 29번 충전한 상태에서 한 번 더 충전하면 활성 상태가 되고 남은 시간은 10초다.
+- [x] [정상] `Fever.DamageMultiplier` — 피버가 켜지면 2다.
+- [x] [정상] `Fever.GaugeRatio`와 `PercentText` — 피버가 켜지면 비율은 1이고 문구는 `MAX!`다.
 
 ### 경계
 
-- [ ] [경계] `Fever.TryCharge` — 30번째 충전 직후 다시 시도하면 `false`이며 충전 수 30과 남은 시간 10초를 유지한다.
+- [x] [경계] `Fever.TryCharge` — 30번째 충전 직후 다시 시도하면 `false`이며 충전 수 30과 남은 시간 10초를 유지한다.
 
 ## Play로 확인 (시나리오 아님)
 
@@ -54,3 +54,15 @@
 | 30번째에 시작·남은 시간 10초 | 정상 3 |
 | 활성 배수 2·비율 1·문구 MAX! | 정상 4, 정상 5 |
 | 활성 중 추가 충전 거부·값 유지 | 경계 1 |
+
+## 검증 결과
+
+- Red에서 신규 6개와 발동 표시 기대값을 갱신한 기존 테스트 1개가 예상대로 실패했다. 30번째 충전의 기대 표시는 이 이슈의 명세에 따라 100%에서 MAX!로 바꿨다.
+- Green 이후 전체 EditMode 97개가 통과했다. Green 전후에 테스트 파일 지문이 일치했다.
+- 완료 조건 검증에서 Play 조건 3개를 확인했다. Console 오류 없이 Play를 종료했다.
+
+| 조건 | 관찰 | 캡처 |
+| --- | --- | --- |
+| 1 | 30번째 손 타격에서 골드 +1과 활성 플로터 +1, MAX!, 피버 그림과 배너 | [issue-2-1.png](play/issue-2-1.png) |
+| 2 | 다음 손 타격에서 골드 +2와 활성 플로터 +2, 충전 수 그대로 | [issue-2-2.png](play/issue-2-2.png) |
+| 3 | 실제 오리 자동 공격에서 골드 +2와 활성 플로터 +2, 충전 수 그대로 | [issue-2-3.png](play/issue-2-3.png) |

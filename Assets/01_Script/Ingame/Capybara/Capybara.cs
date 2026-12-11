@@ -20,16 +20,21 @@ public class Capybara : MonoBehaviour
             return;
         }
 
-        // 대미지만큼 골드를 올린다.
-        CurrencyManager.Instance.Add(new Currency(CurrencyType.Gold, clickInfo.Damage));
+        // 충전을 시도하기 전의 배수로 이번 타격의 대미지를 계산한다.
+        FeverManager feverManager = FeverManager.Instance;
+        float multiplier = feverManager?.Fever?.DamageMultiplier ?? 1f;
+        ClickInfo effectiveClickInfo = new ClickInfo(clickInfo.Damage * multiplier, clickInfo.HitPosition, clickInfo.ClickType);
+
+        // 계산한 대미지만큼 골드를 올린다.
+        CurrencyManager.Instance.Add(new Currency(CurrencyType.Gold, effectiveClickInfo.Damage));
 
         // 손으로 누른 타격만 피버를 충전한다.
         if (clickInfo.ClickType == ClickType.Manual)
         {
-            FeverManager.Instance?.TryCharge();
+            feverManager?.TryCharge();
         }
 
         // 클릭 정보를 넘겨 연출을 모두 재생한다.
-        _feedbackContainer.PlayAll(clickInfo);
+        _feedbackContainer.PlayAll(effectiveClickInfo);
     }
 }

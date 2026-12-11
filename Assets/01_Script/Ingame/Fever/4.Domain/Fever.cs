@@ -34,8 +34,11 @@ public sealed class Fever : IReadOnlyFever
     }
 
     public int ChargedCount { get; private set; }
+    public bool IsActive => RemainingSeconds > 0f;
+    public float RemainingSeconds { get; private set; }
+    public float DamageMultiplier => IsActive ? _spec.DamageMultiplier : 1f;
     public float GaugeRatio => (float)ChargedCount / _spec.RequiredClicks;
-    public string PercentText => (ChargedCount * 100L / _spec.RequiredClicks) + "%";
+    public string PercentText => IsActive ? "MAX!" : (ChargedCount * 100L / _spec.RequiredClicks) + "%";
 
     public bool TryCharge()
     {
@@ -47,6 +50,12 @@ public sealed class Fever : IReadOnlyFever
 
         // 손 타격 한 번을 충전량에 더한다.
         ChargedCount++;
+        // 필요한 충전량에 닿으면 피버의 남은 시간을 채운다.
+        if (ChargedCount == _spec.RequiredClicks)
+        {
+            RemainingSeconds = _spec.DurationSeconds;
+        }
+
         return true;
     }
 }

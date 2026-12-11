@@ -2,6 +2,9 @@
 public interface IReadOnlyFever
 {
     int ChargedCount { get; }
+    bool IsActive { get; }
+    float RemainingSeconds { get; }
+    float DamageMultiplier { get; }
     float GaugeRatio { get; }
     string PercentText { get; }
 }

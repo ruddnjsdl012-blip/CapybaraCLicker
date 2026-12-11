@@ -72,7 +72,7 @@ public class FeverTests
         Assert.That(exceededMaximum, Is.False);
         Assert.That(fever.ChargedCount, Is.EqualTo(RequiredClicks));
         Assert.That(fever.GaugeRatio, Is.EqualTo(1f));
-        Assert.That(fever.PercentText, Is.EqualTo("100%"));
+        Assert.That(fever.PercentText, Is.EqualTo("MAX!"));
     }
 
     [TestCase(0)]
@@ -119,5 +119,98 @@ public class FeverTests
     {
         // 실행과 확인: 기획 값이 빠진 상태를 생성자에서 거부한다.
         Assert.Throws<ArgumentNullException>(() => new Fever(null));
+    }
+
+    [Test]
+    public void 초기_상태의_공격_배수는_1이다()
+    {
+        // 준비: 정상 기획 값으로 상태를 만든다.
+        Fever fever = new Fever(new FeverSpec(RequiredClicks, DurationSeconds, DamageMultiplier));
+
+        // 확인: 충전 전에는 기본 배수를 돌려준다.
+        Assert.That(fever.DamageMultiplier, Is.EqualTo(1f));
+    }
+
+    [Test]
+    public void 스물아홉_번_충전하면_비활성이고_배수는_1이다()
+    {
+        // 준비: 발동 직전까지 충전한다.
+        Fever fever = new Fever(new FeverSpec(RequiredClicks, DurationSeconds, DamageMultiplier));
+        for (int index = 0; index < RequiredClicks - 1; index++)
+        {
+            fever.TryCharge();
+        }
+
+        // 확인: 아직 피버가 아니고 기본 배수다.
+        Assert.That(fever.IsActive, Is.False);
+        Assert.That(fever.DamageMultiplier, Is.EqualTo(1f));
+    }
+
+    [Test]
+    public void 서른_번째_충전에서_피버가_켜지고_십_초가_남는다()
+    {
+        // 준비: 발동 직전까지 충전한다.
+        Fever fever = new Fever(new FeverSpec(RequiredClicks, DurationSeconds, DamageMultiplier));
+        for (int index = 0; index < RequiredClicks - 1; index++)
+        {
+            fever.TryCharge();
+        }
+
+        // 실행: 마지막 충전으로 피버를 켠다.
+        Assert.That(fever.TryCharge(), Is.True);
+
+        // 확인: 피버가 켜지고 기획 시간 전체가 남는다.
+        Assert.That(fever.IsActive, Is.True);
+        Assert.That(fever.RemainingSeconds, Is.EqualTo(DurationSeconds));
+    }
+
+    [Test]
+    public void 피버가_켜지면_공격_배수는_2다()
+    {
+        // 준비: 충전을 끝낸다.
+        Fever fever = new Fever(new FeverSpec(RequiredClicks, DurationSeconds, DamageMultiplier));
+        for (int index = 0; index < RequiredClicks; index++)
+        {
+            fever.TryCharge();
+        }
+
+        // 확인: 기획 배수를 돌려준다.
+        Assert.That(fever.DamageMultiplier, Is.EqualTo(DamageMultiplier));
+    }
+
+    [Test]
+    public void 피버가_켜지면_게이지는_가득_차고_MAX를_표시한다()
+    {
+        // 준비: 충전을 끝낸다.
+        Fever fever = new Fever(new FeverSpec(RequiredClicks, DurationSeconds, DamageMultiplier));
+        for (int index = 0; index < RequiredClicks; index++)
+        {
+            fever.TryCharge();
+        }
+
+        // 확인: 활성 게이지의 비율과 문구를 확인한다.
+        Assert.That(fever.GaugeRatio, Is.EqualTo(1f));
+        Assert.That(fever.PercentText, Is.EqualTo("MAX!"));
+    }
+
+    [Test]
+    public void 피버_중_충전은_거부되고_충전_수와_남은_시간은_그대로다()
+    {
+        // 준비: 피버를 켜고 남은 시간을 기억한다.
+        Fever fever = new Fever(new FeverSpec(RequiredClicks, DurationSeconds, DamageMultiplier));
+        for (int index = 0; index < RequiredClicks; index++)
+        {
+            fever.TryCharge();
+        }
+
+        float remainingSeconds = fever.RemainingSeconds;
+
+        // 실행: 활성 상태에서 다시 충전한다.
+        bool charged = fever.TryCharge();
+
+        // 확인: 충전이 거부되고 활성 상태가 유지된다.
+        Assert.That(charged, Is.False);
+        Assert.That(fever.ChargedCount, Is.EqualTo(RequiredClicks));
+        Assert.That(fever.RemainingSeconds, Is.EqualTo(remainingSeconds));
     }
 }

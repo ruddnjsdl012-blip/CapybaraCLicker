@@ -2,11 +2,14 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// 피버의 충전 상태를 HUD의 막대와 숫자에 표시한다.
+// 피버 상태를 HUD의 막대, 문구, 배너에 표시한다.
 public sealed class UI_FeverGauge : MonoBehaviour
 {
     [SerializeField] private Image _fill;
     [SerializeField] private TMP_Text _percent;
+    [SerializeField] private GameObject _banner;
+    [SerializeField] private Sprite _normalFillSprite;
+    [SerializeField] private Sprite _feverFillSprite;
 
     private FeverManager _manager;
 
@@ -29,9 +32,11 @@ public sealed class UI_FeverGauge : MonoBehaviour
 
     private void Refresh()
     {
-        // 채움 비율과 정수 문구를 같은 충전 상태에서 읽는다.
+        // 같은 피버 상태를 기준으로 막대, 문구, 배너를 갱신한다.
         IReadOnlyFever fever = _manager.Fever;
         _fill.fillAmount = fever.GaugeRatio;
+        _fill.sprite = fever.IsActive ? _feverFillSprite : _normalFillSprite;
         _percent.text = fever.PercentText;
+        _banner.SetActive(fever.IsActive);
     }
 }
