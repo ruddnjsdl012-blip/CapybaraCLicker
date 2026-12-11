@@ -28,6 +28,7 @@
 | 3 | 하루씩 이어 받고 7일 한 바퀴 돌기 | 날짜를 바꾸면 다음 칸이 열리고, 7일차를 받은 날에는 7칸이 체크되며 다음 날 새 바퀴가 시작된다 | 2 |
 | 4 | HUD `RedDot`과 앱 복귀 갱신 | 받을 수 있을 때만 `RedDot`이 켜지고, 앱으로 돌아오면 `RedDot`과 열린 창이 한 번에 맞게 바뀐다 | 2 |
 | 5 | 깨진 저장값을 처음 출석으로 복원 | 저장값이 깨진 계정도 오류 없이 1일차가 오늘 받을 칸인 창이 열린다 | 2 |
+| 6 | 서버의 보상표로 출석 칸 채우기 | 서버의 보상표를 바꾸면 출석 창의 보상이 바뀌고, 서버를 받지 못하면 에셋의 보상으로 열린다 | 1, 2 |
 
 ## 점검에서 고친 것
 
@@ -220,3 +221,37 @@ HUD 출석 버튼의 `RedDot`이 오늘 받을 수 있을 때만 켜지고, 받�
 - Given `PlayerPrefs`의 출석 값을 깨뜨린 계정(예: `ClaimedCount`를 9로), When `GameScene`에서 출석 창을 연다, Then 1일차가 오늘 받을 칸인 처음 출석 상태로 보이고 Console에 경고가 한 줄 남으며 안내 화면은 뜨지 않는다.
 - Given 깨진 값으로 시작한 계정, When 1일차를 수령한다, Then 정상 값으로 저장되어 재시작해도 1일차 체크가 유지되고 경고는 더 이상 나지 않는다.
 - Given 깨진 값으로 시작한 계정, When HUD를 본다, Then `RedDot`도 처음 출석 상태에 맞게 켜져 있다.
+
+## 이슈 6. 서버의 보상표로 출석 칸 채우기
+
+### 설명
+
+게임 서버의 `GET /tables/attendance_reward`가 돌려주는 JSON 보상표(교안 34장)로 출석 칸의 보상을 정한다. 서버의 표를 받기 전이나 받지 못했을 때는 지금처럼 `AttendanceRewardTable.asset`의 보상을 쓴다. 서버가 꺼져 있어도 출석은 막히지 않는다.
+
+서버의 JSON은 `[{"day":1,"type":"Gold","amount":100}, …]` 꼴이다. 행의 순서와 관계없이 일차로 칸을 찾는다. 7일치가 1~7일에 한 번씩 있고, 종류가 `Gold`나 `Gem`이며, 수량이 유한한 양수일 때만 쓴다. 하나라도 어기면 표 전체를 버리고 에셋의 보상을 유지한다.
+
+이 동작이 지나가는 계층:
+
+- `4.Domain`: JSON을 읽어 검증한 일차별 보상 `AttendanceRewardList`와 저장소 인터페이스 `IAttendanceRewardTableRepository`.
+- `5.Repository`: `ServerApi`로 보상표를 받아 `AttendanceRewardList`로 바꾸는 `ServerAttendanceRewardTableRepository`. 받지 못하거나 형식이 틀리면 경고를 한 줄 남기고 `null`을 돌려준다.
+- `3.Manager`: `AttendanceManager`가 시작할 때 서버의 표를 한 번 요청하고, 받으면 보상을 바꾼 뒤 `OnAttendanceChanged`로 알린다.
+- `UI`: 기존 `UI_AttendancePopup`이 변경 알림을 받아 칸의 보상을 다시 그린다.
+
+구현 때 정한 것: `ServerApi`는 `Assets/01_Script/Core/Server`에 어셈블리 정의 `CapybaraClicker.Server`를 두어 Repository 어셈블리가 참조하게 한다. 교안의 연습 스크립트는 지금처럼 `ServerApi`를 그대로 쓴다.
+
+### 완료 조건 (EditMode 테스트)
+
+- Given 서버가 보낸 7일치 JSON(1·2·4·5일 Gold 100, 3·6일 Gem 5, 7일 Gem 100), When 보상표로 읽는다, Then 1일차는 Gold 100, 3일차는 Gem 5, 7일차는 Gem 100이다.
+- Given 일차 순서가 뒤섞인 7일치 JSON, When 읽는다, Then 행의 순서가 아니라 일차로 보상을 찾는다.
+- Given 6일치만 있는 JSON, When 읽는다, Then 항목 수가 틀렸다는 `FormatException`이 발생한다.
+- Given 같은 일차가 두 번 있거나 1~7 밖의 일차가 있는 JSON, When 읽는다, Then 일차가 틀렸다는 `FormatException`이 발생한다.
+- Given 종류가 `Gold`·`Gem`이 아닌 행이 있는 JSON, When 읽는다, Then 종류가 틀렸다는 `FormatException`이 발생한다.
+- Given 수량이 0이나 음수인 행이 있는 JSON, When 읽는다, Then 수량이 틀렸다는 `FormatException`이 발생한다.
+- Given 비었거나 JSON이 아닌 글자, When 읽는다, Then `FormatException`이 발생한다.
+- Given 읽은 보상표, When 0일차나 8일차를 묻는다, Then `ArgumentOutOfRangeException`이 발생한다.
+
+### 완료 조건 (Play로 확인)
+
+- Given 서버가 켜져 있고 서버 CSV의 1일차를 `Gold 300`으로 바꿨다, When `GameScene`에서 출석 창을 연다, Then 1일차 칸에 300이 보인다(에셋의 1일차는 100이다). 확인 뒤 CSV를 되돌린다.
+- Given 서버가 보상표를 주지 못한다(예: 서버 CSV가 없어 500), When 출석 창을 연다, Then 에셋의 보상(1일차 100)으로 창이 열리고 Console에는 경고 한 줄만 남으며 오류는 없다.
+- Given 서버의 보상표를 받은 상태, When 1일차를 수령한다, Then 서버 보상만큼 재화가 늘고 칸이 체크된다.
