@@ -1,3 +1,4 @@
 {
-  "name": "CapybaraClicker.Domain"
+  "name": "CapybaraClicker.Domain",
+  "references": ["UniTask"]
 }

@@ -1,4 +1,5 @@
 using System;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 // 로그인 계정의 출석 상태를 불러오고 수령과 날짜 갱신을 알린다.
@@ -8,6 +9,8 @@ public sealed class AttendanceManager : SingletonBehaviour<AttendanceManager>
 
     private Attendance _attendance;
     private IAttendanceRepository _repository;
+    private IAttendanceRewardTableRepository _rewardTableRepository;
+    private AttendanceRewardList _serverRewards;
     private IDateProvider _dateProvider;
     private bool _canClaimOnLastRefresh;
 
@@ -37,11 +40,41 @@ public sealed class AttendanceManager : SingletonBehaviour<AttendanceManager>
 
         _attendance = _repository?.Load() ?? new Attendance();
         _canClaimOnLastRefresh = CanClaim;
+
+        // 에셋 검사를 마친 뒤 서버 보상표 저장소를 만들고 시작할 때 한 번 요청한다.
+        _rewardTableRepository = new ServerAttendanceRewardTableRepository();
+        LoadRewardTableAsync().Forget();
+    }
+
+    // 서버 보상표를 한 번 요청한다. 받으면 보상을 바꾸고 OnAttendanceChanged를 한 번 낸다.
+    private async UniTaskVoid LoadRewardTableAsync()
+    {
+        // 서버의 답을 기다린다. 받지 못했으면 저장소가 경고를 남겼으므로 에셋 보상을 그대로 쓴다.
+        AttendanceRewardList rewards = await _rewardTableRepository.LoadAsync();
+        if (rewards == null)
+        {
+            return;
+        }
+
+        // 답이 오기 전에 씬 전환 등으로 파괴됐으면 아무것도 하지 않는다.
+        if (this == null)
+        {
+            return;
+        }
+
+        // 서버 보상표로 바꾸고 화면과 HUD에 알린다.
+        _serverRewards = rewards;
+        OnAttendanceChanged?.Invoke();
     }
 
     public Currency GetReward(int day)
     {
-        // 화면이나 유스케이스에 해당 일차의 보상 값을 돌려준다.
+        // 서버 보상표를 받았으면 그 값을, 아니면 에셋의 값을 돌려준다.
+        if (_serverRewards != null)
+        {
+            return _serverRewards.GetReward(day);
+        }
+
         return _rewardTable.GetReward(day);
     }
 

@@ -62,11 +62,6 @@ public sealed class UI_AttendancePopup : MonoBehaviour
         _attendance.OnAttendanceChanged += Refresh;
         _claimButton.onClick.AddListener(_claimUseCase.Execute);
         _closeButton.onClick.AddListener(Close);
-        for (int i = 0; i < _slots.Length; i++)
-        {
-            _slots[i].DrawReward(i + 1, _attendance.GetReward(i + 1), _goldIcon, _gemIcon);
-        }
-
         Refresh();
     }
 
@@ -102,18 +97,21 @@ public sealed class UI_AttendancePopup : MonoBehaviour
 
     private void Refresh()
     {
-        // 열린 창을 현재 날짜의 칸, 메시지, 버튼 상태로 맞춘다.
+        // 열린 창을 현재 보상, 날짜의 칸, 메시지, 버튼 상태로 맞춘다.
         if (!isActiveAndEnabled)
         {
             return;
         }
 
+        // 칸마다 현재 보상(서버 표 또는 에셋)과 수령 상태를 함께 그린다.
         (int checkedCount, int? claimDay) = _attendance.GetDisplayState();
         for (int i = 0; i < _slots.Length; i++)
         {
+            _slots[i].DrawReward(i + 1, _attendance.GetReward(i + 1), _goldIcon, _gemIcon);
             _slots[i].DrawState(i < checkedCount, i + 1 == claimDay);
         }
 
+        // 받을 수 있는지로 수령 버튼을 켜고 끄며 문구를 맞춘다.
         _claimButton.interactable = _claimUseCase.CanExecute();
         _messageText.text = _claimButton.interactable
             ? "오늘 출석 보상을 받으세요."

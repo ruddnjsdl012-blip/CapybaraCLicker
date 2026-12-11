@@ -1,4 +1,4 @@
 {
   "name": "CapybaraClicker.Attendance.Persistence",
-  "references": ["CapybaraClicker.Domain"]
+  "references": ["CapybaraClicker.Domain", "CapybaraClicker.Server", "UniTask"]
 }

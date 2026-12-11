@@ -1,0 +1,4 @@
+{
+  "name": "CapybaraClicker.Server",
+  "references": ["UniTask"]
+}
