@@ -37,7 +37,7 @@ public sealed class Fever : IReadOnlyFever
     public bool IsActive => RemainingSeconds > 0f;
     public float RemainingSeconds { get; private set; }
     public float DamageMultiplier => IsActive ? _spec.DamageMultiplier : 1f;
-    public float GaugeRatio => (float)ChargedCount / _spec.RequiredClicks;
+    public float GaugeRatio => IsActive ? RemainingSeconds / _spec.DurationSeconds : (float)ChargedCount / _spec.RequiredClicks;
     public string PercentText => IsActive ? "MAX!" : (ChargedCount * 100L / _spec.RequiredClicks) + "%";
 
     public bool TryCharge()
@@ -54,6 +54,30 @@ public sealed class Fever : IReadOnlyFever
         if (ChargedCount == _spec.RequiredClicks)
         {
             RemainingSeconds = _spec.DurationSeconds;
+        }
+
+        return true;
+    }
+
+    public bool Tick(float seconds)
+    {
+        // 활성 상태에서 양의 유한한 경과 시간만 반영한다.
+        if (!IsActive || !(seconds > 0f) || float.IsInfinity(seconds))
+        {
+            return false;
+        }
+
+        // 경과 시간을 차감하고, 종료 프레임에서 충전량을 비운다.
+        float remainingSeconds = Math.Max(0f, RemainingSeconds - seconds);
+        if (remainingSeconds == RemainingSeconds)
+        {
+            return false;
+        }
+
+        RemainingSeconds = remainingSeconds;
+        if (!IsActive)
+        {
+            ChargedCount = 0;
         }
 
         return true;

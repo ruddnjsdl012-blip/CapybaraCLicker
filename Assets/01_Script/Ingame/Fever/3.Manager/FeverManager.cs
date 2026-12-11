@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-// 피버 상태를 초기화하고 충전이 바뀌면 화면에 알린다.
+// 피버 상태를 초기화하고 충전이나 남은 시간이 바뀌면 화면에 알린다.
 public sealed class FeverManager : SingletonBehaviour<FeverManager>
 {
     [SerializeField] private FeverSpecSO _specTable;
@@ -20,6 +20,15 @@ public sealed class FeverManager : SingletonBehaviour<FeverManager>
         }
 
         _fever = new Fever(_specTable.Spec);
+    }
+
+    private void Update()
+    {
+        // 프레임이 흐른 만큼 피버 상태를 갱신하고 변경을 알린다.
+        if (_fever.Tick(Time.deltaTime))
+        {
+            OnFeverChanged?.Invoke();
+        }
     }
 
     public bool TryCharge()
