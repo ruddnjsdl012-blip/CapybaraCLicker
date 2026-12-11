@@ -74,20 +74,20 @@ public sealed class Fever : IReadOnlyFever
 
 ### 정상
 
-- [ ] [정상] `Fever` — 처음 상태의 충전 수는 0, 비율은 0, 표시 문구는 `0%`다.
-- [ ] [정상] `Fever.TryCharge` — 첫 충전에 성공하면 충전 수는 1, 비율은 1/30, 문구는 `3%`다.
-- [ ] [정상] `Fever.TryCharge` — 두 번째 충전에 성공하면 충전 수는 2, 비율은 2/30, 문구는 `6%`다.
+- [x] [정상] `Fever` — 처음 상태의 충전 수는 0, 비율은 0, 표시 문구는 `0%`다.
+- [x] [정상] `Fever.TryCharge` — 첫 충전에 성공하면 충전 수는 1, 비율은 1/30, 문구는 `3%`다.
+- [x] [정상] `Fever.TryCharge` — 두 번째 충전에 성공하면 충전 수는 2, 비율은 2/30, 문구는 `6%`다.
 
 ### 경계
 
-- [ ] [경계] `Fever.TryCharge` — 29회 충전 뒤에는 한 번만 성공하며 이후 충전 수 30, 비율 1, 문구 `100%`를 유지한다.
+- [x] [경계] `Fever.TryCharge` — 29회 충전 뒤에는 한 번만 성공하며 이후 충전 수 30, 비율 1, 문구 `100%`를 유지한다.
 
 ### 예외
 
-- [ ] [예외] `Fever` — 필요한 클릭 수가 0 또는 -1인 기획 값으로 만들면 `ArgumentOutOfRangeException`이 발생한다.
-- [ ] [예외] `Fever` — 지속 시간이 0, -1, NaN, 양·음의 무한대 중 하나인 기획 값으로 만들면 `ArgumentOutOfRangeException`이 발생한다.
-- [ ] [예외] `Fever` — 배수가 1, 0, NaN, 양·음의 무한대 중 하나인 기획 값으로 만들면 `ArgumentOutOfRangeException`이 발생한다.
-- [ ] [예외] `Fever` — 기획 값에 `null`을 넘기면 `ArgumentNullException`이 발생한다.
+- [x] [예외] `Fever` — 필요한 클릭 수가 0 또는 -1인 기획 값으로 만들면 `ArgumentOutOfRangeException`이 발생한다.
+- [x] [예외] `Fever` — 지속 시간이 0, -1, NaN, 양·음의 무한대 중 하나인 기획 값으로 만들면 `ArgumentOutOfRangeException`이 발생한다.
+- [x] [예외] `Fever` — 배수가 1, 0, NaN, 양·음의 무한대 중 하나인 기획 값으로 만들면 `ArgumentOutOfRangeException`이 발생한다.
+- [x] [예외] `Fever` — 기획 값에 `null`을 넘기면 `ArgumentNullException`이 발생한다.
 
 ## Play로 확인 (시나리오 아님)
 
@@ -109,11 +109,15 @@ public sealed class Fever : IReadOnlyFever
 
 완료 조건 밖에서 더한 입력 경계는 예외 4다. 기획 값 자체가 없을 때의 생성자 예외를 확인한다.
 
-## 자율 루프 STOP
+## 검증 결과
 
-- 단계: 화면 연결
-- Red: 기존 EditMode 74개 통과, 신규 17개가 미구현으로 실패했다.
-- Green: 구현 뒤 전체 EditMode 91개 통과, 테스트 파일 지문은 Red 때와 같다.
-- 연결: FeverSpec 에셋에 30회·10초·2배를 저장하고, FeverManager와 UI_FeverGauge 참조를 Unity Editor에서 연결했다.
-- 중단 이유: GameScene을 Unity Editor에서 저장할 때 기존 HUD 업그레이드 UI의 RectTransform override 81개가 0으로 기록된다. Editor API로 원래 값의 override를 재설정해도 저장 시 같은 변경이 반복된다.
-- Play와 완료 조건 검증은 수행하지 않았다. 피버 이슈 2·3은 시작하지 않는다. 현재 미커밋 피버 코드·씬·에셋은 별도 작업 트리 C:/Users/ruddn/Desktop/CapybaraCLicker-harness-run에 있다.
+- Red에서 기존 EditMode 74개가 통과했고 신규 17개가 미구현으로 실패했다. Green과 화면 연결 이후 전체 91개가 통과했다.
+- 이전 화면 연결에서 Unity가 함께 바꾼 HUD 좌표 81개를 복원하고, 씬을 다시 열어 피버 참조와 기존 HUD 배치를 검증했다.
+- 완료 조건 검증에서 EditMode 조건 6개와 Play 조건 4개를 확인했다. Console 오류 없이 Play를 종료했다.
+
+| 조건 | 관찰 | 캡처 |
+| --- | --- | --- |
+| 1 | 실제 로그인 후 HUD 0%, 게이지 비율 0, 배너 꺼짐 | [issue-1-1.png](play/issue-1-1.png) |
+| 2 | 손 타격 두 번으로 3% → 6%, 비율 1/30 → 2/30 | [issue-1-2.png](play/issue-1-2.png) · [issue-1-2-first.png](play/issue-1-2-first.png) |
+| 3 | 실제 오리 자동 공격 한 번으로 골드 +1, 게이지 6%와 2/30 유지 | [issue-1-3.png](play/issue-1-3.png) |
+| 4 | 재화 바 아래 게이지, HUD에서 Panel → 피버 게이지 → 출석 팝업 순서와 열린 팝업 확인 | [issue-1-4.png](play/issue-1-4.png) |
