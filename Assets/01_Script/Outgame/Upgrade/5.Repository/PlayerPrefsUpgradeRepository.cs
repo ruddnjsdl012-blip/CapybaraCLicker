@@ -37,13 +37,13 @@ public class PlayerPrefsUpgradeRepository : IUpgradeRepository
         return level < 0 ? 0 : level;
     }
 
-    public void SaveLevel(UpgradeType type, int level)
+    public void Save(Upgrade upgrade)
     {
         // 업그레이드 종류의 키를 만든다.
-        string key = GetKey(type);
+        string key = GetKey(upgrade.Type);
 
         // 레벨을 정수로 저장한다.
-        PlayerPrefs.SetInt(key, level);
+        PlayerPrefs.SetInt(key, upgrade.Level);
 
         // 디스크에 바로 기록한다.
         PlayerPrefs.Save();

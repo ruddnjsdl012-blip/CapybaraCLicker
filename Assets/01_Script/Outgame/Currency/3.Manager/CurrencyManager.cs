@@ -15,11 +15,11 @@ public class CurrencyManager : SingletonBehaviour<CurrencyManager>
 
     protected override void OnAwake()
     {
-        // 로그인 계정의 저장소를 열고 잔액을 초기화한다.
+        // 로그인할 때 서버에서 받아 둔 저장소로 잔액을 초기화한다.
         AccountManager account = AccountManager.Instance;
         if (account != null && account.IsLoggedIn)
         {
-            _repository = new PlayerPrefsCurrencyRepository(account.Email);
+            _repository = PlayerDataManager.Instance.CurrencyRepository;
         }
 
         LoadBalances();
@@ -27,7 +27,7 @@ public class CurrencyManager : SingletonBehaviour<CurrencyManager>
         // 게임 씬을 직접 열었으면 로그인 씬으로 보낸다.
         if (_repository == null)
         {
-            Debug.LogWarning("로그인한 계정이 없어 LoginScene을 엽니다.");
+            Debug.LogWarning("로그인이 필요해 LoginScene을 엽니다.");
             SceneManager.LoadScene("LoginScene");
         }
     }

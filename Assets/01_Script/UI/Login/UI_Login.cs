@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
@@ -12,8 +13,8 @@ public class UI_Login : MonoBehaviour
     // Unity는 장면 불러오기를 0.9까지 진행한 뒤 활성화하므로 이 값으로 나눠 0~1로 맞춘다.
     private const float LoadProgressMax = 0.9f;
 
-    [SerializeField] private TMP_InputField _emailInput;
-    [SerializeField] private TMP_InputField _passwordInput;
+    [SerializeField] private TMP_InputField _emailInputField;
+    [SerializeField] private TMP_InputField _passwordInputField;
     [SerializeField] private TextMeshProUGUI _messageText;
     [SerializeField] private Button _loginButton;
 
@@ -41,8 +42,8 @@ public class UI_Login : MonoBehaviour
         _loginButton.onClick.AddListener(OnLoginButtonClicked);
 
         // 두 칸에 글자를 칠 때마다 검사하도록 연결한다.
-        _emailInput.onValueChanged.AddListener(OnInputChanged);
-        _passwordInput.onValueChanged.AddListener(OnInputChanged);
+        _emailInputField.onValueChanged.AddListener(OnInputChanged);
+        _passwordInputField.onValueChanged.AddListener(OnInputChanged);
 
         // 시작할 때 지금 글자로 안내 글과 버튼을 한 번 맞춘다.
         RefreshValidation();
@@ -57,15 +58,15 @@ public class UI_Login : MonoBehaviour
         }
 
         // 이메일 칸이 남아 있으면 글자 변경 연결을 끊는다.
-        if (_emailInput != null)
+        if (_emailInputField != null)
         {
-            _emailInput.onValueChanged.RemoveListener(OnInputChanged);
+            _emailInputField.onValueChanged.RemoveListener(OnInputChanged);
         }
 
         // 비밀번호 칸이 남아 있으면 글자 변경 연결을 끊는다.
-        if (_passwordInput != null)
+        if (_passwordInputField != null)
         {
-            _passwordInput.onValueChanged.RemoveListener(OnInputChanged);
+            _passwordInputField.onValueChanged.RemoveListener(OnInputChanged);
         }
     }
 
@@ -78,8 +79,8 @@ public class UI_Login : MonoBehaviour
     private void RefreshValidation()
     {
         // 두 칸의 지금 글자를 읽는다.
-        string email = _emailInput.text;
-        string password = _passwordInput.text;
+        string email = _emailInputField.text;
+        string password = _passwordInputField.text;
 
         // 글자를 친 칸만 명세에 물어 틀린 곳의 안내문을 고른다(이메일을 먼저 본다).
         if (!string.IsNullOrEmpty(email) && !_emailSpecification.IsSatisfiedBy(email))
@@ -99,34 +100,64 @@ public class UI_Login : MonoBehaviour
         _loginButton.interactable = !_isLoading && _logInOrRegisterUseCase.CanExecute(email, password);
     }
 
-    private void OnLoginButtonClicked()
+    private async void OnLoginButtonClicked()
     {
-        // 이미 GameScene을 불러오는 중이면 다시 하지 않는다.
+        // 이미 게임 씬을 불러오는 중이면 아무것도 하지 않는다.
         if (_isLoading)
         {
             return;
         }
 
-        // 두 칸이 명세를 지키지 않으면 하지 않는다.
-        if (!_logInOrRegisterUseCase.CanExecute(_emailInput.text, _passwordInput.text))
+        // 답을 기다리는 동안 버튼을 다시 누르거나 입력 칸이 버튼을 다시 켜지 않게 한다.
+        _isLoading = true;
+        _loginButton.interactable = false;
+
+        // 과제 · 입력 차단: 데이터 로드가 끝날 때까지 입력 칸도 막는다.
+        _emailInputField.interactable = false;
+        _passwordInputField.interactable = false;
+
+        // 두 칸의 글자를 유스케이스에 넘겨 가입 또는 로그인을 하고, 답을 기다린다.
+        AuthResult result = await _logInOrRegisterUseCase.Execute(_emailInputField.text, _passwordInputField.text);
+
+        // 기다리는 사이 Play를 멈추거나 씬이 바뀌어 화면이 사라졌으면 더 하지 않는다.
+        if (this == null)
         {
             return;
         }
 
-        // 두 칸의 글자를 유스케이스에 넘겨 가입 또는 로그인을 한다.
-        AuthResult result = _logInOrRegisterUseCase.Execute(_emailInput.text, _passwordInput.text);
-
-        // 실패하면 이유를 안내 글에 보여 주고 끝낸다.
+        // 실패하면 안내 글을 보여 주고 로그인 버튼을 다시 켠다.
         if (!result.IsSuccess)
         {
-            _messageText.text = ToFailMessage(result.FailReason);
+            _isLoading = false;
+            _loginButton.interactable = true;
+            _emailInputField.interactable = true;
+            _passwordInputField.interactable = true;
+            _messageText.text = "로그인에 실패했습니다.";
             return;
         }
 
-        // 성공하면 로그인한 이메일을 Console에 남긴다.
-        Debug.Log($"로그인 성공! {AccountManager.Instance.Email}");
+        // 성공하면 안내 글과 Console에 로그인한 이메일을 남긴다.
+        string message = $"로그인 성공! {AccountManager.Instance.Email}";
+        _messageText.text = message;
+        Debug.Log(message);
 
-        // 로딩 화면을 보이며 GameScene을 불러온다.
+        try
+        {
+            await PlayerDataManager.Instance.LoadAsync();
+        }
+        catch (InvalidOperationException exception)
+        {
+            // 과제 · 실패 처리: 재시도까지 실패하면 게임을 다시 시작하라고 안내한다.
+            Debug.LogWarning(exception.Message);
+            _isLoading = false;
+            _loginButton.interactable = true;
+            _emailInputField.interactable = true;
+            _passwordInputField.interactable = true;
+            _messageText.text = "진행 데이터를 불러오지 못했습니다.\n게임을 다시 시작해 주세요.";
+            return;
+        }
+
+        // 로딩 화면을 보이며 게임 씬을 불러온다.
         StartCoroutine(LoadGameSceneRoutine());
     }
 
@@ -159,21 +190,5 @@ public class UI_Login : MonoBehaviour
         // 슬라이더와 「72%」 같은 글자에 진행률을 그린다.
         _progressSlider.value = progress;
         _progressText.text = $"{Mathf.RoundToInt(progress * 100f)}%";
-    }
-
-    private static string ToFailMessage(AuthFailReason? reason)
-    {
-        // 실패 이유마다 화면에 보일 한국어 글을 고른다.
-        switch (reason)
-        {
-            case AuthFailReason.EmailAlreadyExists:
-                return "이미 가입된 이메일입니다.";
-            case AuthFailReason.AccountNotFound:
-                return "가입되지 않은 계정입니다.";
-            case AuthFailReason.WrongPassword:
-                return "비밀번호가 맞지 않습니다.";
-            default:
-                return "로그인에 실패했습니다.";
-        }
     }
 }

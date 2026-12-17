@@ -28,11 +28,11 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
 
     protected override void OnAwake()
     {
-        // 로그인 계정의 저장소를 연다. 로그인 직전에는 기본 레벨로 초기화한다.
+        // 로그인할 때 서버에서 받아 둔 저장소를 쓴다. 로그인 직전에는 기본 레벨로 초기화한다.
         AccountManager account = AccountManager.Instance;
         if (account != null && account.IsLoggedIn)
         {
-            _repository = new PlayerPrefsUpgradeRepository(account.Email);
+            _repository = PlayerDataManager.Instance.UpgradeRepository;
         }
 
         // 표의 줄마다 저장된 레벨의 업그레이드를 만든다.
@@ -55,7 +55,7 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
         }
 
         // 오른 종류의 레벨만 저장한다.
-        _repository.SaveLevel(upgrade.Type, upgrade.Level);
+        _repository.Save(upgrade);
 
         // 오른 뒤의 업그레이드를 구독자에게 알린다.
         OnUpgradeChanged?.Invoke(upgrade);
