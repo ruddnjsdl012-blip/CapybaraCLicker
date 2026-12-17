@@ -6,7 +6,11 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "AttendanceRewardTable", menuName = "CapybaraClicker/Attendance Reward Table")]
 public sealed class AttendanceRewardTableSO : ScriptableObject
 {
-    [SerializeField] private AttendanceReward[] _rewards;
+    [SerializeField] private AttendanceRewardSpec[] _rewards;
+
+    // Attendance에 넘길 보상 목록. 칸마다 재화 종류와 수량을 담는다.
+    public IReadOnlyList<IAttendanceRewardData> Rewards =>
+        Array.ConvertAll(_rewards ?? Array.Empty<AttendanceRewardSpec>(), reward => (IAttendanceRewardData)reward);
 
     public void Validate()
     {
@@ -29,7 +33,7 @@ public sealed class AttendanceRewardTableSO : ScriptableObject
         }
 
         // 항목 수와 개별 보상에서 찾은 오류를 한 번에 돌려준다.
-        AttendanceReward[] rewards = table._rewards ?? Array.Empty<AttendanceReward>();
+        AttendanceRewardSpec[] rewards = table._rewards ?? Array.Empty<AttendanceRewardSpec>();
         if (rewards.Length != Attendance.CycleLength)
         {
             errors.Add($"출석 보상 표의 항목 수는 {Attendance.CycleLength}개여야 합니다(현재 {rewards.Length}개).");
@@ -51,11 +55,11 @@ public sealed class AttendanceRewardTableSO : ScriptableObject
             throw new ArgumentOutOfRangeException(nameof(day), day, $"일차는 1~{Attendance.CycleLength}이어야 합니다.");
         }
 
-        AttendanceReward reward = _rewards[day - 1];
+        AttendanceRewardSpec reward = _rewards[day - 1];
         return new Currency(reward.Type, reward.Amount);
     }
 
-    private static void AddRewardErrors(List<string> errors, int day, AttendanceReward reward)
+    private static void AddRewardErrors(List<string> errors, int day, AttendanceRewardSpec reward)
     {
         // 수량은 양수이며 유한한 값이어야 한다.
         if (!(reward.Amount > 0) || double.IsInfinity(reward.Amount))

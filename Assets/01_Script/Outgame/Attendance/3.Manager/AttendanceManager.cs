@@ -2,15 +2,15 @@ using System;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 
-// 로그인 계정의 출석 상태를 불러오고 수령과 날짜 갱신을 알린다.
+// 로그인 계정의 출석 상태를 불러와 서버의 보상표로 출석을 만들고, 수령과 날짜 갱신을 알린다.
 public sealed class AttendanceManager : SingletonBehaviour<AttendanceManager>
 {
+    private const string RewardTablePath = "/tables/attendance_reward";
+
     [SerializeField] private AttendanceRewardTableSO _rewardTable;
 
     private Attendance _attendance;
     private IAttendanceRepository _repository;
-    private IAttendanceRewardTableRepository _rewardTableRepository;
-    private AttendanceRewardList _serverRewards;
     private IDateProvider _dateProvider;
     private bool _canClaimOnLastRefresh;
 
@@ -39,22 +39,19 @@ public sealed class AttendanceManager : SingletonBehaviour<AttendanceManager>
         }
 
         _attendance = _repository?.Load() ?? new Attendance();
+
+        // 서버의 답이 오기 전에도 화면을 그릴 수 있게 SO의 보상을 먼저 넣는다.
+        _attendance.SetRewards(_rewardTable.Rewards);
         _canClaimOnLastRefresh = CanClaim;
 
-        // 에셋 검사를 마친 뒤 서버 보상표 저장소를 만들고 시작할 때 한 번 요청한다.
-        _rewardTableRepository = new ServerAttendanceRewardTableRepository();
-        LoadRewardTableAsync().Forget();
+        // 출석을 만들면서 서버에 보상표를 요청한다.
+        LoadServerRewardsAsync().Forget();
     }
 
-    // 서버 보상표를 한 번 요청한다. 받으면 보상을 바꾸고 OnAttendanceChanged를 한 번 낸다.
-    private async UniTaskVoid LoadRewardTableAsync()
+    // 서버의 보상표를 DTO로 읽어 출석의 보상을 바꾼다. 받지 못하면 경고를 남기고 SO의 보상을 그대로 쓴다.
+    private async UniTaskVoid LoadServerRewardsAsync()
     {
-        // 서버의 답을 기다린다. 받지 못했으면 저장소가 경고를 남겼으므로 에셋 보상을 그대로 쓴다.
-        AttendanceRewardList rewards = await _rewardTableRepository.LoadAsync();
-        if (rewards == null)
-        {
-            return;
-        }
+        ServerResponse response = await ServerApi.GetAsync(RewardTablePath);
 
         // 답이 오기 전에 씬 전환 등으로 파괴됐으면 아무것도 하지 않는다.
         if (this == null)
@@ -62,20 +59,55 @@ public sealed class AttendanceManager : SingletonBehaviour<AttendanceManager>
             return;
         }
 
-        // 서버 보상표로 바꾸고 화면과 HUD에 알린다.
-        _serverRewards = rewards;
+        // 요청에 실패했으면 SO의 보상을 쓴다.
+        if (!response.IsSuccess)
+        {
+            Debug.LogWarning($"출석 보상표를 서버에서 받지 못해 SO의 보상을 씁니다(상태 {response.StatusCode}).");
+            return;
+        }
+
+        // JSON을 읽지 못했으면 SO의 보상을 쓴다.
+        AttendanceRewardTableDTO table = null;
+        try
+        {
+            table = JsonUtility.FromJson<AttendanceRewardTableDTO>(response.Body);
+        }
+        catch (ArgumentException)
+        {
+        }
+
+        if (table == null)
+        {
+            Debug.LogWarning("출석 보상표 JSON을 읽지 못해 SO의 보상을 씁니다.");
+            return;
+        }
+
+        // rewards가 비었으면 SO의 보상을 쓴다.
+        if (table.rewards == null || table.rewards.Count == 0)
+        {
+            Debug.LogWarning("서버의 출석 보상표가 비어 있어 SO의 보상을 씁니다.");
+            return;
+        }
+
+        // DTO 목록으로 보상을 바꾼다. 모르는 재화 이름이 있으면 Attendance가 예외로 알린다.
+        try
+        {
+            _attendance.SetRewards(table.rewards);
+        }
+        catch (ArgumentException exception)
+        {
+            Debug.LogWarning($"서버의 출석 보상표가 올바르지 않아 SO의 보상을 씁니다: {exception.Message}");
+            return;
+        }
+
+        // 서버 보상표로 바꿨으니 화면과 HUD에 알린다.
         OnAttendanceChanged?.Invoke();
     }
 
     public Currency GetReward(int day)
     {
-        // 서버 보상표를 받았으면 그 값을, 아니면 에셋의 값을 돌려준다.
-        if (_serverRewards != null)
-        {
-            return _serverRewards.GetReward(day);
-        }
-
-        return _rewardTable.GetReward(day);
+        // 출석이 들고 있는 보상(서버 표 또는 SO)을 돌려준다.
+        return _attendance.GetReward(day);
     }
 
     public (int CheckedCount, int? ClaimDay) GetDisplayState()

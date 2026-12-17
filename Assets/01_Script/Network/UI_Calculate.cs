@@ -1,7 +1,7 @@
+using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Networking;
 using UnityEngine.UI;
 
 // 입력한 두 수와 누른 버튼의 연산을 서버에 보내고, 돌려받은 계산 결과를 화면에 보여 주는 계산기
@@ -15,8 +15,6 @@ public class UI_Calculate : MonoBehaviour
         Mul,
         Div
     }
-
-    [SerializeField] private string _url = "http://127.0.0.1:8000";
 
     [SerializeField] private TMP_InputField _number1Input;
     [SerializeField] private TMP_InputField _number2Input;
@@ -41,7 +39,7 @@ public class UI_Calculate : MonoBehaviour
         int number1 = int.Parse(_number1Input.text);
         int number2 = int.Parse(_number2Input.text);
 
-        // 계산 결과가 올 때까지 기다렸다가 돌려받는다
+        // 계산 결과(JSON 글자)를 서버에서 받아 온다
         string result = await GetCalculateAsync(number1, number2, type);
 
         // 받지 못했으면 실패했다고 보여 주고 끝낸다
@@ -51,30 +49,26 @@ public class UI_Calculate : MonoBehaviour
             return;
         }
 
-        _resultText.text = result;
+        // JSON 글자를 CalculateResult 객체로 바꾼다
+        CalculateResult calculateResult = JsonUtility.FromJson<CalculateResult>(result);
+
+        // 객체의 필드로 값을 꺼내 화면에 넣는다
+        _resultText.text = calculateResult.result.ToString();
     }
 
     // 서버에 두 수를 보내고, 받은 계산 결과(JSON 글자)를 돌려준다. 실패하면 null을 돌려준다
     private async UniTask<string> GetCalculateAsync(int number1, int number2, OperationType type)
     {
-        // Add → add처럼 연산 이름을 경로로, 두 수를 쿼리 매개변수로 붙인다
-        string url = $"{_url}/{type.ToString().ToLower()}?number1={number1}&number2={number2}";
-
-        using UnityWebRequest request = UnityWebRequest.Get(url);
-
-        try
+        // 두 수를 쿼리 매개변수로 담는다
+        Dictionary<string, string> parameters = new Dictionary<string, string>
         {
-            // 요청을 보내고 응답이 올 때까지 기다린다
-            await request.SendWebRequest();
-        }
-        catch (UnityWebRequestException)
-        {
-            // 실패 상태 코드(400 등)를 받거나 서버에 닿지 못하면 예외가 난다
-            // 상태 코드와 서버가 보낸 본문을 남기고 null을 돌려준다
-            Debug.LogError($"계산하지 못했습니다: {request.responseCode}, {request.downloadHandler.text}");
-            return null;
-        }
+            { "number1", number1.ToString() },
+            { "number2", number2.ToString() }
+        };
 
-        return request.downloadHandler.text;
+        // Add → /calculate/add처럼 연산 이름을 경로로 붙여 보낸다
+        string path = $"/calculate/{type.ToString().ToLowerInvariant()}";
+        ServerResponse response = await ServerApi.GetAsync(path, parameters);
+        return response.IsSuccess ? response.Body : null;
     }
 }

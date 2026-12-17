@@ -18,7 +18,7 @@ public class CalcRequestPractice : MonoBehaviour
     private IEnumerator GetResult()
     {
         // 경로 뒤에 ?이름=값&이름=값으로 두 수를 붙인다
-        string url = $"{_baseUrl}/{_operation}?number1={_number1}&number2={_number2}";
+        string url = $"{_baseUrl}/calculate/{_operation}?number1={_number1}&number2={_number2}";
 
         // 주소로 GET 요청을 만들고, 응답이 올 때까지 기다린다
         using UnityWebRequest request = UnityWebRequest.Get(url);
