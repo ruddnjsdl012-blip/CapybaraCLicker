@@ -3,7 +3,7 @@ public interface IReadOnlyUpgrade
 {
     UpgradeType Type { get; }
 
-    UpgradeSpec Spec { get; }
+    IUpgradeSpecData Spec { get; }
 
     int Level { get; }
 

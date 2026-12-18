@@ -1,0 +1,4 @@
+{
+  "name": "CapybaraClicker.Upgrade.Persistence",
+  "references": ["CapybaraClicker.Domain"]
+}

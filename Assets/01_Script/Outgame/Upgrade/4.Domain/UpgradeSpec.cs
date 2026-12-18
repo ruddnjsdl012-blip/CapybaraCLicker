@@ -3,7 +3,7 @@ using UnityEngine;
 
 // 업그레이드 한 줄의 기획 값. Inspector에서 넣고 코드에서는 읽기만 한다.
 [Serializable]
-public class UpgradeSpec
+public class UpgradeSpec : IUpgradeSpecData
 {
     [SerializeField] private UpgradeType _type;
     [SerializeField] private string _displayName;

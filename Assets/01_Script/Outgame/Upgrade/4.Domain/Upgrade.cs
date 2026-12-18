@@ -1,13 +1,13 @@
 using System;
 
-// UpgradeSpec 하나와 지금 레벨을 들고 있는 업그레이드 엔티티. 종류(Type)로 서로를 구별한다.
+// 기획 값(IUpgradeSpecData) 하나와 지금 레벨을 들고 있는 업그레이드 엔티티. 종류(Type)로 서로를 구별한다.
 public class Upgrade : IReadOnlyUpgrade
 {
-    private readonly UpgradeSpec _spec;
+    private readonly IUpgradeSpecData _spec;
 
     public UpgradeType Type => _spec.Type;
 
-    public UpgradeSpec Spec => _spec;
+    public IUpgradeSpecData Spec => _spec;
 
     public int Level { get; private set; }
 
@@ -19,7 +19,7 @@ public class Upgrade : IReadOnlyUpgrade
     // 지금 레벨의 효과: 레벨당 효과 × 레벨.
     public double Effect => _spec.EffectPerLevel * Level;
 
-    public Upgrade(UpgradeSpec spec, int level = 0)
+    public Upgrade(IUpgradeSpecData spec, int level = 0)
     {
         // 기획 값이 비어 있으면 만들 수 없다.
         if (spec == null)
@@ -47,7 +47,7 @@ public class Upgrade : IReadOnlyUpgrade
         return true;
     }
 
-    private static void Validate(UpgradeSpec spec, int level)
+    private static void Validate(IUpgradeSpecData spec, int level)
     {
         // 정의되지 않은 업그레이드 종류는 쓸 수 없다.
         if (!Enum.IsDefined(typeof(UpgradeType), spec.Type))
