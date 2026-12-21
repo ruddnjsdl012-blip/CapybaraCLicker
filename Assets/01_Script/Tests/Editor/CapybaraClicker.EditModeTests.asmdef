@@ -3,7 +3,8 @@
   "references": [
     "CapybaraClicker.Domain",
     "CapybaraClicker.Attendance.Persistence",
-    "CapybaraClicker.Upgrade.Persistence"
+    "CapybaraClicker.Upgrade.Persistence",
+    "CapybaraClicker.Roulette.Persistence"
   ],
   "includePlatforms": [
     "Editor"

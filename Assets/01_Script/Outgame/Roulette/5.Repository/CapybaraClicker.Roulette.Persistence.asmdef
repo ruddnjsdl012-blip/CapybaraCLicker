@@ -1,0 +1,4 @@
+{
+  "name": "CapybaraClicker.Roulette.Persistence",
+  "references": ["CapybaraClicker.Domain"]
+}
