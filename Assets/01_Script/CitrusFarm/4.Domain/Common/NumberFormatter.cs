@@ -19,8 +19,8 @@ namespace CitrusFarm.Domain
             return new string(buffer, 0, length);
         }
 
-        // 배열에 바로 적고 쓴 글자 수를 돌려준다. 문자열을 새로 만들지 않아 가비지가 생기지 않는다.
-        public static int Write(double value, char[] buffer, bool showFraction = false)
+        // 배열의 start 자리부터 바로 적고 끝 자리를 돌려준다. 문자열을 새로 만들지 않아 가비지가 생기지 않는다.
+        public static int Write(double value, char[] buffer, bool showFraction = false, int start = 0)
         {
             // 음수와 NaN은 0으로 적고, 무한대는 기호로 적는다.
             if (double.IsNaN(value) || value < 0)
@@ -30,8 +30,8 @@ namespace CitrusFarm.Domain
 
             if (double.IsInfinity(value))
             {
-                buffer[0] = '∞';
-                return 1;
+                buffer[start] = '∞';
+                return start + 1;
             }
 
             // 1만 이상이면 1만으로 나누며 단위를 한 칸씩 올린다.
@@ -51,7 +51,7 @@ namespace CitrusFarm.Domain
             // 가진 것보다 많아 보이지 않게 버림한다. 0.1 단위 오차는 아주 작은 값을 더해 막는다.
             int scale = decimals == 2 ? 100 : decimals == 1 ? 10 : 1;
             int scaled = (int)Math.Floor(value * scale + 1e-6);
-            int length = WriteInteger(scaled / scale, buffer);
+            int length = WriteInteger(scaled / scale, buffer, start);
 
             // 소수가 남아 있을 때만 점과 숫자를 적는다.
             int fraction = scaled % scale;
@@ -89,10 +89,10 @@ namespace CitrusFarm.Domain
             return value < 100 ? 1 : 0;
         }
 
-        private static int WriteInteger(int value, char[] buffer)
+        private static int WriteInteger(int value, char[] buffer, int start)
         {
             // 천 자리가 있으면 쉼표를 넣는다.
-            int length = 0;
+            int length = start;
             if (value >= 1000)
             {
                 buffer[length++] = (char)('0' + value / 1000);

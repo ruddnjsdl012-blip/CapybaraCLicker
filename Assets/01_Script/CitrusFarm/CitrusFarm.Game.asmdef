@@ -1,0 +1,13 @@
+{
+  "name": "CitrusFarm.Game",
+  "rootNamespace": "CitrusFarm",
+  "references": [
+    "CitrusFarm.Domain",
+    "CitrusFarm.Infrastructure",
+    "UniTask",
+    "Unity.InputSystem",
+    "Unity.TextMeshPro",
+    "UnityEngine.UI"
+  ],
+  "autoReferenced": false
+}
