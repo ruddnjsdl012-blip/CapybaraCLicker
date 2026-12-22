@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d554f22be3c9e40a31b09ef1977df0, type: 3}
+  m_Name: SoundTable
+  m_EditorClassIdentifier: CitrusFarm.Game::CitrusFarm.SoundTableSO
+  _sounds:
+  - {fileID: 8300000, guid: 54dee36cd6cc54f459e67d71dcad9ff3, type: 3}
+  - {fileID: 8300000, guid: 54486821991801343802e902182fb891, type: 3}
+  - {fileID: 8300000, guid: f44f44ecf0ba5ca4ebee2345e3c4e033, type: 3}
+  - {fileID: 8300000, guid: 2a406573f20d1cf40a7d15dc62b44d23, type: 3}
+  - {fileID: 8300000, guid: 930d22c25a9767a48bd2b629f1f44e9e, type: 3}
+  - {fileID: 8300000, guid: b8a1d6b536581494d935e3e9cfd7aae5, type: 3}
+  - {fileID: 8300000, guid: a2ef6209992eb1243a7882ba4a025ed1, type: 3}
+  - {fileID: 8300000, guid: 53c6e8b2139d1124e8d915681754c81e, type: 3}
+  - {fileID: 8300000, guid: 213ffbf510f10374585f268381b85a57, type: 3}
+  - {fileID: 8300000, guid: 57af57acee7770f49bf7ae174d74da00, type: 3}
+  - {fileID: 8300000, guid: b6c962fce57550940b2ea51d76287339, type: 3}
+  - {fileID: 8300000, guid: 62f762bac8d43114c8bf411a4d6a35a5, type: 3}
+  - {fileID: 8300000, guid: 5057f64e373d4754590506a7db7d0e77, type: 3}
+  - {fileID: 8300000, guid: 677a0a675e146274984d36f76e175c9a, type: 3}
+  - {fileID: 8300000, guid: 6bc50bde23cdf0e49857db8fe19394cd, type: 3}
+  - {fileID: 8300000, guid: 3512a83b3ff2c8e438b00866416551c1, type: 3}
+  _musics:
+  - {fileID: 8300000, guid: 9cf9c99b333f6aa498505e52df2ced96, type: 3}
+  - {fileID: 8300000, guid: 9562e69365c4f8748b5353a5661ce202, type: 3}
+  - {fileID: 8300000, guid: c81ebf95f89f5f14f9bcad7413dc6462, type: 3}

@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 946e09ed76361c440926566937c5f1a3, type: 3}
+  m_Name: FarmArt
+  m_EditorClassIdentifier: CitrusFarm.Game::CitrusFarm.FarmArtSO
+  _buildings:
+  - _id: duck
+    _sprite: {fileID: 21300000, guid: f3b1f01ed77981c48b1490ae5892b0ed, type: 3}
+  - _id: tree
+    _sprite: {fileID: 21300000, guid: 01036b47ea4df1f428b7c676a7eb9fd0, type: 3}
+  - _id: greenhouse
+    _sprite: {fileID: 21300000, guid: 590b7ec085bf636499385523d43409ae, type: 3}
+  - _id: juicer
+    _sprite: {fileID: 21300000, guid: f5282e317ea12454cb34b7e2e6684386, type: 3}
+  - _id: spa
+    _sprite: {fileID: 21300000, guid: 4552822b708e7d1468632c3816cd9403, type: 3}
+  - _id: train
+    _sprite: {fileID: 21300000, guid: 575228de7a03b654aab66b8ab98b49d6, type: 3}
+  - _id: airship
+    _sprite: {fileID: 21300000, guid: e829759f994e67c45b72a374f9d414b2, type: 3}
+  - _id: worldtree
+    _sprite: {fileID: 21300000, guid: f9be53ac7acf83e4180ec40f077fdc8c, type: 3}
+  _tangerine: {fileID: 21300000, guid: 6a60027fd51512c4084891bc78a1bc96, type: 3}
+  _seed: {fileID: 21300000, guid: 2749b5a38a867e548ac0abdb49772971, type: 3}
+  _harvest: {fileID: 21300000, guid: ed55a66f27f71274283a1c1b3f12219d, type: 3}
+  _hand: {fileID: 21300000, guid: 741c71f79d35f304fa34d9e067b832d0, type: 3}
+  _yuzu: {fileID: 21300000, guid: eb0ff8acf6bf9f34bbaf58c09c2a1fce, type: 3}
+  _kingdom: {fileID: 21300000, guid: 1fef78161a315b64f9669204c75cefa4, type: 3}
