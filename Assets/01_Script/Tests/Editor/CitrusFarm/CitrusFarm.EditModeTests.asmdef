@@ -1,0 +1,8 @@
+{
+  "name": "CitrusFarm.EditModeTests",
+  "rootNamespace": "CitrusFarm.Tests",
+  "references": ["CitrusFarm.Domain", "CitrusFarm.Infrastructure", "UniTask"],
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"],
+  "autoReferenced": false
+}

@@ -1,0 +1,7 @@
+{
+  "name": "CitrusFarm.Domain",
+  "rootNamespace": "CitrusFarm.Domain",
+  "references": ["UniTask"],
+  "autoReferenced": false,
+  "noEngineReferences": true
+}

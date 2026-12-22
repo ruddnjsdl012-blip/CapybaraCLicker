@@ -1,0 +1,5 @@
+<linker>
+  <!-- JSON 변환은 리플렉션으로 필드를 찾으므로 Web 빌드의 코드 정리에서 빼 둔다. -->
+  <assembly fullname="CitrusFarm.Infrastructure" preserve="all" />
+  <assembly fullname="CitrusFarm.Domain" preserve="all" />
+</linker>
