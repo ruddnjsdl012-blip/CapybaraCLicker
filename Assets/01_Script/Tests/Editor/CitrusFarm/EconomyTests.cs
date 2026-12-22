@@ -43,6 +43,17 @@ namespace CitrusFarm.Tests
             Assert.That(NumberFormatter.Format(double.PositiveInfinity), Is.EqualTo("∞"));
         }
 
+        [Test]
+        public void Write_AppendsAfterStartAndReturnsEnd()
+        {
+            // 앞에 적어 둔 글자를 지우지 않고 뒤에 이어 적는다.
+            char[] buffer = new char[NumberFormatter.BufferSize * 2];
+            int middle = NumberFormatter.Write(12345, buffer);
+            buffer[middle++] = '/';
+            int end = NumberFormatter.Write(double.PositiveInfinity, buffer, start: middle);
+            Assert.That(new string(buffer, 0, end), Is.EqualTo("1.23만/∞"));
+        }
+
         [TestCase(0, "0초")]
         [TestCase(59, "59초")]
         [TestCase(120, "2분")]

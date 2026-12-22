@@ -8,6 +8,9 @@ namespace CitrusFarm
     // 출석과 룰렛의 오늘 상태를 들고 서버에 보상을 요청하는 싱글톤.
     public class DailyManager : SingletonBehaviour<DailyManager>
     {
+        // 새 날의 상태를 받지 못했을 때 다시 시도하는 간격(초).
+        private const double RetrySeconds = 60;
+
         // 답을 받지 못한 요청의 번호. 다시 누르면 같은 번호로 보내 보상을 두 번 받지 않는다.
         private string _attendanceRequestId;
         private string _rouletteRequestId;
@@ -34,10 +37,10 @@ namespace CitrusFarm
 
         private void Update()
         {
-            // 게임을 켜 둔 채 자정이 지나면 새 날의 상태를 받는다.
+            // 게임을 켜 둔 채 자정이 지나면 새 날의 상태를 받는다. 실패하면 잠시 뒤 다시 받는다.
             if (Status != null && Time.realtimeSinceStartupAsDouble >= _expiresAt)
             {
-                _expiresAt = double.MaxValue;
+                _expiresAt = Time.realtimeSinceStartupAsDouble + RetrySeconds;
                 ReloadAsync().Forget();
             }
         }
@@ -91,6 +94,11 @@ namespace CitrusFarm
                 if (result.IsSuccess)
                 {
                     SetStatus(result.Value.Status);
+                }
+                else if (result.Reason == FailReason.Conflict)
+                {
+                    // 다른 창에서 이미 받았으면 화면을 서버의 상태에 맞춘다.
+                    await ReloadAsync();
                 }
 
                 return result;

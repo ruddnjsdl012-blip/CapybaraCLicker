@@ -80,10 +80,10 @@ namespace CitrusFarm.Builder
             UI_SceneFader sceneFader = CreateFader(fader);
 
             // 왼쪽 위의 제목
-            Kit.Picture(Kit.Box("Logo", canvas, 90f, 34f, 900f, 344f), Kit.Ui("logo"));
+            Kit.Picture(Kit.Anchor(Kit.Box("Logo", canvas, 90f, 34f, 900f, 344f), 0.5f, 0.5f), Kit.Ui("logo"));
 
             // 오른쪽의 로그인 칸
-            RectTransform panel = Kit.Box("LoginPanel", canvas, 1160f, 120f, 640f, 850f);
+            RectTransform panel = Kit.Anchor(Kit.Box("LoginPanel", canvas, 1160f, 120f, 640f, 850f), 0.5f, 0.5f);
             Kit.Picture(panel, Kit.Ui("popup_frame"), null, true);
             TextMeshProUGUI title = Ribbon(panel, 640f, "농장 들어가기");
             (TMP_InputField email, _) = Input(panel, "EmailInput", 132f, "이메일", TMP_InputField.ContentType.EmailAddress);
