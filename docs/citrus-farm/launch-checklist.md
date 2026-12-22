@@ -5,7 +5,7 @@
 ## 1. 데이터베이스 만들기
 1. Supabase의 SQL Editor를 엽니다.
 2. 서버 저장소의 `sql/citrus_farm.sql` 전체를 붙여넣고 Run을 누릅니다. `citrus_`로 시작하는 테이블만 만들고 기존 테이블은 건드리지 않습니다.
-3. Authentication > Sign In / Providers > Email에서 **Confirm email**을 확인합니다. 켜져 있으면 가입한 뒤 메일의 링크를 눌러야 들어갈 수 있습니다. 심사자가 바로 플레이하게 하려면 끕니다.
+3. Authentication > Sign In / Providers > Email에서 **Confirm email**을 확인합니다. 켜져 있으면 가입한 뒤 메일의 링크를 눌러야 들어갈 수 있고, Supabase가 한 시간에 보내는 메일 수도 적습니다. 심사자가 바로 플레이하게 하려면 끕니다. 끄면 가짜 이메일로도 가입할 수 있습니다. 이 설정은 같은 Supabase 프로젝트를 쓰는 기존 게임에도 함께 적용됩니다.
 
 ## 2. 내 컴퓨터에서 확인하기
 1. 서버 저장소에서 `portfolio/citrus-farm` 브랜치인지 봅니다.
@@ -40,6 +40,6 @@
 | 보이는 것 | 볼 곳 |
 | --- | --- |
 | 「서버에 연결하지 못했어요」 | 배포 주소의 `/citrus/health`, `ServerConfig`의 주소 |
-| 가입은 되는데 들어가지 못함 | Supabase의 Confirm email 설정 |
+| 「보내 드린 메일을 확인한 뒤 로그인해 주세요」, 「가입 요청이 너무 많습니다」 | Supabase의 Confirm email 설정 |
 | `/citrus/health`가 오류 | SQL을 실행했는지, 환경 변수 두 개를 넣었는지 |
 | 브라우저 콘솔의 CORS 오류 | 서버의 `CITRUS_ALLOWED_ORIGINS` |
