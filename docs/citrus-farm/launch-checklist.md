@@ -9,11 +9,11 @@
 
 ## 2. 내 컴퓨터에서 확인하기
 1. 서버 저장소에서 `portfolio/citrus-farm` 브랜치인지 봅니다.
-2. `powershell -File scripts/run_citrus.ps1`로 서버를 켭니다. Supabase 주소와 키는 이미 있는 `.env`에서 읽습니다.
+2. `powershell -ExecutionPolicy Bypass -File scripts/run_citrus.ps1`로 서버를 켭니다. Supabase 주소와 키는 이미 있는 `.env`에서 읽습니다.
 3. 다른 창에서 `uv run python scripts/smoke_citrus.py --email 받아볼수있는이메일`을 실행합니다. 「모두 성공했습니다」가 나와야 합니다.
 4. Unity에서 `CitrusTitleScene`을 열고 플레이해 가입부터 저장까지 해 봅니다.
 
-데이터베이스 없이 게임만 보려면 `scripts/run_citrus_local.ps1`로 켭니다.
+데이터베이스 없이 게임만 보려면 `powershell -ExecutionPolicy Bypass -File scripts/run_citrus_local.ps1`로 켭니다.
 
 ## 3. 서버 배포하기
 브라우저에서 도는 게임은 https 주소의 서버가 필요합니다. 서버 저장소에 Render용 `render.yaml`이 있습니다.
