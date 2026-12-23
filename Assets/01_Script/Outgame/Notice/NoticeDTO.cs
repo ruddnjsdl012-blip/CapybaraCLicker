@@ -6,5 +6,7 @@ using Supabase.Postgrest.Models;
 public class NoticeDTO : BaseModel
 {
     [PrimaryKey("id")] public long Id { get; set; }
+    [Column("type")] public string Type { get; set; }
     [Column("title")] public string Title { get; set; }
+    [Column("description")] public string Description { get; set; }
 }
