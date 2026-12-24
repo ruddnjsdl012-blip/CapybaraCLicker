@@ -9,7 +9,7 @@
 | 장르 | 인크리멘탈 클리커 (Cookie Clicker 참고) |
 | 화면 | 가로 1920×1080 |
 | 클라이언트 | Unity 6000.3.22f1, C#, URP 2D, UniTask, DOTween |
-| 서버 | Python, FastAPI, Supabase(Postgres, Auth), 별도 저장소 `capybara-server`의 `portfolio/citrus-farm` 브랜치 |
+| 서버 | 배포: Supabase Edge Function(TypeScript), 개발과 테스트: Python, FastAPI, 공통: Supabase(Postgres, Auth), 별도 저장소 `capybara-server`의 `portfolio/citrus-farm` 브랜치 |
 | 시작 씬 | `Assets/00_Scene/CitrusTitleScene.unity` |
 
 ## 게임의 흐름
