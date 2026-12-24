@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: ServerConfig
   m_EditorClassIdentifier: CitrusFarm.Game::CitrusFarm.ServerConfigSO
   _developmentUrl: http://127.0.0.1:8100
-  _releaseUrl: 
+  _releaseUrl: https://xsjorzuwyvumqnakkskm.supabase.co/functions/v1
